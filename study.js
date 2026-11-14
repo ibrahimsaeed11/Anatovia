@@ -685,7 +685,7 @@
   if (!window.__fprofLoaded) { const sc14 = document.createElement('script'); sc14.src = 'fprof.js'; document.body.appendChild(sc14); }
   if (!window.__pjourneyLoaded) { const sc17 = document.createElement('script'); sc17.src = 'pjourney.js'; document.body.appendChild(sc17); }
   if (!window.__nblockLoaded) { const sc16 = document.createElement('script'); sc16.src = 'nblock.js'; document.body.appendChild(sc16); }
-  if (!window.__hnLoaded) { const sc18 = document.createElement('script'); sc18.src = 'headneck.js'; document.body.appendChild(sc18); }
+  if (!window.__hnLoaded) { const sc19 = document.createElement('script'); sc19.src = 'hn-info.js'; document.body.appendChild(sc19); const sc18 = document.createElement('script'); sc18.src = 'headneck.js'; document.body.appendChild(sc18); }
   if (!window.__tooth3dLoaded) { const sc15 = document.createElement('script'); sc15.src = 'tooth3d.js'; document.body.appendChild(sc15); }
   if (!window.__dentLoaded) { const sc13 = document.createElement('script'); sc13.src = 'dental.js'; document.body.appendChild(sc13); }
   if (!window.__motionLoaded) { const sc12 = document.createElement('script'); sc12.src = 'motion.js'; document.body.appendChild(sc12); }

@@ -48,7 +48,11 @@ window.__hnLoaded = true;
     if (!r.ok) throw new Error('http ' + r.status);
     const buf = await r.arrayBuffer(), hl = new DataView(buf).getUint32(0, true);
     const hdr = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl))), base = 4 + hl;
+    const SKIP = /^(caudal|cranial|frontal|occipital)$/i;   /* Z-Anatomy orientation arrows, not anatomy */
+    hdr.parts = hdr.parts.filter((p) => !(SKIP.test(p.en.trim()) && p.ni <= 60));
     hdr.parts.forEach((p) => {
+      const m = /\.(?:[eo]\d*)?([lr])$/.exec(p.en); if (m) { p.en = p.en.slice(0, m.index); if (!p.side) p.side = m[1]; }
+      p.en = p.en.trim();
       const o = base + p.o;
       p.q = new Uint16Array(buf, o, p.nv * 3); p.nq = new Int8Array(buf, o + p.nv * 6, p.nv * 4); p.idx = new Uint16Array(buf, o + p.nv * 10, p.ni);
     });
@@ -56,8 +60,8 @@ window.__hnLoaded = true;
   }
 
   /* ───────── shaders ───────── */
-  const VS = 'attribute vec3 aPos;attribute vec3 aNor;uniform mat4 uVP;uniform vec3 uLo;uniform vec3 uSpan;varying vec3 vN;varying vec3 vP;' +
-    'void main(){vec3 p=uLo+aPos*uSpan;vN=aNor;vP=p;gl_Position=uVP*vec4(p,1.0);}';
+  const VS = 'attribute vec3 aPos;attribute vec3 aNor;uniform mat4 uVP;uniform vec3 uLo;uniform vec3 uSpan;uniform vec3 uOff;varying vec3 vN;varying vec3 vP;' +
+    'void main(){vec3 p=uLo+aPos*uSpan+uOff;vN=aNor;vP=p;gl_Position=uVP*vec4(p,1.0);}';
   const FS = 'precision mediump float;varying vec3 vN;varying vec3 vP;uniform vec3 uCol;uniform vec3 uEye;uniform float uClip;uniform float uClipX;uniform float uPick;uniform float uSel;' +
     'void main(){if(uClip>0.5&&vP.x<uClipX)discard;' +
     'if(uPick>0.5){gl_FragColor=vec4(uCol,1.0);return;}' +
@@ -79,7 +83,7 @@ window.__hnLoaded = true;
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error('link');
     gl.useProgram(pr);
     const loc = (n) => gl.getUniformLocation(pr, n), at = (n) => gl.getAttribLocation(pr, n);
-    const U = { vp: loc('uVP'), lo: loc('uLo'), span: loc('uSpan'), col: loc('uCol'), eye: loc('uEye'), clip: loc('uClip'), clipX: loc('uClipX'), pick: loc('uPick'), sel: loc('uSel') };
+    const U = { vp: loc('uVP'), lo: loc('uLo'), span: loc('uSpan'), off: loc('uOff'), col: loc('uCol'), eye: loc('uEye'), clip: loc('uClip'), clipX: loc('uClipX'), pick: loc('uPick'), sel: loc('uSel') };
     const aPos = at('aPos'), aNor = at('aNor');
     gl.enableVertexAttribArray(aPos); gl.enableVertexAttribArray(aNor);
     gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.clearColor(0, 0, 0, 0);
@@ -103,9 +107,9 @@ window.__hnLoaded = true;
       for (const key in st.layers) {
         const L = st.layers[key]; if (!L.on) continue;
         L.parts.forEach((p) => {
-          if (st.iso && st.sel && p !== st.sel) return;
+          if (p.hid || (st.iso && st.sel && p !== st.sel)) return;
           const c = pick ? p.pcol : p.col; gl.uniform3f(U.col, c[0], c[1], c[2]); gl.uniform1f(U.sel, p === st.sel ? 1 : 0);
-          gl.uniform3f(U.lo, p.lo[0], p.lo[1], p.lo[2]); gl.uniform3f(U.span, p.span[0], p.span[1], p.span[2]);
+          gl.uniform3f(U.off, p.off ? p.off[0] : 0, p.off ? p.off[1] : 0, p.off ? p.off[2] : 0); gl.uniform3f(U.lo, p.lo[0], p.lo[1], p.lo[2]); gl.uniform3f(U.span, p.span[0], p.span[1], p.span[2]);
           gl.bindBuffer(gl.ARRAY_BUFFER, p.bp); gl.vertexAttribPointer(aPos, 3, gl.UNSIGNED_SHORT, true, 0, 0);
           gl.bindBuffer(gl.ARRAY_BUFFER, p.bn); gl.vertexAttribPointer(aNor, 3, gl.BYTE, true, 4, 0);
           gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, p.bi); gl.drawElements(gl.TRIANGLES, p.n, gl.UNSIGNED_SHORT, 0);
@@ -121,6 +125,8 @@ window.__hnLoaded = true;
     function frame(now) {
       if (st.dead || !cv.isConnected || cv.offsetParent === null) { stop(); return; }
       const dt = Math.min(0.05, (now - last) / 1000); last = now; size();
+      if (st.fly) { const f = st.fly, k = Math.min(1, dt * 6); st.tx += (f.tx - st.tx) * k; st.ty += (f.ty - st.ty) * k; st.tz += (f.tz - st.tz) * k; st.dist += (f.dist - st.dist) * k; if (Math.abs(f.dist - st.dist) < 0.002 && Math.abs(f.tx - st.tx) < 0.0005) st.fly = null; }
+      if (st.drag) st.fly = null;
       if (!st.drag) { st.yaw += st.vy; st.pitch += st.vx; st.vy *= 0.92; st.vx *= 0.92; if (st.auto) st.yaw += dt * 0.3; }
       st.pitch = Math.max(-1.5, Math.min(1.5, st.pitch));
       const { eye, vp } = camMat();
@@ -151,7 +157,9 @@ window.__hnLoaded = true;
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', (e) => { pts.delete(e.pointerId); pd = 0; if (!pts.size) st.drag = false; });
     cv.addEventListener('contextmenu', (e) => e.preventDefault());
     cv.addEventListener('wheel', (e) => { e.preventDefault(); st.dist = Math.max(0.18, Math.min(2.4, st.dist * (e.deltaY > 0 ? 1.1 : 0.9))); }, { passive: false });
-    st.reset = () => { st.yaw = 0; st.pitch = 0.05; st.dist = 0.8; st.tx = 0; st.ty = 1.53; st.tz = 0.08; st.vx = st.vy = 0; };
+    st.anyMod = () => st.parts0().some((p) => p.hid || p.off);
+    st.parts0 = () => { const a = []; for (const k in st.layers) st.layers[k].parts.forEach((p) => a.push(p)); return a; };
+    st.reset = () => { st.fly = null; st.yaw = 0; st.pitch = 0.05; st.dist = 0.8; st.tx = 0; st.ty = 1.53; st.tz = 0.08; st.vx = st.vy = 0; };
     requestAnimationFrame(frame);
     return st;
   }
@@ -162,10 +170,9 @@ window.__hnLoaded = true;
   const nm = (p) => (S.lang === 'ar' && p.ar ? p.ar : p.en);
   const sideTxt = (p) => (p.side === 'l' ? T('Left', 'أيسر') : p.side === 'r' ? T('Right', 'أيمن') : '');
   const mcss = document.createElement('style');
-  mcss.textContent = 'body.hnm #panel{display:none!important}#hncv{position:absolute;inset:0;width:100%;height:100%;z-index:6;touch-action:none;background:radial-gradient(circle at 50% 42%,var(--surface2),var(--bg2))}' +
+  mcss.textContent = '#hncv{position:absolute;inset:0;width:100%;height:100%;z-index:6;touch-action:none;background:radial-gradient(circle at 50% 42%,var(--surface2),var(--bg2))}' +
     '.dock.hnd{overflow-x:auto;scrollbar-width:none;justify-content:flex-start;gap:4px}.dock.hnd::-webkit-scrollbar{display:none}.dock.hnd .dk{flex:0 0 auto;min-width:58px;padding:8px 8px 7px}' +
     '.dock.hnd .dk i{position:static;inset:auto;font-size:0;width:18px;height:18px;border-radius:50%;background:var(--c);opacity:.4;display:block;margin:2px 0}.dock.hnd .dk.on{background:var(--accent);color:var(--accent-ink)}.dock.hnd .dk.on i{opacity:1;box-shadow:0 0 0 2px #fff7}.dock.hnd .dk.busy{opacity:.55}' +
-    '#hnname{position:absolute;z-index:7;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));max-width:calc(100% - 100px);background:color-mix(in srgb,var(--surface) 94%,transparent);border:1px solid var(--line);border-radius:14px;padding:8px 14px;text-align:center;backdrop-filter:blur(8px)}#hnname b{display:block;font-size:16px}#hnname small{color:var(--muted)}' +
     '#hnsecw{position:absolute;z-index:7;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));width:min(320px,calc(100% - 110px))}#hnsecw input{width:100%}' +
     '#hnmsg{position:absolute;inset:0;z-index:8;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);font-size:14px;pointer-events:none}';
   document.head.appendChild(mcss);
@@ -183,17 +190,66 @@ window.__hnLoaded = true;
       tl('hnbody', ICO.body, T('Whole body', 'الجسم كامل'), false) +
       tl('hnsec', ICO.sec, T('Section', 'مقطع'), !!(c && c.clip)) +
       tl('hniso', ICO.iso, T('Isolate', 'اعزله'), !!(c && c.iso), !(c && c.sel)) +
-      tl('hnreset', ICON.reset, T('Reset view', 'رجّع الزاوية'), false) + '</div>';
+      tl('hnreset', ICON.reset, T('Reset view', 'رجّع الزاوية'), false) +
+      (c && c.anyMod() ? tl('hnall', ICON.all, T('Show all', 'اعرض الكل'), false) : '') + '</div>';
   };
   const refresh = () => { if (A.renderChips) A.renderChips(); };
 
-  function showName(p) {
-    let c = $('hnname');
-    if (!p) { if (c) c.remove(); return; }
-    if (!c) { c = document.createElement('div'); c.id = 'hnname'; $('view').appendChild(c); }
-    const L = LAYERS.find((l) => l[0] === p.layer), alt = S.lang === 'ar' ? p.en : (p.ar || '');
-    c.innerHTML = `<b>${esc(nm(p))}</b><small>${alt && alt !== nm(p) ? esc(alt) + ' · ' : ''}${sideTxt(p) ? sideTxt(p) + ' · ' : ''}${T(L[1], L[2])}</small>`;
+  /* ───────── side panel: same look as the body model's panel ───────── */
+  const nz = (x) => String(x).toLowerCase().replace(/\(.*?\)/g, '').replace(/\b(muscles?|bone|gland)\b/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  let catIdx = null, infoIdx = null;
+  const catFind = (p) => {
+    if (!catIdx) { catIdx = new Map(); (typeof P !== 'undefined' ? P : []).forEach((x) => { const k = nz(x.baseEn || x.en); (catIdx.get(k) || catIdx.set(k, []).get(k)).push(x); }); }
+    const a = catIdx.get(nz(p.en)); if (!a) return null; return a.find((x) => x.side === p.side) || a.find((x) => !x.side) || a[0];
+  };
+  const infoFind = (p) => {
+    if (!infoIdx) { infoIdx = new Map(); const I = window.HN_INFO || {}; Object.keys(I).forEach((k) => infoIdx.set(nz(k), I[k])); }
+    return infoIdx.get(nz(p.en)) || null;
+  };
+  const dispName = (x) => { if (S.lang !== 'ar') return x.en; const c = catFind(x), i = infoFind(x); return (c && c.baseAr) || (i && i.ar) || x.ar || x.en; };
+  const pid = (p) => 'hn:' + p.layer + ':' + p.en + (p.side ? '.' + p.side : '');
+  const fact = (label, text) => (text ? `<div><b>${esc(label)}</b>${esc(text)}</div>` : '');
+  const pr = (pair) => (pair ? pair[S.lang === 'ar' ? 1 : 0] : '');
+  function panelHtml(p) {
+    const c = catFind(p), inf = infoFind(p), st = Store.d, id = pid(p), L = LAYERS.find((l) => l[0] === p.layer);
+    const ar = (c && c.baseAr) || (inf && inf.ar) || p.ar || '', en = (c && c.baseEn) || p.en;
+    const t1 = S.lang === 'ar' ? (ar || en) : en, t2 = S.lang === 'ar' ? (ar ? en : '') : ar;
+    const sum = (c && c.sum) || (inf && inf.s), facts = (c && c.facts && c.facts.length ? c.facts : (inf && inf.f)) || [], pt = (c && c.pt) || (inf && inf.p), m = (c && c.mu) || (inf && inf.mu);
+    const tags = [`<span class="tag k">${T(L[1], L[2])}</span>`]; if (p.side) tags.push(`<span class="tag">${S.lang === 'ar' ? (p.side === 'l' ? 'يسار' : 'يمين') : (p.side === 'l' ? 'Left' : 'Right')}</span>`);
+    let h = `<div class="pn-head"><h2 class="pn-title">${esc(t1)}</h2>${t2 ? `<p class="pn-sub">${esc(t2)}</p>` : ''}</div><div class="tags">${tags.join('')}</div>`;
+    h += `<div class="actions"><button class="act" data-act="hnspeak">🔊 ${T('Pronounce', 'نطق')}</button>` +
+      `<button class="act ${st.learned[id] ? 'on' : ''}" data-act="hnlearn">✓ ${T('Learned', 'حفظتها')}</button>` +
+      `<button class="act gold ${st.fav[id] ? 'on' : ''}" data-act="hnfav">★ ${T('Favourite', 'مفضلة')}</button>` +
+      `<button class="act" data-act="hnhide">🙈 ${T('Hide (remove layer)', 'إخفاء (إزالة الطبقة)')}</button>` +
+      `<button class="act ${cur && cur.iso ? 'on' : ''}" data-act="hniso">◎ ${T('Isolate', 'عزل')}</button>` +
+      `<button class="act ${p.off ? 'on' : ''}" data-act="hnpull">⇱ ${p.off ? T('Put back', 'رجّعه') : T('Pull out', 'سحب للخارج')}</button></div>`;
+    if (sum) h += `<p class="pn-sum">${esc(pr(sum))}</p>`;
+    if (m) h += `<div class="mu">${fact(T('Origin', 'المنشأ'), pr([m[0], m[1]]))}${fact(T('Insertion', 'المرتكز'), pr([m[2], m[3]]))}${fact(T('Action', 'الحركة'), pr([m[4], m[5]]))}${fact(T('Nerve', 'العصب'), pr([m[6], m[7]]))}</div>`;
+    if (facts.length) h += `<h4>${T('Key facts', 'معلومات مهمة')}</h4><ul class="facts">${facts.map((f) => `<li>${esc(pr(f))}</li>`).join('')}</ul>`;
+    if (pt) h += `<h4>${T('Clinical / physio note', 'ملاحظة سريرية / علاج طبيعي')}</h4><div class="pt">${esc(pr(pt))}</div>`;
+    if (!sum && !facts.length && !m) h += `<p class="tiny">${T('No description for this structure yet.', 'لسه مفيش شرح للتركيب ده.')}</p>`;
+    else if (!c) h += `<p class="tiny">${T('Draft text — awaiting specialist review.', 'نص مسودة — بانتظار مراجعة متخصص.')}</p>`;
+    /* related: the other side + other parts of the same layer sharing the last word of the name */
+    if (cur) {
+      const key = p.en.split(/\s+/).pop().toLowerCase(), rel = [];
+      for (const k in cur.layers) cur.layers[k].parts.forEach((x) => { if (x !== p && rel.length < 10 && ((x.en === p.en && x.side !== p.side) || (x.layer === p.layer && x.en !== p.en && x.en.split(/\s+/).pop().toLowerCase() === key))) rel.push(x); });
+      if (rel.length) h += `<h4>${T('Related parts', 'أجزاء مرتبطة')}</h4><div class="pills">${rel.map((x) => `<span class="pill2" data-act="hngoto" data-id="${x.id}">${esc(dispName(x))}${x.side ? ' · ' + (S.lang === 'ar' ? (x.side === 'l' ? 'يسار' : 'يمين') : (x.side === 'l' ? 'L' : 'R')) : ''}</span>`).join('')}</div>`;
+    }
+    h += `<h4>${T('Notes', 'ملاحظاتي')}</h4><textarea class="note" id="hnNote" placeholder="${esc(S.lang === 'ar' ? 'اكتب ملاحظتك هنا…' : 'Write your note here…')}">${esc(st.notes[id] || '')}</textarea>`;
+    return h;
   }
+  function showPanel(p) {
+    const app = $('app'), pn = $('panel'), body = $('panelBody'); if (!app || !pn || !body) return;
+    if (!p) { app.classList.remove('psel'); pn.classList.add('closed'); pn.classList.remove('peek'); return; }
+    body.innerHTML = panelHtml(p); const nb = $('hnNote');
+    if (nb) nb.addEventListener('input', () => { const s = Store.d, id = pid(p); if (nb.value.trim()) s.notes[id] = nb.value; else delete s.notes[id]; Store.save(); });
+    app.classList.add('psel'); pn.classList.remove('closed', 'peek'); pn.classList.add('peek'); if (innerWidth < 900) pn.classList.remove('peek'); body.scrollTop = 0;
+  }
+  const flyTo = (p) => {
+    if (!cur) return; const c = [(p.lo[0] + p.lo[0] + p.span[0]) / 2, (p.lo[1] + p.lo[1] + p.span[1]) / 2, (p.lo[2] + p.lo[2] + p.span[2]) / 2], r = Math.max(p.span[0], p.span[1], p.span[2]);
+    cur.fly = { tx: c[0] + (p.off ? p.off[0] : 0), ty: c[1] + (p.off ? p.off[1] : 0), tz: c[2] + (p.off ? p.off[2] : 0), dist: Math.max(0.18, Math.min(0.9, r * 3.2 + 0.12)) };
+  };
+  function select(p) { if (!cur) return; cur.sel = p || null; if (!p) cur.iso = false; showPanel(p); refresh(); }
 
   function enter() {
     if (A.hnMode) return; stop();
@@ -202,7 +258,7 @@ window.__hnLoaded = true;
     try { cur = viewer(cv); } catch (e) { cv.remove(); msg.textContent = T('Your device could not start the 3D view.', 'جهازك مقدرش يشغّل العرض 3D.'); setTimeout(() => msg.remove(), 3000); return; }
     const me = cur; A.hnMode = true; document.body.classList.add('hnm');
     ['gl', 'lm'].forEach((id) => { const e = $(id); if (e) e.style.visibility = 'hidden'; });
-    me.onpick = (p) => { me.sel = p || null; if (!p) me.iso = false; showName(p); refresh(); };
+    me.onpick = (p) => { select(p); if (p) flyTo(p); };
     refresh();
     const first = LKEY.filter((k) => on[k]);
     Promise.all(first.map((k) => loadLayer(k).then((d) => { if (cur === me && !me.layers[k]) me.addLayer(k, d); })))
@@ -210,8 +266,8 @@ window.__hnLoaded = true;
       .catch(() => { if (msg.isConnected) msg.textContent = T('Could not load the model — it needs an internet connection the first time.', 'مقدرناش نحمّل المجسم — أول مرة بيحتاج إنترنت.'); });
   }
   function leave() {
-    if (!A.hnMode) return; stop(); A.hnMode = false; document.body.classList.remove('hnm');
-    ['hncv', 'hnname', 'hnsecw', 'hnmsg'].forEach((id) => { const e = $(id); if (e) e.remove(); });
+    if (!A.hnMode) return; showPanel(null); stop(); A.hnMode = false; document.body.classList.remove('hnm');
+    ['hncv', 'hnsecw', 'hnmsg'].forEach((id) => { const e = $(id); if (e) e.remove(); });
     ['gl', 'lm'].forEach((id) => { const e = $(id); if (e) e.style.visibility = ''; });
     refresh(); window.dispatchEvent(new Event('resize'));
   }
@@ -236,10 +292,27 @@ window.__hnLoaded = true;
     refresh();
   };
   A.acts.hnreset = () => { if (cur) cur.reset(); };
-  A.acts.hniso = () => { if (cur && cur.sel) { cur.iso = !cur.iso; refresh(); } };
+  const sp = () => (cur && cur.sel) || null;
+  A.acts.hnspeak = () => {
+    const p = sp(); if (!p || !('speechSynthesis' in window)) return;
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(p.en.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim()); u.lang = 'en-US'; u.rate = 0.85; speechSynthesis.speak(u); } catch (e) { A.toast && A.toast(T('Voice is not available on this device', 'الصوت غير متاح على هذا الجهاز')); }
+  };
+  A.acts.hnlearn = () => { const p = sp(); if (!p) return; const s = Store.d, id = pid(p); if (s.learned[id]) delete s.learned[id]; else s.learned[id] = 1; Store.save(); Store.touchDay && Store.touchDay(); showPanel(p); };
+  A.acts.hnfav = () => { const p = sp(); if (!p) return; const s = Store.d, id = pid(p); if (s.fav[id]) delete s.fav[id]; else s.fav[id] = 1; Store.save(); showPanel(p); };
+  A.acts.hnhide = () => { const p = sp(); if (!p) return; p.hid = true; select(null); A.toast && A.toast(T('Hidden — tap Show all to bring it back', 'تم الإخفاء — اضغط «اعرض الكل» لإرجاعها')); };
+  A.acts.hnpull = () => {
+    const p = sp(); if (!p) return;
+    if (p.off) p.off = null; else { const c = [p.lo[0] + p.span[0] / 2, p.lo[1] + p.span[1] / 2, p.lo[2] + p.span[2] / 2], d = [c[0], c[1] - 1.53, c[2] - 0.05], l = Math.hypot(d[0], d[1], d[2]) || 1; p.off = [d[0] / l * 0.06, d[1] / l * 0.06, d[2] / l * 0.06]; }
+    flyTo(p); showPanel(p); refresh();
+  };
+  A.acts.hnall = () => { if (!cur) return; cur.parts0().forEach((p) => { p.hid = false; p.off = null; }); const p = sp(); if (p) showPanel(p); refresh(); };
+  A.acts.hngoto = (el) => { if (!cur) return; const p = cur.byId[+el.dataset.id]; if (p) { if (!cur.layers[p.layer].on) { cur.layers[p.layer].on = true; on[p.layer] = true; } p.hid = false; select(p); flyTo(p); } };
+  A.acts.hniso = () => { if (cur && cur.sel) { cur.iso = !cur.iso; refresh(); showPanel(cur.sel); } };
   A.acts.hnbody = leave;
   document.addEventListener('input', (e) => { if (e.target && e.target.id === 'hnsecr' && cur) cur.clipX = (+e.target.value) / 1000; });
 
   A.hn3dState = () => cur;
+  waitFor(() => A.applyLang, () => { const po = A.onLang; A.onLang = () => { if (po) po(); if (A.hnMode) { refresh(); if (cur && cur.sel) showPanel(cur.sel); } }; });
+  document.addEventListener('click', (ev) => { if (A.hnMode && ev.target.closest && ev.target.closest('#panelClose')) { ev.stopImmediatePropagation(); select(null); } }, true);
   waitFor(() => A.hubExtra && A.modal, () => { A.hubExtra.hn3d = () => { A.closeModal && A.closeModal(); enter(); }; });
 })();
