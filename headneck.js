@@ -25,7 +25,6 @@ window.__hnLoaded = true;
     ['eyear', 'Eye & ear', 'العين والأذن', [0.40, 0.80, 0.60], 0],
     ['muscle', 'Muscles', 'العضلات', [0.78, 0.30, 0.28], 0],
     ['brain', 'Brain', 'المخ', [0.93, 0.74, 0.74], 0],
-    ['skin', 'Skin', 'الجلد', [0.88, 0.69, 0.58], 0],
     ['nerve', 'Nerves', 'الأعصاب', [0.98, 0.85, 0.25], 0],
     ['vessel', 'Vessels', 'الأوعية الدموية', [0.35, 0.50, 0.95], 0],
     ['misc', 'Other', 'تراكيب أخرى', [0.88, 0.76, 0.42], 0],
@@ -106,7 +105,6 @@ window.__hnLoaded = true;
         const o = { id, layer: key, en: p.en, ar: p.ar, side: p.side, n: p.ni, lo: p.lo, span: [p.hi[0] - p.lo[0], p.hi[1] - p.lo[1], p.hi[2] - p.lo[2]], col: [Math.min(1, col[0] * k), Math.min(1, col[1] * k), Math.min(1, col[2] * k)],
           pcol: [(id & 255) / 255, ((id >> 8) & 255) / 255, ((id >> 16) & 255) / 255], bp: mk(gl.ARRAY_BUFFER, p.q), bn: mk(gl.ARRAY_BUFFER, p.nq), bi: mk(gl.ELEMENT_ARRAY_BUFFER, p.idx) };
         for (let a = 0; a < 3; a++) { st.lo[a] = Math.min(st.lo[a], p.lo[a]); st.hi[a] = Math.max(st.hi[a], p.hi[a]); }
-        if (key === 'skin') { o.alpha = 0.38; o.nopick = true; }
         const sp = SPECIAL[p.en.trim().toLowerCase()]; if (sp) { o.col = sp[0].slice(); if (sp[1] != null) o.alpha = sp[1]; }
         list.push(o); st.byId[id] = o;
       });
@@ -195,7 +193,7 @@ window.__hnLoaded = true;
     '#hnmsg{position:absolute;inset:0;z-index:8;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);font-size:14px;pointer-events:none}';
   document.head.appendChild(mcss);
 
-  const dockHtml = () => '<div class="dock hnd">' + LAYERS.map((l) => `<button class="dk ${on[l[0]] ? 'on' : ''} ${busy[l[0]] ? 'busy' : ''}" data-act="hnlay" data-k="${l[0]}" style="--c:rgb(${l[3].map((v) => Math.round(v * 255)).join(',')})"><i></i><span>${T(l[1], l[2])}${l[0] === 'skin' && cur && cur.skinMode === 1 ? ' ◐' : ''}${l[0] === 'skin' && cur && cur.skinMode === 2 ? ' ●' : ''}</span></button>`).join('') + '</div>';
+  const dockHtml = () => '<div class="dock hnd">' + LAYERS.map((l) => `<button class="dk ${on[l[0]] ? 'on' : ''} ${busy[l[0]] ? 'busy' : ''}" data-act="hnlay" data-k="${l[0]}" style="--c:rgb(${l[3].map((v) => Math.round(v * 255)).join(',')})"><i></i><span>${T(l[1], l[2])}</span></button>`).join('') + '</div>';
   const ICO = {
     body: '<svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M8 10l4-1 4 1M9 21l3-6 3 6"/></svg>',
     sec: '<svg viewBox="0 0 24 24" class="ico"><path d="M12 3v18M5 7l14 10M5 17L19 7" stroke-dasharray="0"/></svg>',
@@ -292,13 +290,6 @@ window.__hnLoaded = true;
   A.hnLeave = leave;
   A.acts.hnlay = async (el) => {
     const k = el.dataset.k; if (!cur || busy[k]) return;
-    if (k === 'skin') {   /* off → see-through → solid → off */
-      cur.skinMode = ((cur.skinMode || 0) + 1) % 3; on[k] = cur.skinMode > 0;
-      if (on[k] && !cur.layers[k]) { busy[k] = true; refresh(); try { const d = await loadLayer(k); if (cur) cur.addLayer(k, d); } catch (e) { on[k] = false; cur.skinMode = 0; A.toast && A.toast(T('Needs an internet connection the first time', 'محتاج إنترنت أول مرة')); } busy[k] = false; }
-      const L = cur && cur.layers[k];
-      if (L) { L.on = on[k]; L.parts.forEach((q) => { q.alpha = cur.skinMode === 2 ? 1 : 0.38; q.nopick = cur.skinMode !== 2; }); }
-      refresh(); return;
-    }
     on[k] = !on[k];
     if (on[k] && !cur.layers[k]) {
       busy[k] = true; refresh();
