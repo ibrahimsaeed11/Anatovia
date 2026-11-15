@@ -25,6 +25,7 @@ window.__hnLoaded = true;
     ['eyear', 'Eye & ear', 'العين والأذن', [0.40, 0.80, 0.60], 0],
     ['muscle', 'Muscles', 'العضلات', [0.78, 0.30, 0.28], 0],
     ['brain', 'Brain', 'المخ', [0.93, 0.74, 0.74], 0],
+    ['skin', 'Skin', 'الجلد', [0.88, 0.69, 0.58], 0],
     ['nerve', 'Nerves', 'الأعصاب', [0.98, 0.85, 0.25], 0],
     ['vessel', 'Vessels', 'الأوعية الدموية', [0.35, 0.50, 0.95], 0],
     ['misc', 'Other', 'تراكيب أخرى', [0.88, 0.76, 0.42], 0],
@@ -59,16 +60,25 @@ window.__hnLoaded = true;
     return (cache[key] = hdr);
   }
 
+  /* natural colours for the eye parts (iris colour is a draft choice) and see-through volumes */
+  const SPECIAL = {
+    'sclera': [[0.96, 0.95, 0.92]], 'iris': [[0.46, 0.27, 0.11]], 'lens': [[0.06, 0.05, 0.05]], 'retina': [[0.80, 0.34, 0.28]],
+    'cornea': [[0.97, 0.97, 0.98], 0.10], 'vitreous body': [[0.75, 0.88, 0.95], 0.18], 'anterior segment of eyeball': [[0.97, 0.97, 0.98], 0.05], 'anterior chamber of eyeball': [[0.97, 0.97, 0.98], 0.04], 'suspensory ligament of eyeball': [[0.90, 0.84, 0.72], 0.35], 'posterior segment of eyeball': [[0.96, 0.95, 0.92], 0.0],
+    'eyelashes': [[0.10, 0.07, 0.06]], 'hairs of eyebrow': [[0.16, 0.10, 0.07]], 'hairs of head': [[0.17, 0.11, 0.08]],
+  };
   /* ───────── shaders ───────── */
   const VS = 'attribute vec3 aPos;attribute vec3 aNor;uniform mat4 uVP;uniform vec3 uLo;uniform vec3 uSpan;uniform vec3 uOff;varying vec3 vN;varying vec3 vP;' +
     'void main(){vec3 p=uLo+aPos*uSpan+uOff;vN=aNor;vP=p;gl_Position=uVP*vec4(p,1.0);}';
-  const FS = 'precision mediump float;varying vec3 vN;varying vec3 vP;uniform vec3 uCol;uniform vec3 uEye;uniform float uClip;uniform float uClipX;uniform float uPick;uniform float uSel;' +
+  const FS = 'precision mediump float;varying vec3 vN;varying vec3 vP;uniform vec3 uCol;uniform vec3 uEye;uniform float uClip;uniform float uClipX;uniform float uPick;uniform float uSel;uniform float uAlpha;' +
     'void main(){if(uClip>0.5&&vP.x<uClipX)discard;' +
     'if(uPick>0.5){gl_FragColor=vec4(uCol,1.0);return;}' +
-    'vec3 n=normalize(vN);vec3 v=normalize(uEye-vP);if(dot(n,v)<0.0)n=-n;vec3 l=normalize(v+vec3(-.25,.45,0.));' +
-    'float d=max(dot(n,l),0.0);float f=max(dot(n,v),0.0);vec3 hv=normalize(l+v);float sp=pow(max(dot(n,hv),0.0),40.0)*.16;float rim=pow(1.0-f,3.0)*.08;' +
+    'vec3 n=normalize(vN);vec3 v=normalize(uEye-vP);if(dot(n,v)<0.0)n=-n;' +
+    'vec3 l1=normalize(v+vec3(-.40,.60,.15));vec3 l2=normalize(v+vec3(.55,-.15,.25));' +
+    'float d1=max(dot(n,l1),0.0),d2=max(dot(n,l2),0.0),f=max(dot(n,v),0.0);float hemi=.5+.5*n.y;' +
+    'vec3 h1=normalize(l1+v);float sp=pow(max(dot(n,h1),0.0),64.0)*.30+pow(max(dot(n,h1),0.0),12.0)*.05;float rim=pow(1.0-f,2.5)*.14;' +
     'vec3 base=mix(uCol,vec3(1.0,.86,.2),uSel*.55);' +
-    'vec3 c=base*(.46+.32*d+.26*f)+vec3(sp)+vec3(rim);gl_FragColor=vec4(pow(min(c,vec3(1.0)),vec3(.95)),1.0);}';
+    'float diff=(.30+.52*d1+.20*d2)*(.82+.28*hemi)*(.72+.28*f);' +
+    'vec3 c=base*diff+vec3(sp)+base*rim;gl_FragColor=vec4(pow(min(c,vec3(1.0)),vec3(.92)),uAlpha);}';
   const sh = (gl, type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
 
   let cur = null;
@@ -83,12 +93,12 @@ window.__hnLoaded = true;
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error('link');
     gl.useProgram(pr);
     const loc = (n) => gl.getUniformLocation(pr, n), at = (n) => gl.getAttribLocation(pr, n);
-    const U = { vp: loc('uVP'), lo: loc('uLo'), span: loc('uSpan'), off: loc('uOff'), col: loc('uCol'), eye: loc('uEye'), clip: loc('uClip'), clipX: loc('uClipX'), pick: loc('uPick'), sel: loc('uSel') };
+    const U = { vp: loc('uVP'), lo: loc('uLo'), span: loc('uSpan'), off: loc('uOff'), col: loc('uCol'), eye: loc('uEye'), clip: loc('uClip'), clipX: loc('uClipX'), pick: loc('uPick'), sel: loc('uSel'), alpha: loc('uAlpha') };
     const aPos = at('aPos'), aNor = at('aNor');
     gl.enableVertexAttribArray(aPos); gl.enableVertexAttribArray(aNor);
     gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.clearColor(0, 0, 0, 0);
     const mk = (target, arr) => { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, arr, gl.STATIC_DRAW); return b; };
-    const st = { gl, dead: false, yaw: 0, pitch: 0.05, dist: 0.8, tx: 0, ty: 1.53, tz: 0.08, vx: 0, vy: 0, drag: false, auto: false, layers: {}, parts: [], sel: null, clip: false, clipX: 0, nextId: 1, byId: {}, lo: [9, 9, 9], hi: [-9, -9, -9] };
+    const st = { gl, dead: false, yaw: 0, pitch: 0.05, dist: (cv.clientWidth / Math.max(1, cv.clientHeight) < 0.8 ? 0.78 : 0.5), tx: 0, ty: 1.55, tz: 0.06, vx: 0, vy: 0, drag: false, auto: false, layers: {}, parts: [], sel: null, clip: false, clipX: 0, nextId: 1, byId: {}, lo: [9, 9, 9], hi: [-9, -9, -9] };
     st.addLayer = (key, data) => {
       const lay = LAYERS.find((l) => l[0] === key), col = lay[3], list = [];
       data.parts.forEach((p) => {
@@ -96,6 +106,8 @@ window.__hnLoaded = true;
         const o = { id, layer: key, en: p.en, ar: p.ar, side: p.side, n: p.ni, lo: p.lo, span: [p.hi[0] - p.lo[0], p.hi[1] - p.lo[1], p.hi[2] - p.lo[2]], col: [Math.min(1, col[0] * k), Math.min(1, col[1] * k), Math.min(1, col[2] * k)],
           pcol: [(id & 255) / 255, ((id >> 8) & 255) / 255, ((id >> 16) & 255) / 255], bp: mk(gl.ARRAY_BUFFER, p.q), bn: mk(gl.ARRAY_BUFFER, p.nq), bi: mk(gl.ELEMENT_ARRAY_BUFFER, p.idx) };
         for (let a = 0; a < 3; a++) { st.lo[a] = Math.min(st.lo[a], p.lo[a]); st.hi[a] = Math.max(st.hi[a], p.hi[a]); }
+        if (key === 'skin') { o.alpha = 0.38; o.nopick = true; }
+        const sp = SPECIAL[p.en.trim().toLowerCase()]; if (sp) { o.col = sp[0].slice(); if (sp[1] != null) o.alpha = sp[1]; }
         list.push(o); st.byId[id] = o;
       });
       st.layers[key] = { parts: list, on: true };
@@ -104,16 +116,22 @@ window.__hnLoaded = true;
     const drawAll = (eye, vp, pick) => {
       gl.uniformMatrix4fv(U.vp, false, vp); gl.uniform3f(U.eye, eye[0], eye[1], eye[2]);
       gl.uniform1f(U.clip, st.clip ? 1 : 0); gl.uniform1f(U.clipX, st.clipX); gl.uniform1f(U.pick, pick ? 1 : 0);
-      for (const key in st.layers) {
-        const L = st.layers[key]; if (!L.on) continue;
-        L.parts.forEach((p) => {
-          if (p.hid || (st.iso && st.sel && p !== st.sel)) return;
-          const c = pick ? p.pcol : p.col; gl.uniform3f(U.col, c[0], c[1], c[2]); gl.uniform1f(U.sel, p === st.sel ? 1 : 0);
-          gl.uniform3f(U.off, p.off ? p.off[0] : 0, p.off ? p.off[1] : 0, p.off ? p.off[2] : 0); gl.uniform3f(U.lo, p.lo[0], p.lo[1], p.lo[2]); gl.uniform3f(U.span, p.span[0], p.span[1], p.span[2]);
-          gl.bindBuffer(gl.ARRAY_BUFFER, p.bp); gl.vertexAttribPointer(aPos, 3, gl.UNSIGNED_SHORT, true, 0, 0);
-          gl.bindBuffer(gl.ARRAY_BUFFER, p.bn); gl.vertexAttribPointer(aNor, 3, gl.BYTE, true, 4, 0);
-          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, p.bi); gl.drawElements(gl.TRIANGLES, p.n, gl.UNSIGNED_SHORT, 0);
-        });
+      for (let pass = 0; pass < (pick ? 1 : 2); pass++) {
+        if (pass === 1) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); }
+        for (const key in st.layers) {
+          const L = st.layers[key]; if (!L.on) continue;
+          L.parts.forEach((p) => {
+            if (p.hid || (st.iso && st.sel && p !== st.sel)) return;
+            if (pick && p.nopick) return;
+            const a = p.alpha == null ? 1 : p.alpha; if (!pick && (a < 1) !== (pass === 1)) return;
+            const c = pick ? p.pcol : p.col; gl.uniform3f(U.col, c[0], c[1], c[2]); gl.uniform1f(U.sel, p === st.sel ? 1 : 0); gl.uniform1f(U.alpha, pick ? 1 : a);
+            gl.uniform3f(U.off, p.off ? p.off[0] : 0, p.off ? p.off[1] : 0, p.off ? p.off[2] : 0); gl.uniform3f(U.lo, p.lo[0], p.lo[1], p.lo[2]); gl.uniform3f(U.span, p.span[0], p.span[1], p.span[2]);
+            gl.bindBuffer(gl.ARRAY_BUFFER, p.bp); gl.vertexAttribPointer(aPos, 3, gl.UNSIGNED_SHORT, true, 0, 0);
+            gl.bindBuffer(gl.ARRAY_BUFFER, p.bn); gl.vertexAttribPointer(aNor, 3, gl.BYTE, true, 4, 0);
+            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, p.bi); gl.drawElements(gl.TRIANGLES, p.n, gl.UNSIGNED_SHORT, 0);
+          });
+        }
+        if (pass === 1) { gl.depthMask(true); gl.disable(gl.BLEND); }
       }
     };
     const camMat = () => {
@@ -159,7 +177,7 @@ window.__hnLoaded = true;
     cv.addEventListener('wheel', (e) => { e.preventDefault(); st.dist = Math.max(0.18, Math.min(2.4, st.dist * (e.deltaY > 0 ? 1.1 : 0.9))); }, { passive: false });
     st.anyMod = () => st.parts0().some((p) => p.hid || p.off);
     st.parts0 = () => { const a = []; for (const k in st.layers) st.layers[k].parts.forEach((p) => a.push(p)); return a; };
-    st.reset = () => { st.fly = null; st.yaw = 0; st.pitch = 0.05; st.dist = 0.8; st.tx = 0; st.ty = 1.53; st.tz = 0.08; st.vx = st.vy = 0; };
+    st.reset = () => { st.fly = null; st.yaw = 0; st.pitch = 0.05; st.dist = (cv.clientWidth / Math.max(1, cv.clientHeight) < 0.8 ? 0.78 : 0.5); st.tx = 0; st.ty = 1.55; st.tz = 0.06; st.vx = st.vy = 0; };
     requestAnimationFrame(frame);
     return st;
   }
@@ -177,7 +195,7 @@ window.__hnLoaded = true;
     '#hnmsg{position:absolute;inset:0;z-index:8;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);font-size:14px;pointer-events:none}';
   document.head.appendChild(mcss);
 
-  const dockHtml = () => '<div class="dock hnd">' + LAYERS.map((l) => `<button class="dk ${on[l[0]] ? 'on' : ''} ${busy[l[0]] ? 'busy' : ''}" data-act="hnlay" data-k="${l[0]}" style="--c:rgb(${l[3].map((v) => Math.round(v * 255)).join(',')})"><i></i><span>${T(l[1], l[2])}</span></button>`).join('') + '</div>';
+  const dockHtml = () => '<div class="dock hnd">' + LAYERS.map((l) => `<button class="dk ${on[l[0]] ? 'on' : ''} ${busy[l[0]] ? 'busy' : ''}" data-act="hnlay" data-k="${l[0]}" style="--c:rgb(${l[3].map((v) => Math.round(v * 255)).join(',')})"><i></i><span>${T(l[1], l[2])}${l[0] === 'skin' && cur && cur.skinMode === 1 ? ' ◐' : ''}${l[0] === 'skin' && cur && cur.skinMode === 2 ? ' ●' : ''}</span></button>`).join('') + '</div>';
   const ICO = {
     body: '<svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M8 10l4-1 4 1M9 21l3-6 3 6"/></svg>',
     sec: '<svg viewBox="0 0 24 24" class="ico"><path d="M12 3v18M5 7l14 10M5 17L19 7" stroke-dasharray="0"/></svg>',
@@ -274,6 +292,13 @@ window.__hnLoaded = true;
   A.hnLeave = leave;
   A.acts.hnlay = async (el) => {
     const k = el.dataset.k; if (!cur || busy[k]) return;
+    if (k === 'skin') {   /* off → see-through → solid → off */
+      cur.skinMode = ((cur.skinMode || 0) + 1) % 3; on[k] = cur.skinMode > 0;
+      if (on[k] && !cur.layers[k]) { busy[k] = true; refresh(); try { const d = await loadLayer(k); if (cur) cur.addLayer(k, d); } catch (e) { on[k] = false; cur.skinMode = 0; A.toast && A.toast(T('Needs an internet connection the first time', 'محتاج إنترنت أول مرة')); } busy[k] = false; }
+      const L = cur && cur.layers[k];
+      if (L) { L.on = on[k]; L.parts.forEach((q) => { q.alpha = cur.skinMode === 2 ? 1 : 0.38; q.nopick = cur.skinMode !== 2; }); }
+      refresh(); return;
+    }
     on[k] = !on[k];
     if (on[k] && !cur.layers[k]) {
       busy[k] = true; refresh();

@@ -172,6 +172,8 @@ window.HN_INFO = (function () {
   ee('Posterior cochlear nucleus', 'النواة القوقعية الخلفية', 'A brainstem nucleus that receives hearing fibres from the cochlear nerve.', 'نواة في جذع الدماغ تستقبل ألياف السمع من العصب القوقعي.');
   ee('Vestibular nuclei', 'النوى الدهليزية', 'Brainstem nuclei that receive balance information from the vestibular nerve.', 'نوى في جذع الدماغ تستقبل معلومات التوازن من العصب الدهليزي.');
 
+  e('Skin (derived, approximate)', 'الجلد (مشتق تقريبي)', 'An approximate skin surface built around the bones, muscles and cartilages of this model (about 3 mm thick). It is not an anatomical scan of the skin.', 'سطح جلد تقريبي مبني حول عظام وعضلات وغضاريف هذا المجسم (بسمك نحو 3 ملم). ليس مسحاً تشريحياً للجلد.', [['Tap the Skin button once for see-through, twice for solid.', 'اضغط زرار الجلد مرة للشفاف ومرتين للصلب.']]);
+
   /* ───── other (TMJ, buccinator, fascia, triangles…) ───── */
   e('Articular disc of temporomandibular joint', 'القرص المفصلي للمفصل الفكي الصدغي', 'A fibrocartilage disc that divides the temporomandibular joint into an upper and a lower compartment.', 'قرص ليفي غضروفي يقسم المفصل الفكي الصدغي إلى حجرتين علوية وسفلية.',
     [['The upper compartment allows gliding (translation); the lower allows hinge movement.', 'الحجرة العلوية تسمح بالانزلاق والسفلية بالحركة المفصلية (الدوران).'], ['The lateral pterygoid attaches to the front of the disc.', 'ترتبط الجناحية الوحشية بمقدمة القرص.']], ['Disc displacement causes clicking, locking and pain (TMJ disorders).', 'انزياح القرص يسبب طقطقة وانغلاقاً وألماً (اضطرابات المفصل الفكي الصدغي).']);
