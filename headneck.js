@@ -187,13 +187,15 @@ window.__hnLoaded = true;
   const sideTxt = (p) => (p.side === 'l' ? T('Left', 'أيسر') : p.side === 'r' ? T('Right', 'أيمن') : '');
   const mcss = document.createElement('style');
   mcss.textContent = '#hncv{position:absolute;inset:0;width:100%;height:100%;z-index:6;touch-action:none;background:radial-gradient(circle at 50% 42%,var(--surface2),var(--bg2))}' +
-    '.dock.hnd{overflow-x:auto;scrollbar-width:none;justify-content:flex-start;gap:4px}.dock.hnd::-webkit-scrollbar{display:none}.dock.hnd .dk{flex:0 0 auto;min-width:58px;padding:8px 8px 7px}' +
-    '.dock.hnd .dk i{position:static;inset:auto;font-size:0;width:18px;height:18px;border-radius:50%;background:var(--c);opacity:.4;display:block;margin:2px 0}.dock.hnd .dk.on{background:var(--accent);color:var(--accent-ink)}.dock.hnd .dk.on i{opacity:1;box-shadow:0 0 0 2px #fff7}.dock.hnd .dk.busy{opacity:.55}' +
+    '.dock.hnd{overflow-x:auto;scrollbar-width:none;justify-content:flex-start;gap:6px;padding:7px 12px;width:min(640px,calc(100% - 20px));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)}.dock.hnd::-webkit-scrollbar{display:none}' +
+    '.hnl{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:600;line-height:1;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}' +
+    '.hnl i{width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 28%,transparent);opacity:.55;flex:none}' +
+    '.hnl.on{color:var(--text);border-color:var(--c);background:color-mix(in srgb,var(--c) 20%,var(--surface))}.hnl.on i{opacity:1}.hnl.busy{opacity:.5}.hnl:active{transform:scale(.97)}' +
     '#hnsecw{position:absolute;z-index:7;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));width:min(320px,calc(100% - 110px))}#hnsecw input{width:100%}' +
     '#hnmsg{position:absolute;inset:0;z-index:8;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);font-size:14px;pointer-events:none}';
   document.head.appendChild(mcss);
 
-  const dockHtml = () => '<div class="dock hnd">' + LAYERS.map((l) => `<button class="dk ${on[l[0]] ? 'on' : ''} ${busy[l[0]] ? 'busy' : ''}" data-act="hnlay" data-k="${l[0]}" style="--c:rgb(${l[3].map((v) => Math.round(v * 255)).join(',')})"><i></i><span>${T(l[1], l[2])}</span></button>`).join('') + '</div>';
+  const dockHtml = () => '<div class="dock hnd">' + LAYERS.map((l) => `<button class="hnl ${on[l[0]] ? 'on' : ''} ${busy[l[0]] ? 'busy' : ''}" data-act="hnlay" data-k="${l[0]}" style="--c:rgb(${l[3].map((v) => Math.round(v * 255)).join(',')})"><i></i><span>${T(l[1], l[2])}</span></button>`).join('') + '</div>';
   const ICO = {
     body: '<svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M8 10l4-1 4 1M9 21l3-6 3 6"/></svg>',
     sec: '<svg viewBox="0 0 24 24" class="ico"><path d="M12 3v18M5 7l14 10M5 17L19 7" stroke-dasharray="0"/></svg>',
@@ -212,7 +214,7 @@ window.__hnLoaded = true;
   const refresh = () => { if (A.renderChips) A.renderChips(); };
 
   /* ───────── side panel: same look as the body model's panel ───────── */
-  const nz = (x) => String(x).toLowerCase().replace(/\(.*?\)/g, '').replace(/\b(muscles?|bone|gland)\b/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const nz = (x) => String(x).toLowerCase().replace(/\(.*?\)/g, '').replace(/\b(muscles?|bone|gland|tooth)\b/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   let catIdx = null, infoIdx = null;
   const catFind = (p) => {
     if (!catIdx) { catIdx = new Map(); (typeof P !== 'undefined' ? P : []).forEach((x) => { const k = nz(x.baseEn || x.en); (catIdx.get(k) || catIdx.set(k, []).get(k)).push(x); }); }
@@ -230,10 +232,11 @@ window.__hnLoaded = true;
     const c = catFind(p), inf = infoFind(p), st = Store.d, id = pid(p), L = LAYERS.find((l) => l[0] === p.layer);
     const ar = (c && c.baseAr) || (inf && inf.ar) || p.ar || '', en = (c && c.baseEn) || p.en;
     const t1 = S.lang === 'ar' ? (ar || en) : en, t2 = S.lang === 'ar' ? (ar ? en : '') : ar;
-    const sum = (c && c.sum) || (inf && inf.s), facts = (c && c.facts && c.facts.length ? c.facts : (inf && inf.f)) || [], pt = (c && c.pt) || (inf && inf.p), m = (c && c.mu) || (inf && inf.mu);
+    const sum = (c && c.sum) || (inf && inf.s), facts = (c && c.facts && c.facts.length ? c.facts : (inf && inf.f)) || [], pt = inf && inf.p, m = (c && c.mu) || (inf && inf.mu);
     const tags = [`<span class="tag k">${T(L[1], L[2])}</span>`]; if (p.side) tags.push(`<span class="tag">${S.lang === 'ar' ? (p.side === 'l' ? 'يسار' : 'يمين') : (p.side === 'l' ? 'Left' : 'Right')}</span>`);
     let h = `<div class="pn-head"><h2 class="pn-title">${esc(t1)}</h2>${t2 ? `<p class="pn-sub">${esc(t2)}</p>` : ''}</div><div class="tags">${tags.join('')}</div>`;
     h += `<div class="actions"><button class="act" data-act="hnspeak">🔊 ${T('Pronounce', 'نطق')}</button>` +
+      `<button class="act" data-act="hnexplain">🗣 ${T('Explain', 'شرح')}</button>` +
       `<button class="act ${st.learned[id] ? 'on' : ''}" data-act="hnlearn">✓ ${T('Learned', 'حفظتها')}</button>` +
       `<button class="act gold ${st.fav[id] ? 'on' : ''}" data-act="hnfav">★ ${T('Favourite', 'مفضلة')}</button>` +
       `<button class="act" data-act="hnhide">🙈 ${T('Hide (remove layer)', 'إخفاء (إزالة الطبقة)')}</button>` +
@@ -242,7 +245,7 @@ window.__hnLoaded = true;
     if (sum) h += `<p class="pn-sum">${esc(pr(sum))}</p>`;
     if (m) h += `<div class="mu">${fact(T('Origin', 'المنشأ'), pr([m[0], m[1]]))}${fact(T('Insertion', 'المرتكز'), pr([m[2], m[3]]))}${fact(T('Action', 'الحركة'), pr([m[4], m[5]]))}${fact(T('Nerve', 'العصب'), pr([m[6], m[7]]))}</div>`;
     if (facts.length) h += `<h4>${T('Key facts', 'معلومات مهمة')}</h4><ul class="facts">${facts.map((f) => `<li>${esc(pr(f))}</li>`).join('')}</ul>`;
-    if (pt) h += `<h4>${T('Clinical / physio note', 'ملاحظة سريرية / علاج طبيعي')}</h4><div class="pt">${esc(pr(pt))}</div>`;
+    if (pt) h += `<h4>${T('Clinical note (dentistry)', 'ملاحظة سريرية (أسنان)')}</h4><div class="pt">${esc(pr(pt))}</div>`;
     if (!sum && !facts.length && !m) h += `<p class="tiny">${T('No description for this structure yet.', 'لسه مفيش شرح للتركيب ده.')}</p>`;
     else if (!c) h += `<p class="tiny">${T('Draft text — awaiting specialist review.', 'نص مسودة — بانتظار مراجعة متخصص.')}</p>`;
     /* related: the other side + other parts of the same layer sharing the last word of the name */
@@ -309,9 +312,30 @@ window.__hnLoaded = true;
   };
   A.acts.hnreset = () => { if (cur) cur.reset(); };
   const sp = () => (cur && cur.sel) || null;
-  A.acts.hnspeak = () => {
-    const p = sp(); if (!p || !('speechSynthesis' in window)) return;
-    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(p.en.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim()); u.lang = 'en-US'; u.rate = 0.85; speechSynthesis.speak(u); } catch (e) { A.toast && A.toast(T('Voice is not available on this device', 'الصوت غير متاح على هذا الجهاز')); }
+  /* voice: same device voices as the app's voice assistant (ar-EG in Arabic mode) */
+  const canTalk = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+  const say = (text, lang) => {
+    if (!canTalk || !text) return;
+    try {
+      if (speechSynthesis.speaking) { speechSynthesis.cancel(); }
+      const vs = speechSynthesis.getVoices(), w = lang.slice(0, 2).toLowerCase();
+      const v = vs.find((x) => x.lang.replace('_', '-').toLowerCase() === lang.toLowerCase()) || vs.find((x) => x.lang.toLowerCase().startsWith(w)) || null;
+      if (!v && w === 'ar' && vs.length) A.toast && A.toast('جهازك مفيهوش صوت عربي — جرّب Chrome أو Edge');
+      const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = w === 'ar' ? 0.95 : 0.9; if (v) u.voice = v; speechSynthesis.speak(u);
+    } catch (e) { A.toast && A.toast(T('Voice is not available on this device', 'الصوت غير متاح على هذا الجهاز')); }
+  };
+  const clean = (t) => String(t || '').replace(/\s*\([^)]*\)/g, '').replace(/\s*[–-]\s*/g, '، ').replace(/\s+/g, ' ').trim();
+  A.acts.hnspeak = () => { const p = sp(); if (!p) return; const ar = S.lang === 'ar'; say(clean(ar ? dispName(p) : p.en), ar ? 'ar-EG' : 'en-US'); };
+  A.acts.hnexplain = () => {
+    const p = sp(); if (!p) return; const ar = S.lang === 'ar', c = catFind(p), inf = infoFind(p);
+    const sum = (c && c.sum) || (inf && inf.s), m = (c && c.mu) || (inf && inf.mu), facts = (c && c.facts && c.facts.length ? c.facts : (inf && inf.f)) || [];
+    let t = clean(ar ? dispName(p) : p.en) + '. ';
+    if (sum) t += pr(sum) + '. ';
+    if (m) t += ar ? `الوظيفة: ${m[5]}. العصب: ${m[7]}. ` : `Action: ${m[4]}. Nerve: ${m[6]}. `;
+    else if (facts[0]) t += pr(facts[0]) + '. ';
+    if (inf && inf.p) t += pr(inf.p);
+    if (!sum && !m && !facts.length) t += ar ? 'لسه مفيش شرح للتركيب ده.' : 'There is no description for this structure yet.';
+    say(t.length > 520 ? t.slice(0, 520) : t, ar ? 'ar-EG' : 'en-US');
   };
   A.acts.hnlearn = () => { const p = sp(); if (!p) return; const s = Store.d, id = pid(p); if (s.learned[id]) delete s.learned[id]; else s.learned[id] = 1; Store.save(); Store.touchDay && Store.touchDay(); showPanel(p); };
   A.acts.hnfav = () => { const p = sp(); if (!p) return; const s = Store.d, id = pid(p); if (s.fav[id]) delete s.fav[id]; else s.fav[id] = 1; Store.save(); showPanel(p); };
