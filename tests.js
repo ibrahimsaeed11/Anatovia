@@ -202,6 +202,30 @@
       ['Patient standing; mark the lumbosacral junction (line between PSISs) and points 10 cm above and 5 cm below.', 'Ask the patient to bend forward fully.', 'Re-measure: an increase of less than ~5 cm (total 20 → <25 cm) suggests reduced lumbar flexion (e.g., ankylosing spondylitis).'],
       ['المريض واقف؛ علّم الوصلة القطنية العجزية (خط بين الشوكتين الخلفيتين) ونقطتين: 10 سم فوق و5 سم تحت.', 'اطلب منه ينحني للأمام لآخر مدى.', 'أعد القياس: زيادة أقل من ~5 سم (من 20 لأقل من 25 سم) تدل على نقص انثناء القطنية (مثل التهاب الفقار اللاصق).'],
       [M(/^Multifidus/), M(/^Iliocostalis lumborum/), G(/^Supraspinous/)]],
+    'shoulder|Speed\'s': [
+      ['Patient sitting or standing; flex the shoulder to 90° with the elbow extended and the forearm fully supinated (palm up).', 'Place one hand over the bicipital groove and, with the other hand, push down on the forearm while the patient resists.', 'Pain or tenderness in the bicipital groove (front of the shoulder) is positive.'],
+      ['المريض جالس أو واقف؛ اثنِ الكتف 90° مع فرد المرفق والساعد في وضع التسطيح الكامل (الكف لفوق).', 'حط إيد على الميزاب الثنائي، وباليد التانية اضغط لتحت على الساعد والمريض بيقاوم.', 'ألم أو حساسية في الميزاب الثنائي (مقدمة الكتف) = إيجابي.'],
+      [M(/^Biceps brachii/), G(/^Tendon sheath of long head of biceps/), G(/^Transverse humeral/)]],
+    'elbow|Cozen\'s / Mill\'s': [
+      ['Cozen\'s: patient sitting with the elbow flexed about 90° and the forearm pronated; palpate the lateral epicondyle with one hand.', 'Ask the patient to make a fist and extend the wrist (slightly radially deviated) while you resist the movement at the back of the hand.', 'Mill\'s: passively pronate the forearm, flex the wrist and extend the elbow fully to stretch the common extensor origin.', 'Pain at the lateral epicondyle in either manoeuvre is positive; compare both sides.'],
+      ['كوزن: المريض جالس والمرفق مثني حوالي 90° والساعد في وضع الكب؛ حس بإيدك على اللقيمة الوحشية.', 'اطلب منه يقفل قبضته ويفرد الرسغ (مع ميل بسيط ناحية الكعبرة) وإنت بتقاوم من ضهر اليد.', 'ميل: اكبّ الساعد بشكل سلبي، واثنِ الرسغ، وافرد المرفق بالكامل عشان تشد مبدأ الباسطات المشترك.', 'ألم عند اللقيمة الوحشية في أي من الحركتين = إيجابي؛ وقارن الجهتين.'],
+      [M(/^Extensor carpi radialis brevis/), M(/^Extensor carpi radialis longus/), M(/^Extensor digitorum$/)]],
+    'elbow|Golfer\'s elbow test': [
+      ['Patient sitting with the elbow flexed about 90° and the forearm supinated; palpate the medial epicondyle.', 'Ask the patient to flex the wrist and pronate the forearm against your resistance (or passively supinate the forearm and extend the wrist and elbow to stretch the flexor–pronator origin).', 'Pain at the medial epicondyle is positive; compare both sides.'],
+      ['المريض جالس والمرفق مثني حوالي 90° والساعد في وضع التسطيح؛ حس على اللقيمة الإنسية.', 'اطلب منه يثني الرسغ ويكبّ الساعد ضد مقاومتك (أو سطّح الساعد وافرد الرسغ والمرفق بشكل سلبي عشان تشد مبدأ الثانيات والكابّات).', 'ألم عند اللقيمة الإنسية = إيجابي؛ وقارن الجهتين.'],
+      [M(/^Flexor carpi radialis/), M(/^Pronator teres/), M(/^Flexor carpi ulnaris/)]],
+    'wrist|Phalen\'s': [
+      ['Patient sitting; ask them to flex both wrists fully by pressing the backs of the hands together (fingers pointing down) with the elbows out to the sides.', 'Hold the position for up to 60 seconds.', 'Tingling or numbness in the thumb, index, middle and radial half of the ring finger is positive; note how many seconds it took.'],
+      ['المريض جالس؛ اطلب منه يثني الرسغين بالكامل بإنه يضغط ضهر إيديه على بعض (الأصابع لتحت) والمرفقين لبرّا.', 'خليه ثابت في الوضع ده لحد 60 ثانية.', 'تنميل أو خدر في الإبهام والسبابة والوسطى ونص البنصر الناحية الكعبرية = إيجابي؛ وسجّل الوقت اللي ظهر فيه.'],
+      [['nerve', /^Median nerve$/], M(/^Flexor digitorum superficialis/), M(/^Flexor pollicis longus/)]],
+    'hip|Ober\'s': [
+      ['Patient side-lying on the unaffected side with the lower hip and knee flexed for stability; stabilise the pelvis with one hand.', 'With the other hand, flex the top knee to 90° (or keep it straight for the modified test), then abduct and extend the hip so the iliotibial band lies over the greater trochanter.', 'Slowly release the leg so it falls toward the table (adduction), without letting the pelvis roll.', 'If the leg stays abducted and does not drop below horizontal, the test is positive (tight iliotibial band / tensor fasciae latae).'],
+      ['المريض نايم على جنبه السليم والحوض والركبة السفلية مثنيين للثبات؛ ثبّت الحوض بيد.', 'باليد التانية اثنِ الركبة العلوية 90° (أو سيبها مفرودة في الاختبار المعدّل) ثم بعّد الفخذ وافرده بحيث الشريط الحرقفي الظنبوبي يبقى فوق المدور الكبير.', 'سيب الرجل تنزل ببطء ناحية السرير (تقريب) من غير ما الحوض يلف.', 'لو الرجل فضلت مبعدة ومنزلتش تحت المستوى الأفقي يبقى الاختبار إيجابي (قِصَر الشريط الحرقفي الظنبوبي أو الموترة اللفافة العريضة).'],
+      [M(/^Iliotibial tract/), M(/^Tensor fasciae latae/), M(/^Gluteus maximus/)]],
+    'cervical|Spurling\'s': [
+      ['Patient sitting with symptoms of arm pain; first extend the neck and side-flex it toward the symptomatic side (add rotation to the same side).', 'If there are no symptoms, apply gentle axial compression through the top of the head.', 'Reproduction of the arm pain or paraesthesia down the arm is positive. Stop at once if symptoms appear, and avoid the test if instability or fracture is suspected.'],
+      ['المريض جالس وعنده ألم في الذراع؛ ابدأ بفرد الرقبة وإمالتها ناحية الجهة المصابة (مع تدوير لنفس الناحية).', 'لو مفيش أعراض اضغط بخفة على قمة الرأس لتحت.', 'ظهور ألم أو تنميل ينزل في الذراع = إيجابي. وقّف فورًا لما الأعراض تظهر، وماتعملش الاختبار لو في شك في عدم ثبات أو كسر.'],
+      [['bone', /^(Cervical vertebra C[5-7]|Vertebra prominens)/], ['bone', /^Intervertebral disc \(C[5-7]\)/], ['nerve', /^Brachial plexus – roots/]]],
   };
   window.TEST_CARDS = TC;
 
