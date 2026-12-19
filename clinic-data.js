@@ -38,6 +38,11 @@ window.JOINTS = [
       ['Sulcus sign', 'علامة الأخدود', 'Inferior instability', 'عدم ثبات سفلي', 'A sulcus appears below the acromion with downward traction.', 'ظهور أخدود تحت الأخرم عند شد الذراع للأسفل.', ['ligament', /^Glenohumeral joint capsule/]],
       ["Speed's", 'اختبار سبيد', 'Biceps long-head tendinopathy', 'التهاب وتر الرأس الطويل للعضلة ذات الرأسين', 'Pain in the bicipital groove on resisted shoulder flexion with supination.', 'ألم في الميزاب الثنائي عند مقاومة الثني مع التسطيح.', ['ligament', /Tendon sheath of long head/]],
       ['Cross-body adduction', 'التقريب عبر الجسم', 'AC joint pathology', 'مشكلة المفصل الأخرمي الترقوي', 'Pain over the AC joint.', 'ألم فوق المفصل الأخرمي الترقوي.', ['ligament', /Acromioclavicular ligament/]],
+      ['Apley scratch', 'اختبار أبلي للحك', 'Shoulder range of motion (rotator cuff / capsular tightness)', 'مدى حركة الكتف (شد الكفة المدورة أو المحفظة)', 'Cannot reach the opposite scapula, or reaching is painful or clearly limited compared with the other side.', 'عدم القدرة على الوصول للوح الكتف المقابل، أو الوصول مؤلم أو محدود بوضوح مقارنة بالجهة التانية.', ['muscle', /Infraspinatus/]],
+      ['O\'Brien (active compression)', 'اختبار أوبراين (الضغط النشط)', 'SLAP lesion / acromioclavicular joint pathology', 'إصابة SLAP أو مشاكل المفصل الأخرمي الترقوي', 'Deep "inside" shoulder pain with the thumb down that eases with the palm up suggests a SLAP lesion; pain on top of the shoulder suggests the AC joint.', 'ألم عميق «جوه» الكتف مع الإبهام لتحت بيقل مع الكف لفوق = إصابة SLAP؛ والألم فوق الكتف = المفصل الأخرمي الترقوي.', ['ligament', /Glenoid labrum/]],
+      ['Yergason', 'اختبار يرجاسون', 'Biceps long-head tendinopathy / bicipital groove (transverse humeral ligament) instability', 'التهاب وتر الرأس الطويل للعضلة ذات الرأسين أو عدم ثبات الوتر في الميزاب', 'Pain in the bicipital groove, or the tendon "pops" out of the groove.', 'ألم في الميزاب الثنائي، أو الوتر «بيطلع» من الميزاب.', ['muscle', /Biceps brachii/]],
+      ['Painful arc', 'القوس المؤلم', 'Subacromial impingement / supraspinatus tendinopathy (AC joint if pain is near end range)', 'احتكاك تحت الأخرم أو التهاب فوق الشوكة (المفصل الأخرمي الترقوي لو الألم قرب نهاية المدى)', 'Pain during roughly 60–120° of active abduction that eases above and below that range; pain near end range (about 160–180°) suggests the AC joint.', 'ألم أثناء تقريبًا 60–120° من التبعيد النشط ويقل فوق وتحت المدى ده؛ والألم قرب نهاية المدى (حوالي 160–180°) يدل على المفصل الأخرمي الترقوي.', ['ligament', /Coraco-acromial/]],
+      ['External rotation lag sign', 'علامة تأخر التدوير الخارجي', 'Infraspinatus / supraspinatus tear', 'تمزق تحت الشوكة أو فوق الشوكة', 'The forearm drifts back (lags) toward internal rotation when you release it.', 'الساعد بيرجع (يتأخر) ناحية التدوير الداخلي لما تسيبه.', ['muscle', /Infraspinatus/]],
     ],
   },
   {
@@ -70,6 +75,10 @@ window.JOINTS = [
       ['Tinel (wrist)', 'تينل عند الرسغ', 'Carpal tunnel syndrome', 'متلازمة النفق الرسغي', 'Tingling on tapping over the median nerve at the wrist.', 'تنميل عند النقر على العصب الأوسط عند الرسغ.'],
       ['Finkelstein', 'اختبار فينكلشتاين', 'De Quervain tenosynovitis', 'التهاب غمد أوتار الإبهام', 'Sharp pain at the radial styloid on ulnar deviation with thumb tucked in.', 'ألم حاد عند الناتئ الإبري الكعبري عند الانحراف الزندي مع طي الإبهام.', ['muscle', /^Abductor pollicis longus/]],
       ['Watson scaphoid shift', 'اختبار واتسون', 'Scapholunate instability', 'عدم ثبات الزورقي-الهلالي', 'Painful clunk at the dorsal scaphoid.', 'طقطقة مؤلمة عند الزورقي الظهري.', ['bone', /^Scaphoid/]],
+      ['Allen\'s test', 'اختبار ألين', 'Radial and ulnar artery patency (collateral circulation to the hand)', 'سالكية الشريان الكعبري والزندي (الدورة الدموية البديلة لليد)', 'Slow return of colour (more than about 5 seconds) after releasing one artery indicates inadequate flow through the released artery.', 'بطء رجوع اللون (أكتر من حوالي 5 ثواني) بعد تحرير شريان واحد يدل على ضعف التدفق في الشريان المحرَّر.', ['vessel', /Radial artery/]],
+      ['Thumb CMC grind test', 'اختبار طحن مفصل قاعدة الإبهام', 'Thumb carpometacarpal (CMC) osteoarthritis', 'خشونة المفصل الرسغي المشطي للإبهام', 'Pain and/or crepitus at the base of the thumb.', 'ألم و/أو صوت احتكاك عند قاعدة الإبهام.', ['bone', /Trapezium/]],
+      ['Froment\'s sign', 'علامة فرومان', 'Ulnar nerve palsy (weak adductor pollicis)', 'شلل العصب الزندي (ضعف المقربة للإبهام)', 'The thumb IP joint flexes (flexor pollicis longus substituting) while holding the paper.', 'مفصل الإبهام الطرفي بينثني (العضلة المثنية الطويلة للإبهام بتعوّض) وهو ماسك الورقة.', ['muscle', /Adductor pollicis/]],
+      ['Bunnell–Littler test', 'اختبار بونيل–ليتلر', 'Tight intrinsic muscles vs capsular tightness at the PIP joint', 'شد العضلات الداخلية مقابل شد محفظة المفصل بين السلاميات القريب', 'PIP flexion is limited when the MCP joint is extended but improves when the MCP is flexed (intrinsic tightness); limited in both positions suggests capsular tightness.', 'انثناء المفصل القريب محدود لما مفصل المشط-السلامي مفرود ويتحسن لما يتثني (شد في العضلات الداخلية)؛ ولو محدود في الوضعين يبقى شد في المحفظة.', ['muscle', /Lumbricals of hand/]],
     ],
   },
   {
@@ -90,6 +99,9 @@ window.JOINTS = [
       ['Trendelenburg', 'علامة ترندلنبرغ', 'Gluteus medius weakness', 'ضعف الألوية الوسطى', 'The pelvis drops on the side opposite the stance leg.', 'هبوط الحوض في الجانب المقابل لقدم الارتكاز.', ['muscle', /^Gluteus medius/]],
       ["Ober's", 'اختبار أوبر', 'Iliotibial band tightness', 'قِصَر الشريط الحرقفي الظنبوبي', 'The top leg does not drop below horizontal.', 'عدم نزول الساق العلوية تحت المستوى الأفقي.', ['muscle', /^Tensor fasciae/]],
       ['Scour (quadrant)', 'اختبار الحك', 'Intra-articular hip pathology', 'مرض داخل مفصل الورك', 'Pain, catching or crepitus on a compressive arc.', 'ألم أو تعلّق أو خشخشة عند الحركة الدائرية مع الضغط.'],
+      ['Craig\'s test', 'اختبار كريغ', 'Femoral anteversion', 'زيادة الالتواء الأمامي لعنق الفخذ', 'Anteversion greater than about 15° (e.g. in-toeing gait).', 'زاوية أكبر من حوالي 15° (زي المشي بالقدمين للداخل).', ['bone', /Femur/]],
+      ['Piriformis test (FAIR)', 'اختبار الكمثري (FAIR)', 'Piriformis syndrome (sciatic nerve irritation)', 'متلازمة العضلة الكمثرية (تهيّج العصب الوركي)', 'Reproduction of buttock pain, with or without sciatic-type leg symptoms.', 'ظهور ألم في الإلية، مع أعراض زي عرق النسا أو من غيرها.', ['muscle', /Piriformis/]],
+      ['Log roll', 'اختبار التدحرج', 'Intra-articular hip pathology / capsular laxity', 'مشاكل داخل مفصل الورك أو ارتخاء المحفظة', 'Groin pain on rolling the leg suggests an intra-articular problem; excessive external rotation suggests capsular laxity.', 'ألم في الأربية عند تدحرج الرجل يدل على مشكلة داخل المفصل؛ وزيادة التدوير الخارجي تدل على ارتخاء المحفظة.', ['ligament', /Iliofemoral/]],
     ],
   },
   {
@@ -109,6 +121,10 @@ window.JOINTS = [
       ['Apley grind', 'اختبار أبلي', 'Meniscal injury', 'إصابة الغضروف الهلالي', 'Pain on compression with rotation (prone, knee 90°).', 'ألم عند الضغط مع التدوير (وضع الانبطاح، ركبة 90°).', ['ligament', /meniscus/]],
       ['Patellar apprehension', 'خوف الرضفة', 'Patellar instability', 'عدم ثبات الرضفة', 'Apprehension / quadriceps guarding on lateral glide.', 'خوف أو انقباض دفاعي عند إزاحة الرضفة للخارج.', ['ligament', /patellar retinaculum/]],
       ['Ballottement (patellar tap)', 'اختبار الرضفة الطافية', 'Knee effusion', 'انصباب الركبة', 'The patella floats and taps back on the femur.', 'تطفو الرضفة وتصطدم بالفخذ عند الضغط.'],
+      ['Thessaly test', 'اختبار ثيسالي', 'Meniscal tear', 'تمزق الغضروف الهلالي', 'Medial or lateral joint-line pain, with catching or a feeling of locking.', 'ألم عند خط المفصل الإنسي أو الوحشي، مع إحساس بالتعلّق أو القفل.', ['ligament', /meniscus/]],
+      ['Pivot shift', 'اختبار المحور المنزلق', 'Anterolateral rotatory instability (ACL deficiency)', 'عدم الثبات الدوراني الأمامي الوحشي (قصور الرباط الصليبي الأمامي)', 'A sudden "clunk" as the subluxed lateral tibial plateau reduces at about 20–40° of flexion.', '«طقة» مفاجئة لما هضبة الظنبوب الوحشية المنخلعة جزئيًا ترجع مكانها عند حوالي 20–40° ثني.', ['ligament', /Anterior cruciate/]],
+      ['Noble\'s compression test', 'اختبار نوبل للضغط', 'Iliotibial band friction syndrome', 'متلازمة احتكاك الشريط الحرقفي الظنبوبي', 'Pain over the lateral femoral epicondyle at about 30° of flexion.', 'ألم فوق لقيمة الفخذ الوحشية عند حوالي 30° ثني.', ['muscle', /Iliotibial tract/]],
+      ['Clarke\'s (patellar grind)', 'اختبار كلارك (طحن الرضفة)', 'Patellofemoral pain syndrome', 'متلازمة ألم المفصل الرضفي الفخذي', 'Pain or inability to hold the quadriceps contraction against the pressure. (Low specificity: may be painful in healthy knees.)', 'ألم أو عدم القدرة على الاستمرار في انقباض العضلة الرباعية ضد الضغط. (دقته قليلة: ممكن يوجع حتى في ركبة سليمة.)', ['bone', /Patella/]],
     ],
   },
   {
@@ -127,6 +143,9 @@ window.JOINTS = [
       ['Thompson (calf squeeze)', 'اختبار طومسون', 'Achilles tendon rupture', 'تمزق وتر أخيل', 'No plantarflexion when the calf is squeezed.', 'غياب الثني الأخمصي عند عصر السمانة.', ['muscle', /^Soleus/]],
       ['Squeeze test', 'اختبار العصر', 'Syndesmosis (high ankle) sprain', 'التواء الرباط الداخلي العلوي للكاحل', 'Pain at the ankle when squeezing tibia and fibula mid-calf.', 'ألم بالكاحل عند عصر الظنبوب والشظية في منتصف الساق.', ['ligament', /Anterior tibiofibular/]],
       ['External rotation (Kleiger)', 'التدوير الخارجي (كلايجر)', 'Deltoid / syndesmosis injury', 'إصابة الرباط الدالي أو الارتباط الشظوي', 'Pain on external rotation of the foot with the knee at 90°.', 'ألم عند التدوير الخارجي للقدم مع ركبة 90°.', ['ligament', /^Deltoid ligament/]],
+      ['Homans sign', 'علامة هومانز', 'Deep vein thrombosis (screening only; poor accuracy)', 'الجلطة الوريدية العميقة (للفحص المبدئي فقط؛ دقته ضعيفة)', 'Calf pain on passive dorsiflexion. This sign is unreliable: use a clinical score (e.g. Wells) and refer for imaging if DVT is suspected.', 'ألم في السمانة عند ثني الكاحل للأعلى بشكل سلبي. العلامة دي مش موثوقة: استخدم مقياس إكلينيكي (زي Wells) واحول لفحص تصوير لو في شك في الجلطة.', ['muscle', /Gastrocnemius/]],
+      ['Windlass test', 'اختبار الونش (Windlass)', 'Plantar fasciitis', 'التهاب اللفافة الأخمصية', 'Reproduction of the heel or arch pain during passive dorsiflexion of the big toe.', 'ظهور ألم الكعب أو القوس عند ثني الإصبع الكبير لفوق بشكل سلبي.', ['ligament', /Plantar aponeurosis/]],
+      ['Morton\'s squeeze test', 'اختبار مورتون للضغط', 'Morton\'s neuroma / interdigital neuritis', 'ورم مورتون العصبي أو التهاب العصب بين الأصابع', 'Sharp pain or tingling in the forefoot or between the toes (usually the 3rd–4th space); a palpable click (Mulder) may be felt.', 'ألم حاد أو تنميل في مقدمة القدم أو بين الأصابع (غالبًا بين الثالث والرابع)، وممكن تحس بـ «طقة» (Mulder).', ['bone', /Metatarsal/]],
     ],
   },
   {
@@ -143,6 +162,8 @@ window.JOINTS = [
       ['ULNT 1 (median nerve)', 'شد العصب الأوسط', 'Neural tension / radiculopathy', 'شد عصبي أو اعتلال جذر', 'Reproduction of arm symptoms that change with neck side-flexion.', 'ظهور أعراض الذراع وتغيّرها مع الميل الجانبي للرقبة.'],
       ['Cervical flexion–rotation test', 'اختبار الثني والدوران', 'C1–C2 hypomobility (cervicogenic headache)', 'نقص حركة C1–C2 (صداع عنقي المنشأ)', 'Rotation range < ~32° or restricted compared to the other side.', 'مدى دوران أقل من حوالي 32° أو أقل من الجانب الآخر.'],
       ['Sharp–Purser', 'شارب–بورسر', 'Atlantoaxial instability', 'عدم ثبات المفصل الأطلسي المحوري', 'Posterior shift / clunk of the atlas; symptoms relieved.', 'إزاحة خلفية للأطلس مع طقطقة وتخفّ الأعراض.'],
+      ['ULNT 2 (radial nerve)', 'اختبار شد العصب الكعبري (ULNT 2)', 'Radial nerve neural mechanosensitivity (tension)', 'حساسية العصب الكعبري للشد', 'Reproduction of arm/hand symptoms that changes with neck side-flexion (sensitising), or a clear difference from the other side.', 'ظهور أعراض في الذراع أو اليد وتتغير مع إمالة الرقبة (تحسيس)، أو فرق واضح عن الجهة التانية.', ['nerve', /Radial nerve/]],
+      ['ULNT 3 (ulnar nerve)', 'اختبار شد العصب الزندي (ULNT 3)', 'Ulnar nerve neural mechanosensitivity (tension)', 'حساسية العصب الزندي للشد', 'Reproduction of symptoms in the ulnar side of the forearm/hand that changes with neck side-flexion.', 'ظهور أعراض في الناحية الزندية من الساعد واليد وتتغير مع إمالة الرقبة.', ['nerve', /Ulnar nerve/]],
     ],
   },
   {
@@ -160,6 +181,8 @@ window.JOINTS = [
       ['Femoral nerve stretch', 'شد العصب الفخذي', 'L2–L4 radiculopathy', 'اعتلال جذر L2–L4', 'Anterior thigh pain on prone knee flexion.', 'ألم بالفخذ الأمامي عند ثني الركبة في الانبطاح.'],
       ['SIJ provocation cluster', 'مجموعة اختبارات العجزي الحرقفي', 'Sacroiliac joint pain', 'ألم المفصل العجزي الحرقفي', '≥ 3 of 5 positive: distraction, thigh thrust, compression, Gaenslen, sacral thrust.', '3 من 5 اختبارات إيجابية أو أكثر: الشد، دفع الفخذ، الضغط، غاينسلن، دفع العجز.', ['ligament', /sacro-iliac/i]],
       ['Modified Schober', 'شوبر المعدل', 'Lumbar flexion mobility (e.g. ankylosing spondylitis)', 'حركة القطنية (مثل التهاب الفقار اللاصق)', 'Increase < 5 cm over a 10-cm line on forward bending.', 'زيادة أقل من 5 سم على خط 10 سم عند الانحناء.'],
+      ['Valsalva manoeuvre', 'مناورة فالسالفا', 'Raised intrathecal pressure (e.g. disc herniation, space-occupying lesion)', 'زيادة الضغط داخل القناة الشوكية (زي الانزلاق الغضروفي أو كتلة)', 'Reproduction or increase of back or radicular leg pain while bearing down.', 'ظهور أو زيادة ألم الضهر أو ألم الرجل الجذري أثناء الشد (الزَّفر المقفول).', ['bone', /Lumbar vertebra/]],
+      ['Prone instability test', 'اختبار عدم الثبات في وضع الانبطاح', 'Lumbar segmental instability', 'عدم الثبات القطني القطاعي', 'Pain with posterior–anterior pressure while the legs are down that decreases or disappears when the legs are lifted.', 'ألم مع الضغط الخلفي الأمامي والرجلين نازلين، وبيقل أو يختفي لما الرجلين ترتفع.', ['muscle', /Multifidus/]],
     ],
   },
 ];

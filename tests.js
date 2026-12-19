@@ -226,6 +226,98 @@
       ['Patient sitting with symptoms of arm pain; first extend the neck and side-flex it toward the symptomatic side (add rotation to the same side).', 'If there are no symptoms, apply gentle axial compression through the top of the head.', 'Reproduction of the arm pain or paraesthesia down the arm is positive. Stop at once if symptoms appear, and avoid the test if instability or fracture is suspected.'],
       ['المريض جالس وعنده ألم في الذراع؛ ابدأ بفرد الرقبة وإمالتها ناحية الجهة المصابة (مع تدوير لنفس الناحية).', 'لو مفيش أعراض اضغط بخفة على قمة الرأس لتحت.', 'ظهور ألم أو تنميل ينزل في الذراع = إيجابي. وقّف فورًا لما الأعراض تظهر، وماتعملش الاختبار لو في شك في عدم ثبات أو كسر.'],
       [['bone', /^(Cervical vertebra C[5-7]|Vertebra prominens)/], ['bone', /^Intervertebral disc \(C[5-7]\)/], ['nerve', /^Brachial plexus – roots/]]],
+    'shoulder|Apley scratch': [
+      ['Patient sitting or standing. Ask them to reach one hand over the same-side shoulder and down the back (abduction + external rotation) to touch the opposite scapula.', 'Then ask them to reach the same hand up the back (adduction + internal rotation) to touch the opposite scapula\'s inferior angle.', 'Compare with the other side; note where the hand reaches and any pain.'],
+      ['المريض جالس أو واقف. اطلب منه يمد إيد من فوق نفس الكتف ويوصل لضهره (تبعيد مع تدوير خارجي) ويلمس اللوح المقابل.', 'بعدين اطلب منه يمد نفس اليد من ورا الضهر لفوق (تقريب مع تدوير داخلي) ويلمس الزاوية السفلية للوح المقابل.', 'قارن بالجهة التانية، ولاحظ لحد فين وصلت إيده وهل في ألم.'],
+      [M(/^Infraspinatus/), M(/^Teres minor/), M(/^Subscapularis/)]],
+    'shoulder|O\'Brien (active compression)': [
+      ['Patient standing; flex the shoulder to 90° with the elbow extended, then adduct horizontally about 10–15° (toward the midline).', 'Internally rotate the arm so the thumb points down; push down on the arm while the patient resists.', 'Repeat with the forearm fully supinated (palm up).', 'Pain (or clicking) with the thumb down that is reduced or absent with the palm up is positive for SLAP; pain at the top of the shoulder points to the AC joint.'],
+      ['المريض واقف؛ اثنِ الكتف 90° مع فرد المرفق، وقرّب الذراع أفقيًا حوالي 10–15° ناحية خط المنتصف.', 'أدِّر الذراع داخليًا والإبهام لتحت؛ واضغط لتحت على الذراع والمريض بيقاوم.', 'كرر الحركة والساعد مسطّح بالكامل (الكف لفوق).', 'ألم (أو طقطقة) مع الإبهام لتحت وبيقل أو يختفي مع الكف لفوق = SLAP إيجابي؛ والألم فوق الكتف يدل على المفصل الأخرمي الترقوي.'],
+      [G(/^Glenoid labrum/), M(/^Biceps brachii/), G(/^Acromioclavicular ligament/)]],
+    'shoulder|Yergason': [
+      ['Patient sitting with the elbow flexed to 90°, the forearm pronated and the arm against the side.', 'Hold the wrist and ask the patient to supinate the forearm and externally rotate the arm while you resist both movements.', 'Palpate the bicipital groove: pain, or the tendon moving out of the groove, is positive.'],
+      ['المريض جالس والمرفق مثني 90° والساعد في وضع الكب والذراع على جنبه.', 'امسك الرسغ واطلب منه يسطّح الساعد ويدوّر الذراع للخارج وإنت بتقاوم الحركتين.', 'حس على الميزاب الثنائي: ألم، أو الوتر بيخرج من الميزاب = إيجابي.'],
+      [M(/^Biceps brachii/), G(/^Transverse humeral/), G(/^Tendon sheath of long head of biceps/)]],
+    'shoulder|Painful arc': [
+      ['Patient standing; ask them to raise the straight arm sideways (abduction) slowly through the full range, thumb up.', 'Watch the movement and ask the patient to tell you exactly when the pain starts and stops.', 'Record the arc of pain in degrees and compare both sides.'],
+      ['المريض واقف؛ اطلب منه يرفع الذراع المفرودة للجنب (تبعيد) ببطء في المدى الكامل والإبهام لفوق.', 'راقب الحركة واطلب منه يقولك بالضبط الألم بيبدأ إمتى وبيخلص إمتى.', 'سجّل قوس الألم بالدرجات وقارن الجهتين.'],
+      [G(/^Coraco-acromial/), G(/^Subacromial bursa/), M(/^Supraspinatus/)]],
+    'shoulder|External rotation lag sign': [
+      ['Patient sitting; support the arm at about 20° of scapular-plane elevation with the elbow flexed to 90°.', 'Passively rotate the shoulder externally to near the end of range, supporting the elbow.', 'Release the wrist and ask the patient to hold the position actively.', 'If the forearm drops back toward internal rotation (the lag), the test is positive.'],
+      ['المريض جالس؛ ادعم الذراع على ارتفاع حوالي 20° في مستوى اللوح والمرفق مثني 90°.', 'أدِّر الكتف خارجيًا بشكل سلبي لقرب نهاية المدى مع دعم المرفق.', 'سيب الرسغ واطلب منه يثبت الوضع ده بنفسه.', 'لو الساعد رجع ناحية التدوير الداخلي (التأخر) يبقى الاختبار إيجابي.'],
+      [M(/^Infraspinatus/), M(/^Supraspinatus/), M(/^Teres minor/)]],
+    'hip|Craig\'s test': [
+      ['Patient prone with the knee flexed to 90°; palpate the greater trochanter with one hand.', 'With the other hand rotate the hip internally and externally until the greater trochanter is most prominent laterally (parallel to the table).', 'Measure the angle of the lower leg from the vertical; this approximates femoral anteversion (about 8–15° is normal in adults).'],
+      ['المريض نايم على بطنه والركبة مثنية 90°؛ حس على المدور الكبير بيد.', 'باليد التانية أدِّر الفخذ للداخل والخارج لحد ما المدور الكبير يبقى أبرز ما يمكن ناحية الجنب (موازي للسرير).', 'قيس زاوية الساق السفلية عن العمودي؛ دي تقريب لالتواء عنق الفخذ الأمامي (الطبيعي عند البالغين حوالي 8–15°).'],
+      [['bone', /^Femur/], ['bone', /^Hip bone/], M(/^Gluteus minimus/)]],
+    'hip|Piriformis test (FAIR)': [
+      ['Patient side-lying with the painful side up; flex the hip to about 60° and the knee to 90°.', 'Stabilise the pelvis with one hand; with the other, push the knee toward the table (hip adduction and internal rotation).', 'Reproduction of deep buttock pain, with or without leg symptoms, is positive.'],
+      ['المريض نايم على جنبه والجهة المؤلمة لفوق؛ اثنِ الفخذ حوالي 60° والركبة 90°.', 'ثبّت الحوض بيد؛ وباليد التانية ادفع الركبة ناحية السرير (تقريب وتدوير داخلي للفخذ).', 'ظهور ألم عميق في الإلية، مع أعراض في الرجل أو من غيرها = إيجابي.'],
+      [M(/^Piriformis/), ['nerve', /^Sciatic nerve$/], M(/^Gluteus maximus/)]],
+    'hip|Log roll': [
+      ['Patient supine with both legs extended and relaxed.', 'Roll one thigh (or the whole leg) gently into internal and external rotation, as if rolling a log.', 'Pain in the groin, a block to the movement or an excessive range compared with the other side is positive.'],
+      ['المريض نايم على ضهره والرجلين مفرودتين ومرتاحتين.', 'دحرج الفخذ (أو الرجل كلها) بلطف للتدوير الداخلي والخارجي، زي ما بتدحرج جذع شجرة.', 'ألم في الأربية، أو حاجز قدام الحركة، أو مدى زيادة عن الجهة التانية = إيجابي.'],
+      [G(/^Iliofemoral/), ['bone', /^Femur/], ['bone', /^Hip bone/]]],
+    'knee|Thessaly test': [
+      ['Patient stands flat on the affected leg, holding your hands for balance.', 'With the knee flexed to about 20°, ask them to rotate the body and knee fully inward and outward three times.', 'Joint-line pain, catching or locking is positive; test the healthy side first for comparison.'],
+      ['المريض واقف على الرجل المصابة ماسك إيديك للتوازن.', 'والركبة مثنية حوالي 20°، اطلب منه يلف جسمه وركبته للداخل والخارج بالكامل 3 مرات.', 'ألم عند خط المفصل أو تعلّق أو قفل = إيجابي؛ ويفضل تبدأ بالجهة السليمة للمقارنة.'],
+      [G(/^Medial meniscus/), G(/^Lateral meniscus/)]],
+    'knee|Pivot shift': [
+      ['Patient supine and relaxed. Hold the foot/ankle with one hand (tibia internally rotated) and place the other hand on the outer knee.', 'Starting from full extension, apply a valgus force and axial load while slowly flexing the knee.', 'A sudden shift or clunk (the tibia reducing) at about 20–40° of flexion is positive. Do it gently and compare both sides.'],
+      ['المريض نايم على ضهره ومسترخي. امسك القدم والكاحل بيد (الظنبوب مدوّر داخليًا) وحط اليد التانية على خارج الركبة.', 'ابدأ من الفرد الكامل، وادّي قوة فحج (valgus) وحمل محوري وإنت بتثني الركبة ببطء.', 'انزلاق مفاجئ أو «طقة» (الظنبوب بيرجع) عند حوالي 20–40° ثني = إيجابي. اعمله بلطف وقارن الجهتين.'],
+      [G(/^Anterior cruciate/), M(/^Iliotibial tract/), G(/^Lateral meniscus/)]],
+    'knee|Noble\'s compression test': [
+      ['Patient supine with the hip and knee flexed to 90°.', 'Press your thumb on the lateral femoral epicondyle (about 2 cm above the joint line).', 'Keep the pressure and passively extend the knee; pain at about 30° of flexion is positive.'],
+      ['المريض نايم على ضهره والفخذ والركبة مثنيين 90°.', 'اضغط بإبهامك على لقيمة الفخذ الوحشية (حوالي 2 سم فوق خط المفصل).', 'حافظ على الضغط وافرد الركبة بشكل سلبي؛ ألم عند حوالي 30° ثني = إيجابي.'],
+      [M(/^Iliotibial tract/), M(/^Vastus lateralis/), M(/^Tensor fasciae latae/)]],
+    'knee|Clarke\'s (patellar grind)': [
+      ['Patient supine with the knee extended and relaxed.', 'Place the web of your hand just above the patella and press it distally (downward) gently.', 'Ask the patient to contract the quadriceps. Pain behind the patella, or being unable to hold the contraction, is positive.'],
+      ['المريض نايم على ضهره والركبة مفرودة ومسترخية.', 'حط ما بين إبهامك وسبابتك فوق الرضفة مباشرة واضغط عليها لتحت بلطف.', 'اطلب منه يشد العضلة الرباعية. ألم ورا الرضفة، أو عدم القدرة على الاستمرار في الشد = إيجابي.'],
+      [['bone', /^Patella/], M(/^Vastus medialis/), M(/^Rectus femoris/)]],
+    'ankle|Homans sign': [
+      ['Patient supine with the knee extended (or slightly flexed).', 'Passively dorsiflex the ankle and squeeze the calf gently.', 'Calf pain is a positive sign, but it is neither sensitive nor specific; never use it alone to rule DVT in or out.'],
+      ['المريض نايم على ضهره والركبة مفرودة (أو مثنية شوية).', 'ثني الكاحل لفوق بشكل سلبي واضغط على السمانة بلطف.', 'ألم في السمانة = علامة إيجابية، لكنها مش حساسة ولا نوعية؛ ماتعتمدش عليها لوحدها لتأكيد أو نفي الجلطة.'],
+      [M(/^Gastrocnemius/), M(/^Soleus/)]],
+    'ankle|Windlass test': [
+      ['Patient sitting with the foot hanging free (or standing in the weight-bearing version).', 'Hold the heel with one hand and passively dorsiflex the big toe at the MTP joint.', 'Pain at the heel or along the plantar fascia is positive.'],
+      ['المريض جالس والقدم متدلية (أو واقف في النسخة اللي بتتحمل فيها القدم الوزن).', 'امسك الكعب بيد واثنِ الإصبع الكبير لفوق بشكل سلبي من مفصل المشط-السلامي.', 'ألم في الكعب أو على طول اللفافة الأخمصية = إيجابي.'],
+      [G(/^Plantar aponeurosis/), M(/^Flexor hallucis brevis/)]],
+    'ankle|Morton\'s squeeze test': [
+      ['Patient sitting or supine with the foot relaxed.', 'Hold the forefoot across the metatarsal heads and squeeze the metatarsals together with one hand.', 'With the other thumb, press the web space between the toes (often the 3rd–4th); pain, tingling or a click is positive.'],
+      ['المريض جالس أو نايم والقدم مرتاحة.', 'امسك مقدمة القدم عند رؤوس المشط واضغطهم على بعض بيد.', 'وبإبهام اليد التانية اضغط على الفراغ بين الأصابع (غالبًا بين الثالث والرابع)؛ ألم أو تنميل أو طقة = إيجابي.'],
+      [['bone', /^Metatarsal [3-4]/], M(/^Lumbricals of foot/)]],
+    'cervical|ULNT 2 (radial nerve)': [
+      ['Patient supine near the edge of the bed. Depress the shoulder girdle, extend the elbow, and rotate the whole arm internally with the forearm pronated.', 'Flex the wrist and add ulnar deviation with the thumb flexed; then abduct the shoulder slightly (about 10°).', 'Positive: the patient\'s symptoms are reproduced, change with neck side-flexion away from (or toward) the arm, or differ from the other side.'],
+      ['المريض نايم على ضهره جنب حافة السرير. اخفض حزام الكتف، وافرد المرفق، وأدِّر الذراع كلها للداخل والساعد في وضع الكب.', 'اثنِ الرسغ وزوّد ميل ناحية الزند مع ثني الإبهام؛ بعدين بعّد الكتف شوية (حوالي 10°).', 'إيجابي: أعراض المريض تظهر، أو تتغير مع إمالة الرقبة بعيد عن الذراع (أو ناحيتها)، أو تختلف عن الجهة التانية.'],
+      [['nerve', /^Radial nerve$/], ['nerve', /^Brachial plexus – roots/], M(/^Scalenus medius/)]],
+    'cervical|ULNT 3 (ulnar nerve)': [
+      ['Patient supine near the edge of the bed. Depress the shoulder girdle and extend the wrist and fingers with the forearm pronated.', 'Flex the elbow, externally rotate the shoulder and abduct it to about 110°.', 'Positive: the patient\'s symptoms are reproduced and change with neck side-flexion, or differ from the other side.'],
+      ['المريض نايم على ضهره جنب حافة السرير. اخفض حزام الكتف وافرد الرسغ والأصابع والساعد في وضع الكب.', 'اثنِ المرفق، وأدِّر الكتف للخارج وبعّده حوالي 110°.', 'إيجابي: أعراض المريض تظهر وتتغير مع إمالة الرقبة، أو تختلف عن الجهة التانية.'],
+      [['nerve', /^Ulnar nerve$/], ['nerve', /^Brachial plexus – roots/], M(/^Flexor carpi ulnaris/)]],
+    'lumbar|Valsalva manoeuvre': [
+      ['Patient sitting. Ask them to take a deep breath and bear down (as if straining) with the mouth closed for about 10 seconds.', 'Ask whether the back pain or leg pain is reproduced or increased.', 'Stop if the patient feels dizzy; avoid in people with uncontrolled hypertension or cardiac problems.'],
+      ['المريض جالس. اطلب منه ياخد نفس عميق ويشد (كأنه بيعمل مجهود) والفم مقفول حوالي 10 ثواني.', 'اسأله لو ألم الضهر أو الرجل ظهر أو زاد.', 'وقّف لو حس بدوخة؛ وماتعملوش لمرضى الضغط غير المنضبط أو مشاكل القلب.'],
+      [['bone', /^Lumbar vertebra L[4-5]/], ['bone', /^Intervertebral disc \(L[4-5]/], ['nerve', /^Sciatic nerve$/]]],
+    'lumbar|Prone instability test': [
+      ['Patient lies prone with the trunk on the table and the legs over the edge, feet resting on the floor.', 'Apply posterior–anterior pressure over the lumbar spinous processes and ask about pain.', 'Ask the patient to lift the legs off the floor (back extensors active) and repeat the pressure.', 'Pain in the first position that disappears or clearly decreases in the second is positive.'],
+      ['المريض نايم على بطنه والجذع على السرير والرجلين برّا الحافة وقدميه على الأرض.', 'اضغط من الخلف للأمام على النتوءات الشوكية القطنية واسأل عن الألم.', 'اطلب منه يرفع رجليه عن الأرض (عضلات الظهر الباسطة شغالة) وكرر الضغط.', 'ألم في الوضع الأول واختفى أو قلّ بوضوح في التاني = إيجابي.'],
+      [M(/^Multifidus/), ['bone', /^Lumbar vertebra L[4-5]/], ['bone', /^Intervertebral disc \(L[4-5]/]]],
+    'wrist|Allen\'s test': [
+      ['Patient sits with the hand resting palm up; ask them to make a tight fist for about 30 seconds.', 'Press firmly on both the radial and the ulnar arteries at the wrist, then ask the patient to open the hand (the palm should look pale).', 'Release one artery and watch the palm: colour should return within about 5 seconds. Repeat releasing the other artery.'],
+      ['المريض جالس واليد مفرودة والكف لفوق؛ اطلب منه يقفل قبضة بقوة حوالي 30 ثانية.', 'اضغط بقوة على الشريانين الكعبري والزندي عند الرسغ، واطلب منه يفتح إيده (الكف المفروض يبقى شاحب).', 'سيب شريان واحد وراقب الكف: اللون المفروض يرجع في حوالي 5 ثواني. كرر مع الشريان التاني.'],
+      [['vessel', /^Radial artery/], ['vessel', /^Ulnar artery/]]],
+    'wrist|Thumb CMC grind test': [
+      ['Patient sitting with the forearm resting on the table.', 'Hold the thumb metacarpal and apply axial compression toward the trapezium.', 'While compressing, rotate (circumduct) the metacarpal; pain or crepitus at the base of the thumb is positive.'],
+      ['المريض جالس والساعد مرتاح على الترابيزة.', 'امسك المشط الأول للإبهام واضغط عليه محوريًا ناحية العظمة المنحرفة الكبيرة (Trapezium).', 'وإنت بتضغط، دوّر المشط؛ ألم أو احتكاك عند قاعدة الإبهام = إيجابي.'],
+      [['bone', /^Trapezium$/], ['bone', /^Metacarpal 1$/], M(/^Opponens pollicis/)]],
+    'wrist|Froment\'s sign': [
+      ['Patient sitting. Ask them to hold a sheet of paper between the thumb and the side of the index finger (key pinch) on both hands.', 'Pull the paper away while the patient resists.', 'If the thumb tip joint flexes to hold on (instead of the thumb staying straight), the sign is positive.'],
+      ['المريض جالس. اطلب منه يمسك ورقة بين الإبهام وجنب السبابة (قبضة المفتاح) في الإيدين.', 'اسحب الورقة وهو بيقاوم.', 'لو مفصل طرف الإبهام بينثني عشان يفضل ماسك (بدل ما الإبهام يفضل مفرود) تبقى العلامة إيجابية.'],
+      [M(/^Adductor pollicis/), ['nerve', /^Ulnar nerve$/], M(/^Dorsal interossei of hand/)]],
+    'wrist|Bunnell–Littler test': [
+      ['Patient sitting with the hand relaxed on the table.', 'Hold the MCP joint slightly extended (this stretches the intrinsics) and passively flex the PIP joint; note the range.', 'Repeat with the MCP joint flexed (intrinsics relaxed).', 'Less PIP flexion with the MCP extended, but more with it flexed = intrinsic tightness; equal limitation in both = capsular tightness.'],
+      ['المريض جالس واليد مرتاحة على الترابيزة.', 'امسك مفصل المشط-السلامي مفرود شوية (ده بيشد العضلات الداخلية) واثنِ المفصل القريب بشكل سلبي؛ وسجّل المدى.', 'كرر والمفصل المشط-السلامي مثني (العضلات الداخلية مرتاحة).', 'ثني أقل مع الفرد وأكتر مع الثني = شد في العضلات الداخلية؛ ولو محدود نفس القدر في الاتنين = شد في المحفظة.'],
+      [M(/^Lumbricals of hand/), M(/^Dorsal interossei of hand/), M(/^Palmar interossei/)]],
   };
   window.TEST_CARDS = TC;
 
