@@ -51,6 +51,7 @@
             (ms.length ? `<div class="pills">${ms.map((e) => pill('goto', e.i, name1(e))).join('')}</div>` : '') + '</div>';
         }).join('') + `<button type="button" class="btn wide" data-act="mmtscale">${T('Grading scale 0–5', 'تدريج 0–5')}</button>`;
       } else {
+        if (!j.tests.length) h += `<p class="tiny">${T('No special tests added for this region yet.', 'لسه مفيش اختبارات خاصة متضافة للمنطقة دي.')}</p>`;
         h += j.tests.map((x) => {
           if (!A.isPremium() && !(A.FREE_TESTS && A.FREE_TESTS.has(x[0]))) return `<div class="exc" data-act="pwtest"><b>🔒 ${esc(T(x[0], x[1]))}</b><div class="tiny">${T('Part of Premium', 'ضمن النسخة المميزة')}</div></div>`;
           const r = x[6] && uniq(find(x[6][0], x[6][1]))[0];

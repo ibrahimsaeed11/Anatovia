@@ -18,7 +18,7 @@ window.MMT_SCALE = [
 window.JOINTS = [
   {
     id: 'shoulder', en: 'Shoulder', ar: 'الكتف', reg: 'upper', bones: /^(Scapula|Clavicle|Humerus)/i,
-    rom: [['Flexion', 'ثني (أمام)', '0–180°'], ['Extension', 'بسط (خلف)', '0–60°'], ['Abduction', 'تبعيد', '0–180°'], ['Adduction', 'تقريب', '0–50°'], ['External rotation', 'تدوير خارجي', '0–90°'], ['Internal rotation', 'تدوير داخلي', '0–70°']],
+    rom: [['Flexion', 'ثني (أمام)', '0–180°'], ['Extension', 'بسط (خلف)', '0–60°'], ['Abduction', 'تبعيد', '0–180°'], ['Adduction', 'تقريب', '0–50°'], ['External rotation', 'تدوير خارجي', '0–90°'], ['Internal rotation', 'تدوير داخلي', '0–70°'], ['Horizontal abduction', 'تبعيد أفقي', '0–45°'], ['Horizontal adduction', 'تقريب أفقي', '0–130°']],
     mmt: [
       ['Flexion', 'ثني', 'Anterior deltoid, coracobrachialis', 'الدالية الأمامية، الغرابية العضدية', 'C5–C6', /^(Deltoid \(Clavicular|Coracobrachialis)/],
       ['Extension', 'بسط', 'Latissimus dorsi, teres major', 'العريضة الظهرية، المدورة الكبرى', 'C6–C8', /^(Latissimus|Teres major)/],
@@ -27,6 +27,11 @@ window.JOINTS = [
       ['Internal rotation', 'تدوير داخلي', 'Subscapularis, pectoralis major', 'تحت الكتف، الصدرية الكبرى', 'C5–C7', /^(Subscapularis|Pectoralis major)/],
       ['Scapular protraction', 'دفع الكتف للأمام', 'Serratus anterior', 'المنشارية الأمامية', 'C5–C7', /^Serratus anterior/],
       ['Scapular retraction', 'سحب الكتف للخلف', 'Rhomboids, middle trapezius', 'المعينيتان، شبه المنحرفة الوسطى', 'C4–C5 / CN XI', /^(Rhomboid|Trapezius \(Transverse)/],
+      ['Horizontal adduction', 'تقريب أفقي', 'Pectoralis major, anterior deltoid', 'الصدرية الكبرى، الدالية الأمامية', 'C5–T1', /^(Pectoralis major|Deltoid \(Clavicular)/],
+      ['Horizontal abduction', 'تبعيد أفقي', 'Posterior deltoid, infraspinatus, middle trapezius', 'الدالية الخلفية، تحت الشوكة، شبه المنحرفة الوسطى', 'C5–C6', /^(Deltoid \(Spinal|Infraspinatus|Trapezius \(Transverse)/],
+      ['Scapular elevation', 'رفع اللوح', 'Upper trapezius, levator scapulae', 'شبه المنحرفة العليا، الرافعة للوح', 'CN XI, C3–C4', /^(Trapezius \(Descending|Levator scapulae)/],
+      ['Scapular depression', 'خفض اللوح', 'Lower trapezius', 'شبه المنحرفة السفلى', 'CN XI', /^Trapezius \(Ascending/],
+      ['Scapular upward rotation', 'تدوير اللوح لأعلى', 'Serratus anterior, upper and lower trapezius', 'المنشارية الأمامية، شبه المنحرفة العليا والسفلى', 'C5–C7, CN XI', /^(Serratus anterior|Trapezius \((Descending|Ascending))/],
     ],
     tests: [
       ['Neer impingement', 'اختبار نير للاحتكاك', 'Subacromial impingement', 'احتكاك تحت الأخرم', 'Pain when the arm is passively flexed overhead.', 'ألم عند رفع الذراع للأعلى بشكل سلبي.', ['ligament', /Coraco-acromial/]],
@@ -69,6 +74,8 @@ window.JOINTS = [
       ['Flexion', 'ثني', 'Flexor carpi radialis & ulnaris', 'المثنية الكعبرية والزندية للرسغ', 'C6–C8', /^Flexor carpi/],
       ['Extension', 'بسط', 'Extensor carpi radialis longus/brevis, ulnaris', 'الباسطات الكعبرية الطويلة والقصيرة والزندية', 'C6–C8', /^Extensor carpi/],
       ['Thumb abduction', 'تبعيد الإبهام', 'Abductor pollicis longus / brevis', 'المبعدة الطويلة والقصيرة للإبهام', 'C7–T1', /^Abductor pollicis/],
+      ['Radial deviation', 'انحراف كعبري', 'Extensor carpi radialis longus & brevis, flexor carpi radialis, abductor pollicis longus', 'الباسطتان الكعبريتان للرسغ، المثنية الكعبرية، المبعدة الطويلة للإبهام', 'C6–C7', /^(Extensor carpi radialis|Flexor carpi radialis|Abductor pollicis longus)/],
+      ['Ulnar deviation', 'انحراف زندي', 'Extensor carpi ulnaris, flexor carpi ulnaris', 'الباسطة الزندية للرسغ، المثنية الزندية للرسغ', 'C7–C8', /^(Extensor carpi ulnaris|Flexor carpi ulnaris)/],
     ],
     tests: [
       ["Phalen's", 'اختبار فالن', 'Carpal tunnel syndrome', 'متلازمة النفق الرسغي', 'Tingling in median-nerve fingers within 60 s of wrist flexion.', 'تنميل في أصابع العصب الأوسط خلال 60 ثانية من ثني الرسغ.', ['muscle', /^Flexor retinaculum/]],
@@ -80,6 +87,23 @@ window.JOINTS = [
       ['Froment\'s sign', 'علامة فرومان', 'Ulnar nerve palsy (weak adductor pollicis)', 'شلل العصب الزندي (ضعف المقربة للإبهام)', 'The thumb IP joint flexes (flexor pollicis longus substituting) while holding the paper.', 'مفصل الإبهام الطرفي بينثني (العضلة المثنية الطويلة للإبهام بتعوّض) وهو ماسك الورقة.', ['muscle', /Adductor pollicis/]],
       ['Bunnell–Littler test', 'اختبار بونيل–ليتلر', 'Tight intrinsic muscles vs capsular tightness at the PIP joint', 'شد العضلات الداخلية مقابل شد محفظة المفصل بين السلاميات القريب', 'PIP flexion is limited when the MCP joint is extended but improves when the MCP is flexed (intrinsic tightness); limited in both positions suggests capsular tightness.', 'انثناء المفصل القريب محدود لما مفصل المشط-السلامي مفرود ويتحسن لما يتثني (شد في العضلات الداخلية)؛ ولو محدود في الوضعين يبقى شد في المحفظة.', ['muscle', /Lumbricals of hand/]],
     ],
+  },
+  {
+    id: 'fingers', en: 'Fingers & thumb', ar: 'الأصابع والإبهام', reg: 'upper', bones: /^(Metacarpal|(Proximal|Middle|Distal) phalanx – (Thumb|Index finger|Middle finger|Ring finger|Little finger))/i,
+    rom: [['Finger MCP flexion', 'ثني المشطي السلامي (أصابع)', '0–90°'], ['Finger MCP extension', 'بسط المشطي السلامي (أصابع)', '0–45°'], ['Finger MCP abduction', 'تبعيد الأصابع', '0–20°'], ['Finger PIP flexion', 'ثني المفصل القريب (PIP)', '0–100°'], ['Finger DIP flexion', 'ثني المفصل البعيد (DIP)', '0–90°'], ['Thumb MCP flexion', 'ثني المشطي السلامي (إبهام)', '0–50°'], ['Thumb IP flexion', 'ثني السلامي الطرفي (إبهام)', '0–80°'], ['Thumb palmar abduction', 'تبعيد راحي للإبهام', '0–70°'], ['Thumb CMC extension', 'بسط الرسغي المشطي (إبهام)', '0–20°']],
+    mmt: [
+      ['Finger flexion (PIP/DIP)', 'ثني الأصابع (PIP/DIP)', 'Flexor digitorum superficialis & profundus', 'المثنية السطحية والعميقة للأصابع', 'C7–T1', /^Flexor digitorum (superficialis|profundus)/],
+      ['MCP flexion with IP extension', 'ثني المشطي السلامي مع بسط السلاميات', 'Lumbricals, interossei', 'الدودية، والعضلات بين العظام', 'C8–T1', /^(Lumbricals of hand|Dorsal interossei of hand|Palmar interossei of hand)/],
+      ['Finger extension', 'بسط الأصابع', 'Extensor digitorum, extensor indicis, extensor digiti minimi', 'الباسطة للأصابع، الباسطة للسبابة، الباسطة للخنصر', 'C7–C8', /^(Extensor digitorum$|Extensor indicis|Extensor digiti minimi)/],
+      ['Finger abduction', 'تبعيد الأصابع', 'Dorsal interossei, abductor digiti minimi', 'الظهرية بين العظام، المبعدة للخنصر', 'C8–T1', /^(Dorsal interossei of hand|Abductor digiti minimi of hand)/],
+      ['Finger adduction', 'تقريب الأصابع', 'Palmar interossei', 'الراحية بين العظام', 'C8–T1', /^Palmar interossei of hand/],
+      ['Thumb flexion', 'ثني الإبهام', 'Flexor pollicis longus & brevis', 'المثنية الطويلة والقصيرة للإبهام', 'C8–T1', /^Flexor pollicis (longus|brevis)/],
+      ['Thumb extension', 'بسط الإبهام', 'Extensor pollicis longus & brevis', 'الباسطة الطويلة والقصيرة للإبهام', 'C7–C8', /^Extensor pollicis/],
+      ['Thumb adduction', 'تقريب الإبهام', 'Adductor pollicis', 'المقربة للإبهام', 'C8–T1', /^Adductor pollicis/],
+      ['Thumb opposition', 'مقابلة الإبهام', 'Opponens pollicis', 'المقابلة للإبهام', 'C8–T1', /^Opponens pollicis/],
+      ['Grip strength (dynamometer)', 'قوة القبضة (دينامومتر)', 'Finger flexors and thumb muscles (compare with the other side and age/sex norms)', 'مثنيات الأصابع وعضلات الإبهام (قارن بالجهة التانية وبالمعدلات حسب السن والجنس)', 'C7–T1', /^(Flexor digitorum (superficialis|profundus)|Flexor pollicis)/],
+    ],
+    tests: [],
   },
   {
     id: 'hip', en: 'Hip', ar: 'الورك', reg: 'lower', bones: /^(Femur|Hip bone|Pelvis|Os coxae)/i,
@@ -106,7 +130,7 @@ window.JOINTS = [
   },
   {
     id: 'knee', en: 'Knee', ar: 'الركبة', reg: 'lower', bones: /^(Femur|Tibia|Fibula|Patella)/i,
-    rom: [['Flexion', 'ثني', '0–135°'], ['Extension', 'بسط', '0° (hyperextension up to ~5° may be normal)']],
+    rom: [['Flexion', 'ثني', '0–135°'], ['Extension', 'بسط', '0° (hyperextension up to ~5° may be normal)'], ['Tibial internal rotation (knee at 90°, approx.)', 'تدوير الظنبوب للداخل (الركبة 90°، تقريبًا)', '0–30°'], ['Tibial external rotation (knee at 90°, approx.)', 'تدوير الظنبوب للخارج (الركبة 90°، تقريبًا)', '0–40°']],
     mmt: [
       ['Extension', 'بسط', 'Quadriceps (rectus femoris + vasti)', 'الرباعية (المستقيمة الفخذية + الوحشية والإنسية والمتوسطة)', 'L2–L4', /^(Rectus femoris|Vastus)/],
       ['Flexion', 'ثني', 'Hamstrings (biceps femoris, semitendinosus, semimembranosus)', 'أوتار الركبة', 'L5–S2', /^(Biceps femoris|Semitendinosus|Semimembranosus)/],
@@ -149,12 +173,25 @@ window.JOINTS = [
     ],
   },
   {
+    id: 'toes', en: 'Toes (forefoot)', ar: 'أصابع القدم', reg: 'lower', bones: /^(Metatarsal|(Proximal|Middle|Distal) phalanx – (Big toe|2nd toe|3rd toe|4th toe|Little toe)|Sesamoid)/i,
+    rom: [['Great toe MTP flexion', 'ثني المشطي السلامي (الإصبع الكبير)', '0–45°'], ['Great toe MTP extension', 'بسط المشطي السلامي (الإصبع الكبير)', '0–70°'], ['Great toe IP flexion', 'ثني السلامي الطرفي (الإصبع الكبير)', '0–90°'], ['Lesser toes MTP flexion', 'ثني المشطي السلامي (الأصابع الصغيرة)', '0–40°'], ['Lesser toes MTP extension', 'بسط المشطي السلامي (الأصابع الصغيرة)', '0–40°'], ['Lesser toes PIP flexion', 'ثني المفصل القريب (أصابع القدم)', '0–35°'], ['Lesser toes DIP flexion', 'ثني المفصل البعيد (أصابع القدم)', '0–60°']],
+    mmt: [
+      ['Great-toe flexion', 'ثني الإصبع الكبير', 'Flexor hallucis longus & brevis', 'المثنية الطويلة والقصيرة للإصبع الكبير', 'L5–S2', /^Flexor hallucis/],
+      ['Lesser-toe flexion', 'ثني الأصابع الصغيرة', 'Flexor digitorum longus & brevis', 'المثنية الطويلة والقصيرة للأصابع', 'L5–S2', /^Flexor digitorum (longus|brevis)/],
+      ['Lesser-toe extension', 'بسط الأصابع الصغيرة', 'Extensor digitorum longus & brevis', 'الباسطة الطويلة والقصيرة للأصابع', 'L5–S1', /^Extensor digitorum (longus|brevis)/],
+      ['Toe abduction / adduction', 'تبعيد وتقريب أصابع القدم', 'Dorsal & plantar interossei, abductor hallucis', 'الظهرية والأخمصية بين العظام، المبعدة للإصبع الكبير', 'S1–S2', /^(Dorsal interossei of foot|Plantar interossei of foot|Abductor hallucis)/],
+    ],
+    tests: [],
+  },
+  {
     id: 'cervical', en: 'Cervical spine', ar: 'العمود الفقري العنقي', reg: 'spine', bones: /^(Atlas|Axis|Cervical|Vertebra prominens)/i,
     rom: [['Flexion', 'ثني', '0–45°'], ['Extension', 'بسط', '0–45°'], ['Lateral flexion', 'ميل جانبي', '0–45°'], ['Rotation', 'دوران', '0–80°']],
     mmt: [
       ['Flexion', 'ثني', 'Sternocleidomastoid, longus colli', 'القترائية الترقوية الخشائية، الطويلة العنقية', 'CN XI, C1–C6', /^(Sternocleidomastoid|Longus colli)/],
       ['Extension', 'بسط', 'Splenius, semispinalis, upper trapezius', 'الصفيحية، نصف الشوكية، شبه المنحرفة العلوية', 'C1–T1 / CN XI', /^(Splenius|Semispinalis|Trapezius \(Descending)/],
       ['Shoulder elevation', 'رفع الكتف', 'Upper trapezius, levator scapulae', 'شبه المنحرفة العلوية، رافعة الكتف', 'CN XI, C3–C5', /^(Trapezius \(Descending|Levator scapulae)/],
+      ['Lateral flexion', 'ميل جانبي', 'Scalenes, sternocleidomastoid, upper trapezius', 'الأخمعية، القترائية الترقوية الخشائية، شبه المنحرفة العليا', 'C3–C8, CN XI', /^(Scalenus|Sternocleidomastoid|Trapezius \(Descending)/],
+      ['Rotation', 'تدوير', 'Sternocleidomastoid (rotates to the opposite side), splenius capitis (same side)', 'القترائية الترقوية الخشائية (تدور للجهة المقابلة)، الصفيحية الرأسية (نفس الجهة)', 'CN XI, C2–C6', /^(Sternocleidomastoid|Splenius capitis)/],
     ],
     tests: [
       ["Spurling's", 'اختبار سبيرلنغ', 'Cervical radiculopathy', 'اعتلال جذر عصبي عنقي', 'Arm pain / paraesthesia on extension + side-flexion + axial compression.', 'ألم أو تنميل بالذراع عند البسط والميل الجانبي مع ضغط محوري.'],
@@ -167,12 +204,23 @@ window.JOINTS = [
     ],
   },
   {
+    id: 'thoracic', en: 'Thoracic spine & chest', ar: 'العمود الصدري والصدر', reg: 'spine', bones: /^(Thoracic vertebra|Rib \d|Sternum)/i,
+    rom: [['Flexion', 'ثني', '0–45°'], ['Extension', 'بسط', '0–25°'], ['Lateral flexion', 'ميل جانبي', '0–40°'], ['Rotation', 'تدوير', '0–35°'], ['Chest expansion (axillary / xiphoid level)', 'توسع الصدر (عند الإبط / الناتئ الخنجري)', '≥ 2.5 cm']],
+    mmt: [
+      ['Trunk rotation', 'تدوير الجذع', 'External and internal obliques', 'المائلة الخارجية والداخلية', 'T7–L1', /^(External oblique|Internal oblique)/],
+      ['Thoracic extension', 'بسط الصدر', 'Thoracic erector spinae (iliocostalis, longissimus, spinalis)', 'الناصبة للفقار الصدرية (الحرقفية الضلعية، الأطول، الشوكية)', 'T1–T12', /^(Iliocostalis thoracis|Longissimus thoracis|Spinalis thoracis|Semispinalis thoracis)/],
+    ],
+    tests: [],
+  },
+  {
     id: 'lumbar', en: 'Lumbar spine & SIJ', ar: 'القطنية والمفصل العجزي الحرقفي', reg: 'spine', bones: /^(Lumbar|Sacrum|Hip bone)/i,
     rom: [['Flexion', 'ثني', '0–60° (Schober ≥ 5 cm increase)'], ['Extension', 'بسط', '0–25°'], ['Lateral flexion', 'ميل جانبي', '0–25°'], ['Rotation', 'دوران', '0–30°']],
     mmt: [
       ['Trunk flexion', 'ثني الجذع', 'Rectus abdominis, obliques', 'المستقيمة البطنية، المائلتان', 'T5–L1', /^(Rectus abdominis|External oblique|Internal oblique)/],
       ['Trunk extension', 'بسط الجذع', 'Erector spinae, multifidus', 'الناصبة للفقار، المتعددة الشقوق', 'Dorsal rami', /^(Iliocostalis|Longissimus|Spinalis|Multifidus)/],
       ['Hip hiking', 'رفع الحوض', 'Quadratus lumborum', 'المربعة القطنية', 'T12–L3', /^Quadratus lumborum/],
+      ['Trunk rotation', 'تدوير الجذع', 'External and internal obliques', 'المائلة الخارجية والداخلية', 'T7–L1', /^(External oblique|Internal oblique)/],
+      ['Trunk lateral flexion', 'ميل الجذع جانبيًا', 'Quadratus lumborum, obliques', 'المربعة القطنية، المائلتان', 'T12–L3', /^(Quadratus lumborum|External oblique|Internal oblique)/],
     ],
     tests: [
       ['Straight leg raise (Lasègue)', 'رفع الساق المستقيمة', 'L5/S1 radiculopathy / disc herniation', 'اعتلال جذر L5/S1 / انزلاق غضروفي', 'Leg pain below the knee between 30–70° of hip flexion.', 'ألم بالساق تحت الركبة بين 30 و70° ثني ورك.'],
@@ -184,6 +232,16 @@ window.JOINTS = [
       ['Valsalva manoeuvre', 'مناورة فالسالفا', 'Raised intrathecal pressure (e.g. disc herniation, space-occupying lesion)', 'زيادة الضغط داخل القناة الشوكية (زي الانزلاق الغضروفي أو كتلة)', 'Reproduction or increase of back or radicular leg pain while bearing down.', 'ظهور أو زيادة ألم الضهر أو ألم الرجل الجذري أثناء الشد (الزَّفر المقفول).', ['bone', /Lumbar vertebra/]],
       ['Prone instability test', 'اختبار عدم الثبات في وضع الانبطاح', 'Lumbar segmental instability', 'عدم الثبات القطني القطاعي', 'Pain with posterior–anterior pressure while the legs are down that decreases or disappears when the legs are lifted.', 'ألم مع الضغط الخلفي الأمامي والرجلين نازلين، وبيقل أو يختفي لما الرجلين ترتفع.', ['muscle', /Multifidus/]],
     ],
+  },
+  {
+    id: 'tmj', en: 'Temporomandibular joint (TMJ)', ar: 'مفصل الفك (TMJ)', reg: 'head', bones: /^(Mandible|Temporal bone)/i,
+    rom: [['Mouth opening (depression)', 'فتح الفم', '35–50 mm'], ['Lateral excursion (each side)', 'الحركة الجانبية (كل جهة)', '8–12 mm'], ['Protrusion', 'البروز للأمام', '6–9 mm']],
+    mmt: [
+      ['Mouth closing (elevation)', 'إغلاق الفم', 'Masseter, temporalis, medial pterygoid', 'الماضغة، الصدغية، الجناحية الإنسية', 'CN V (mandibular)', /^(Masseter|Temporalis|Medial pterygoid)/],
+      ['Mouth opening (depression)', 'فتح الفم', 'Lateral pterygoid, digastric, suprahyoids', 'الجناحية الوحشية، ذات البطنين، العضلات فوق اللامية', 'CN V, CN VII', /^(Lateral pterygoid|Digastric|Mylohyoid|Geniohyoid)/],
+      ['Protrusion & lateral deviation', 'البروز والحركة الجانبية', 'Lateral pterygoid (opposite side), medial pterygoid', 'الجناحية الوحشية (الجهة المقابلة)، الجناحية الإنسية', 'CN V', /^(Lateral pterygoid|Medial pterygoid)/],
+    ],
+    tests: [],
   },
 ];
 

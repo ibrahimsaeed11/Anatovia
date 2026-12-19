@@ -14,7 +14,7 @@ if (!window.__calcLoaded) (() => {
   const blank = () => ({ pt: { name: '', age: '', side: 'R', note: '' }, j: 'shoulder', data: {} });
   const st = () => { const d = Store.d; if (!d.calc) d.calc = blank(); return d.calc; };
   const jd = (id) => { const c = st(); if (!c.data[id]) c.data[id] = { rom: {}, mmt: {} }; return c.data[id]; };
-  const normMax = (s) => { const m = /[–-]\s*(\d+)\s*°/.exec(s) || /^(\d+)\s*°/.exec(s); return m ? +m[1] : 0; };
+  const normMax = (s) => { const m = /[–-]\s*(\d+(?:\.\d+)?)\s*(?:°|mm|cm)/.exec(s) || /^(?:≥\s*)?(\d+(?:\.\d+)?)\s*(?:°|mm|cm)/.exec(s); return m ? +m[1] : 0; };
   const num = (v) => { const n = parseFloat(v); return isNaN(n) ? null : n; };
   function status(norm, a, p) {
     const nm = normMax(norm);
@@ -38,7 +38,7 @@ if (!window.__calcLoaded) (() => {
         `<div class="calc-pt"><input data-calc="name" placeholder="${T('Patient name / code', 'اسم المريض أو كود')}" value="${esc(c.pt.name)}"><input data-calc="age" inputmode="numeric" placeholder="${T('Age', 'السن')}" value="${esc(c.pt.age)}" style="max-width:76px">` +
         `<select data-calc="side">${sel(c.pt.side, [['R', T('Right', 'يمين')], ['L', T('Left', 'شمال')], ['B', T('Both', 'الاتنين')]])}</select></div>` +
         `<div class="row calc-tabs">` + J().map((x) => { const has = Object.keys(jd(x.id).rom).length + Object.keys(jd(x.id).mmt).length; return `<button class="opt ${x.id === j.id ? 'sel' : ''}" data-act="calcj" data-id="${x.id}">${esc(T(x.en, x.ar))}${has ? ' •' : ''}</button>`; }).join('') + '</div>' +
-        `<h4>${T('Range of motion (degrees)', 'مدى الحركة (بالدرجات)')}</h4><div class="calc-t"><div class="calc-r calc-h"><span>${T('Movement', 'الحركة')}</span><span>${T('Active', 'نشط')}</span><span>${T('Passive', 'سلبي')}</span><span>%</span></div>`;
+        `<h4>${T('Range of motion (degrees; mm / cm where stated)', 'مدى الحركة (بالدرجات؛ أو مم / سم حسب ما هو مكتوب)')}</h4><div class="calc-t"><div class="calc-r calc-h"><span>${T('Movement', 'الحركة')}</span><span>${T('Active', 'نشط')}</span><span>${T('Passive', 'سلبي')}</span><span>%</span></div>`;
       j.rom.forEach((r, i) => {
         const v = d.rom[i] || {}, s = status(r[2], num(v.a), num(v.p));
         h += `<div class="calc-r"><span><b>${esc(T(r[0], r[1]))}</b><small>${T('Normal', 'الطبيعي')}: ${esc(normTxt(r[2]))}</small></span>` +
