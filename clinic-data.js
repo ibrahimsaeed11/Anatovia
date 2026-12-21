@@ -285,3 +285,878 @@ window.EXERCISES = [
 ];
 window.EX_NOTE = ['Strengthening: usually 2–4 sets × 8–12 reps, 2–3 days/week, progressing load gradually. Stretching: hold 20–30 s × 2–4, to mild tension without pain. Adjust to the patient and consult the supervising physiotherapist.',
   'التقوية: غالباً 2–4 مجموعات × 8–12 تكراراً، 2–3 أيام أسبوعياً مع زيادة الحمل تدريجياً. الإطالة: ثبات 20–30 ثانية × 2–4 حتى شد خفيف بدون ألم. يُعدَّل حسب المريض وبمراجعة أخصائي العلاج الطبيعي المشرف.'];
+/* Exercise dosing, progression and cautions: parallel to EXERCISES by index. s = dose per strengthening exercise, t = stretch dose, p = progression, w = caution. Draft - pending physiotherapist review. */
+window.EX_DOSE = [
+{
+"s": [
+[
+"3 sets × 10–12 reps, 2–3 days/week, rest 60 s",
+"3 مجموعات × 10–12 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s"
+],
+[
+"3 sets × 10–12 reps, 2–3 days/week, rest 60 s",
+"3 مجموعات × 10–12 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s"
+]
+],
+"t": [
+"Hold 30 s × 3, 1–2×/day, to mild tension only",
+"ثبات 30 ثانية × 3، مرة أو مرتين يومياً، حتى شد خفيف فقط"
+],
+"p": [
+"Start: light band / 1–2 kg, full range → Then: moderate dumbbell, slow 3 s lowering → Advanced: heavier load, chin-ups",
+"البداية: شريط خفيف أو 1–2 كجم بمدى كامل ← بعدها: دمبل متوسط مع نزول بطيء 3 ثوانٍ ← متقدم: حمل أثقل وعقلة بقبضة معكوسة"
+],
+"w": [
+"Avoid in the first weeks after biceps tendon repair or acute distal biceps rupture; stop for sharp elbow pain.",
+"تجنّب في الأسابيع الأولى بعد إصلاح وتر ذات الرأسين أو تمزقه الحاد؛ توقف عند ألم حاد بالمرفق."
+]
+},
+{
+"s": [
+[
+"3 sets × 10–12 reps, 2–3 days/week, rest 60 s",
+"3 مجموعات × 10–12 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s"
+],
+[
+"3 sets × 8–12 reps, 2–3 days/week, rest 60–90 s",
+"3 مجموعات × 8–12 تكراراً، 2–3 أيام أسبوعياً، راحة 60–90 s"
+]
+],
+"t": [
+"Hold 30 s × 3, 1–2×/day, to mild tension only",
+"ثبات 30 ثانية × 3، مرة أو مرتين يومياً، حتى شد خفيف فقط"
+],
+"p": [
+"Start: band push-down / wall push-up → Then: cable push-down, incline push-up → Advanced: close-grip push-up, dips",
+"البداية: سحب بشريط أو ضغط على الحائط ← بعدها: كيبل وضغط مائل ← متقدم: ضغط بقبضة ضيقة ومتوازي"
+],
+"w": [
+"Keep elbows stable; avoid heavy overhead loading with shoulder pain or elbow tendinopathy flare.",
+"ثبّت المرفقين؛ تجنّب الأحمال الثقيلة فوق الرأس مع ألم الكتف أو التهاب وتر المرفق."
+]
+},
+{
+"s": [
+[
+"3 sets × 10–12 reps, 2–3 days/week, rest 60 s; light weight, stop at 90°",
+"3 مجموعات × 10–12 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s؛ وزن خفيف وتوقف عند 90°"
+],
+[
+"3 sets × 10–12 reps, 2–3 days/week, rest 60 s",
+"3 مجموعات × 10–12 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s"
+]
+],
+"t": [
+"Hold 20–30 s × 2–3, 1–2×/day, to mild tension only",
+"ثبات 20–30 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط"
+],
+"p": [
+"Start: no weight, pain-free arc → Then: 0.5–2 kg or light band → Advanced: heavier load, slow tempo",
+"البداية: بدون وزن في قوس بلا ألم ← بعدها: 0.5–2 كجم أو شريط خفيف ← متقدم: حمل أكبر وإيقاع بطيء"
+],
+"w": [
+"Painful arc between 60–120° suggests impingement: keep the range below pain and avoid raising with internal rotation.",
+"ألم بين 60–120° يوحي بالاصطدام: ابقَ تحت حد الألم وتجنّب الرفع مع تدوير داخلي."
+]
+},
+{
+"s": [
+[
+"2 sets × 10–15 reps, 2–3 days/week, rest 60 s; very light weight 0.5–1 kg",
+"2 مجموعات × 10–15 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s؛ وزن خفيف جداً 0.5–1 كجم"
+],
+[
+"2 sets × 10–15 reps, daily days/week",
+"2 مجموعات × 10–15 تكراراً، daily أيام أسبوعياً"
+]
+],
+"t": [
+"Hold 20 s × 2, 1–2×/day, to mild tension only; only if pain-free",
+"ثبات 20 ثانية × 2، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ فقط إن كان بلا ألم"
+],
+"p": [
+"Start: isometric abduction at 0–30° → Then: light scaption with band → Advanced: weighted scaption, overhead work",
+"البداية: انقباض ثابت للتبعيد عند 0–30° ← بعدها: رفع بمستوى اللوح بشريط خفيف ← متقدم: رفع بوزن وعمل فوق الرأس"
+],
+"w": [
+"Avoid forceful stretching and loaded overhead work in acute impingement or after rotator cuff repair unless the surgeon allows.",
+"تجنّب الإطالة القوية والأحمال فوق الرأس في الاصطدام الحاد أو بعد إصلاح الكفة إلا بإذن الجراح."
+]
+},
+{
+"s": [
+[
+"3 sets × 12–15 reps, 2–3 days/week, rest 45–60 s",
+"3 مجموعات × 12–15 تكراراً، 2–3 أيام أسبوعياً، راحة 45–60 s"
+],
+[
+"3 sets × 10–12 reps, 2–3 days/week, rest 60 s; 0.5–3 kg",
+"3 مجموعات × 10–12 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s؛ 0.5–3 كجم"
+]
+],
+"t": [
+"Hold 30 s × 3, 1–2×/day, to mild tension only",
+"ثبات 30 ثانية × 3، مرة أو مرتين يومياً، حتى شد خفيف فقط"
+],
+"p": [
+"Start: isometric against wall → Then: light band, elbow at side with towel roll → Advanced: 90/90 external rotation, plyometric catch",
+"البداية: انقباض ثابت ضد الحائط ← بعدها: شريط خفيف والمرفق بجانب الجسم مع منشفة ← متقدم: تدوير 90/90 وتمارين مرتدة"
+],
+"w": [
+"Keep a towel roll under the arm; stop if there is a pinching pain at the front of the shoulder.",
+"ضع منشفة مطوية تحت الذراع؛ توقف عند ألم قرص أمام الكتف."
+]
+},
+{
+"s": [
+[
+"3 sets × 12–15 reps, 2–3 days/week, rest 45–60 s",
+"3 مجموعات × 12–15 تكراراً، 2–3 أيام أسبوعياً، راحة 45–60 s"
+],
+[
+"3 sets × 8–10 reps, 2–3 days/week, rest 60 s",
+"3 مجموعات × 8–10 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s"
+]
+],
+"t": [
+"Hold 20–30 s × 3, 1–2×/day, to mild tension only; avoid in anterior instability",
+"ثبات 20–30 ثانية × 3، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ تجنّب مع عدم ثبات الكتف الأمامي"
+],
+"p": [
+"Start: isometric internal rotation → Then: light band at the side → Advanced: band at 90° abduction, push-up variations",
+"البداية: انقباض ثابت للتدوير الداخلي ← بعدها: شريط خفيف بجانب الجسم ← متقدم: شريط عند تبعيد 90° وتنويعات الضغط"
+],
+"w": [
+"Avoid end-range external-rotation stretching after anterior dislocation or subscapularis repair.",
+"تجنّب إطالة نهاية التدوير الخارجي بعد خلع الكتف الأمامي أو إصلاح تحت الكتف."
+]
+},
+{
+"s": [
+[
+"3 sets × 8–12 reps, 2–3 days/week, rest 60–90 s",
+"3 مجموعات × 8–12 تكراراً، 2–3 أيام أسبوعياً، راحة 60–90 s"
+],
+[
+"3 sets × 10–12 reps, 2–3 days/week, rest 60 s",
+"3 مجموعات × 10–12 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s"
+]
+],
+"t": [
+"Hold 30 s × 2–3, 1–2×/day, to mild tension only; both heights",
+"ثبات 30 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ على الارتفاعين"
+],
+"p": [
+"Start: wall push-up / light band → Then: knee or incline push-up, dumbbell press → Advanced: full push-up, bench press",
+"البداية: ضغط على الحائط أو شريط خفيف ← بعدها: ضغط على الركبة أو مائل ودمبل ← متقدم: ضغط كامل وبنش برس"
+],
+"w": [
+"Take care in the first 6–12 weeks after pectoralis tendon repair or anterior shoulder instability.",
+"احذر في أول 6–12 أسبوعاً بعد إصلاح وتر الصدرية أو عدم ثبات الكتف الأمامي."
+]
+},
+{
+"s": [
+[
+"3 sets × 8–12 reps, 2–3 days/week, rest 60–90 s",
+"3 مجموعات × 8–12 تكراراً، 2–3 أيام أسبوعياً، راحة 60–90 s"
+],
+[
+"3 sets × 10–12 reps, 2–3 days/week, rest 60 s",
+"3 مجموعات × 10–12 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s"
+]
+],
+"t": [
+"Hold 20–30 s × 3, 1–2×/day, to mild tension only",
+"ثبات 20–30 ثانية × 3، مرة أو مرتين يومياً، حتى شد خفيف فقط"
+],
+"p": [
+"Start: band pull-down → Then: lat pull-down, assisted pull-up → Advanced: bodyweight pull-up",
+"البداية: سحب بشريط ← بعدها: سحب علوي وعقلة بمساعدة ← متقدم: عقلة بوزن الجسم"
+],
+"w": [
+"Avoid end-range overhead stretching if the shoulder is unstable or painful at the top.",
+"تجنّب الإطالة فوق الرأس في نهاية المدى مع عدم الثبات أو الألم."
+]
+},
+{
+"s": [
+[
+"3 sets × 12–15 reps, 2–3 days/week, rest 60 s",
+"3 مجموعات × 12–15 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s"
+],
+[
+"3 sets × 10–12 reps, 2–3 days/week, rest 60 s; below shoulder height",
+"3 مجموعات × 10–12 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s؛ تحت مستوى الكتف"
+]
+],
+"t": [
+"Hold 30 s × 2–3, 1–2×/day, to mild tension only",
+"ثبات 30 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط"
+],
+"p": [
+"Start: shrug without weight → Then: 3–8 kg dumbbells → Advanced: heavier load, farmer carry",
+"البداية: رفع الكتفين بدون وزن ← بعدها: دمبل 3–8 كجم ← متقدم: حمل أثقل ومشي بالأوزان"
+],
+"w": [
+"Avoid upright row above shoulder height if impingement is present; do not force the neck stretch.",
+"تجنّب السحب العمودي فوق الكتف مع الاصطدام؛ لا تجبر إطالة الرقبة."
+]
+},
+{
+"s": [
+[
+"3 sets × 10–12 reps, 2–3 days/week, rest 45–60 s; no weight to 1–2 kg",
+"3 مجموعات × 10–12 تكراراً، 2–3 أيام أسبوعياً، راحة 45–60 s؛ بدون وزن حتى 1–2 كجم"
+],
+[
+"3 sets × 12–15 reps, 2–3 days/week, rest 60 s",
+"3 مجموعات × 12–15 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s"
+]
+],
+"t": [
+"Hold 20–30 s × 2, 1–2×/day, to mild tension only",
+"ثبات 20–30 ثانية × 2، مرة أو مرتين يومياً، حتى شد خفيف فقط"
+],
+"p": [
+"Start: prone T/Y without weight → Then: 1–2 kg or band → Advanced: single-arm rows, face pulls",
+"البداية: T وY منبطحاً بدون وزن ← بعدها: 1–2 كجم أو شريط ← متقدم: سحب بذراع واحدة وface pull"
+],
+"w": [
+"Stop if neck or upper-trapezius takes over (shoulder shrug); keep chin tucked.",
+"توقف إن سيطرت الرقبة أو المنحرفة العلوية (رفع الكتف)؛ ابقِ الذقن للداخل."
+]
+},
+{
+"s": [
+[
+"3 sets × 12–15 reps, 2–3 days/week, rest 45 s; hold squeeze 3–5 s",
+"3 مجموعات × 12–15 تكراراً، 2–3 أيام أسبوعياً، راحة 45 s؛ ثبات الضم 3–5 ثوانٍ"
+],
+[
+"3 sets × 10–12 reps, 2–3 days/week, rest 45–60 s",
+"3 مجموعات × 10–12 تكراراً، 2–3 أيام أسبوعياً، راحة 45–60 s"
+]
+],
+"t": [
+"Hold 20–30 s × 2–3, 1–2×/day, to mild tension only",
+"ثبات 20–30 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط"
+],
+"p": [
+"Start: squeezes without load → Then: light band rows → Advanced: heavy band / cable rows",
+"البداية: ضم بدون حمل ← بعدها: سحب بشريط خفيف ← متقدم: سحب بشريط أقوى أو كيبل"
+],
+"w": [
+"Avoid over-stretching the interscapular region in the presence of scapular winging or thoracic pain.",
+"تجنّب فرط الإطالة بين اللوحين مع بروز اللوح أو ألم الصدر."
+]
+},
+{
+"s": [
+[
+"3 sets × 10–15 reps, 2–3 days/week, rest 45–60 s",
+"3 مجموعات × 10–15 تكراراً، 2–3 أيام أسبوعياً، راحة 45–60 s"
+],
+[
+"3 sets × 10–12 reps, 2–3 days/week, rest 60 s",
+"3 مجموعات × 10–12 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s"
+]
+],
+"t": [
+"Hold 20–30 s × 2–3, 1–2×/day, to mild tension only",
+"ثبات 20–30 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط"
+],
+"p": [
+"Start: wall push-up plus → Then: knee push-up plus → Advanced: full push-up plus, overhead press",
+"البداية: ضغط بلس على الحائط ← بعدها: ضغط بلس على الركبة ← متقدم: ضغط بلس كامل وضغط فوق الرأس"
+],
+"w": [
+"In a long-thoracic-nerve palsy begin only after reinnervation signs; avoid overhead loading early.",
+"في شلل العصب الصدري الطويل ابدأ بعد ظهور علامات عودة التعصيب؛ تجنّب الأحمال فوق الرأس مبكراً."
+]
+},
+{
+"s": [
+[
+"3 sets × 10–12 reps, 2–3 days/week, rest 60 s",
+"3 مجموعات × 10–12 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s"
+]
+],
+"t": [
+"Hold 20–30 s × 3, 1–2×/day, to mild tension only; gentle; do not pull the head",
+"ثبات 20–30 ثانية × 3، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ بلطف؛ لا تسحب الرأس بقوة"
+],
+"p": [
+"Start: no weight → Then: light dumbbell 2–4 kg → Advanced: moderate load with scapular control",
+"البداية: بدون وزن ← بعدها: دمبل خفيف 2–4 كجم ← متقدم: حمل متوسط مع تحكم باللوح"
+],
+"w": [
+"Avoid forceful neck stretching with radicular arm symptoms, dizziness or neck instability.",
+"تجنّب الإطالة القوية للرقبة مع أعراض جذرية بالذراع أو دوخة أو عدم ثبات."
+]
+},
+{
+"s": [
+[
+"3 sets × 10 reps, 2–3 days/week, rest 30 s; hold 10 s each",
+"3 مجموعات × 10 تكراراً، 2–3 أيام أسبوعياً، راحة 30 s؛ ثبات 10 ثوانٍ لكل مرة"
+],
+[
+"3 × hold 5–10 s, daily; light hand pressure, no movement",
+"3 × ثبات 5–10 ثانية، يومياً؛ ضغط يد خفيف بدون حركة"
+]
+],
+"t": [
+"Hold 20–30 s × 2, 1–2×/day, to mild tension only; very gentle",
+"ثبات 20–30 ثانية × 2، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ بلطف شديد"
+],
+"p": [
+"Start: chin tuck supine → Then: chin tuck with head lift → Advanced: upright chin tuck against band",
+"البداية: سحب الذقن مستلقياً ← بعدها: سحب الذقن مع رفع الرأس ← متقدم: سحب الذقن واقفاً ضد شريط"
+],
+"w": [
+"Avoid neck stretching in acute whiplash, suspected instability, vertebral artery symptoms or arm radiculopathy.",
+"تجنّب إطالة الرقبة في إصابة السوط الحادة أو الشك بعدم الثبات أو أعراض الشريان الفقري أو اعتلال الجذور."
+]
+},
+{
+"s": [
+[
+"3 sets × 10–15 reps, 2–3 days/week, rest 45 s",
+"3 مجموعات × 10–15 تكراراً، 2–3 أيام أسبوعياً، راحة 45 s"
+],
+[
+"3 × hold 20–45 s, 3–4 days/week",
+"3 × ثبات 20–45 ثانية، 3–4 أيام أسبوعياً"
+]
+],
+"t": [
+"Hold 20–30 s × 2–3, 1–2×/day, to mild tension only; pain-free only",
+"ثبات 20–30 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ بلا ألم فقط"
+],
+"p": [
+"Start: dead-bug, drawing-in → Then: forearm plank, curl-up → Advanced: plank with arm/leg lift, roll-out",
+"البداية: ديد باغ وشد البطن ← بعدها: بلانك على الساعدين وكرنش ← متقدم: بلانك مع رفع ذراع/ساق وroll-out"
+],
+"w": [
+"Avoid sit-ups and forced flexion in acute disc pain and after abdominal surgery or with diastasis recti.",
+"تجنّب الجلوس من الرقود والثني القسري مع ألم الغضروف الحاد أو بعد جراحة البطن أو انفصال المستقيمتين."
+]
+},
+{
+"s": [
+[
+"3 × hold 20–45 s, 3–4 days/week; each side",
+"3 × ثبات 20–45 ثانية، 3–4 أيام أسبوعياً؛ لكل جانب"
+],
+[
+"3 sets × 10–12 reps, 2–3 days/week, rest 45–60 s",
+"3 مجموعات × 10–12 تكراراً، 2–3 أيام أسبوعياً، راحة 45–60 s"
+]
+],
+"t": [
+"Hold 20–30 s × 2, 1–2×/day, to mild tension only",
+"ثبات 20–30 ثانية × 2، مرة أو مرتين يومياً، حتى شد خفيف فقط"
+],
+"p": [
+"Start: side plank from knees → Then: full side plank, Pallof press → Advanced: side plank with leg lift, cable chops",
+"البداية: بلانك جانبي من الركبتين ← بعدها: بلانك جانبي كامل وبالوف ← متقدم: بلانك جانبي مع رفع الساق وقطع كيبل"
+],
+"w": [
+"Avoid loaded trunk rotation in acute lumbar pain or recent disc injury.",
+"تجنّب لف الجذع بحمل مع الألم القطني الحاد أو إصابة الغضروف الحديثة."
+]
+},
+{
+"s": [
+[
+"3 sets × 8–10 reps, daily days/week; hold 5–10 s, alternate sides",
+"3 مجموعات × 8–10 تكراراً، daily أيام أسبوعياً؛ ثبات 5–10 ثوانٍ مع تبديل الجانبين"
+],
+[
+"3 sets × 10–12 reps, 2–3 days/week, rest 45 s",
+"3 مجموعات × 10–12 تكراراً، 2–3 أيام أسبوعياً، راحة 45 s"
+]
+],
+"t": [
+"Hold 30 s × 2–3, 1–2×/day, to mild tension only; breathe slowly",
+"ثبات 30 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ تنفس ببطء"
+],
+"p": [
+"Start: bird-dog with arms only or legs only → Then: full bird-dog, Superman holds → Advanced: back extension bench, deadlift pattern",
+"البداية: بيرد دوغ بالذراعين أو الساقين فقط ← بعدها: بيرد دوغ كامل وثبات السوبرمان ← متقدم: بنش بسط الظهر ونمط الديدلفت"
+],
+"w": [
+"Keep the spine neutral; avoid end-range extension with facet or stenosis pain.",
+"حافظ على العمود في وضع محايد؛ تجنّب نهاية البسط مع ألم المفاصل الخلفية أو الضيق."
+]
+},
+{
+"s": [
+[
+"3 × hold 20–45 s, 3–4 days/week; each side",
+"3 × ثبات 20–45 ثانية، 3–4 أيام أسبوعياً؛ لكل جانب"
+],
+[
+"3 sets × 10–15 reps, 2–3 days/week, rest 45 s",
+"3 مجموعات × 10–15 تكراراً، 2–3 أيام أسبوعياً، راحة 45 s"
+]
+],
+"t": [
+"Hold 20–30 s × 2–3, 1–2×/day, to mild tension only",
+"ثبات 20–30 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط"
+],
+"p": [
+"Start: side plank from knees → Then: full side plank → Advanced: side plank with weight / suitcase carry",
+"البداية: بلانك جانبي من الركبتين ← بعدها: بلانك جانبي كامل ← متقدم: بلانك جانبي بوزن ومشي بحقيبة"
+],
+"w": [
+"Avoid sharp side-bending stretch when lumbar pain is acute or radiating into the leg.",
+"تجنّب الميل الجانبي الحاد مع ألم قطني حاد أو ممتد للساق."
+]
+},
+{
+"s": [
+[
+"3 sets × 10–15 reps, 2–3 days/week, rest 60 s",
+"3 مجموعات × 10–15 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s"
+],
+[
+"3 sets × 6–10 reps, 2–3 days/week, rest 90 s",
+"3 مجموعات × 6–10 تكراراً، 2–3 أيام أسبوعياً، راحة 90 s"
+]
+],
+"t": [
+"Hold 30 s × 2–3, 1–2×/day, to mild tension only",
+"ثبات 30 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط"
+],
+"p": [
+"Start: double-leg bridge → Then: single-leg bridge, hip thrust → Advanced: barbell hip thrust, squat, deadlift",
+"البداية: جسر بالساقين ← بعدها: جسر بساق واحدة وهيب ثراست ← متقدم: هيب ثراست بالبار وسكوات وديدلفت"
+],
+"w": [
+"Respect hip precautions after hip replacement (avoid deep flexion/adduction) until cleared by the surgeon.",
+"اتبع احتياطات الورك بعد تغيير المفصل (تجنّب الثني العميق والتقريب) حتى يسمح الجراح."
+]
+},
+{
+"s": [
+[
+"3 sets × 12–15 reps, 2–3 days/week, rest 45–60 s",
+"3 مجموعات × 12–15 تكراراً، 2–3 أيام أسبوعياً، راحة 45–60 s"
+],
+[
+"3 sets × 10 steps each way reps, 2–3 days/week, rest 60 s",
+"3 مجموعات × 10 steps each way تكراراً، 2–3 أيام أسبوعياً، راحة 60 s"
+]
+],
+"t": [
+"Hold 30 s × 2–3, 1–2×/day, to mild tension only",
+"ثبات 30 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط"
+],
+"p": [
+"Start: side-lying abduction, clamshell → Then: banded lateral walk, single-leg stance → Advanced: step-down, single-leg squat",
+"البداية: تبعيد جانبي وكلام شل ← بعدها: مشي جانبي بشريط ووقوف على ساق ← متقدم: هبوط درجة وسكوات على ساق"
+],
+"w": [
+"Keep the pelvis level; stop if lateral hip pain (greater trochanter) increases.",
+"ابقِ الحوض مستوياً؛ توقف إن زاد ألم الجانب الخارجي للورك."
+]
+},
+{
+"s": [
+[
+"3 sets × 12–15 reps, 2–3 days/week, rest 45 s",
+"3 مجموعات × 12–15 تكراراً، 2–3 أيام أسبوعياً، راحة 45 s"
+]
+],
+"t": [
+"Hold 30 s × 2–3, 1–2×/day, to mild tension only; stop if buttock pain radiates down the leg",
+"ثبات 30 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ توقف إن امتد ألم الإلية للساق"
+],
+"p": [
+"Start: isometric against the wall → Then: seated band rotation → Advanced: side-lying / standing banded rotation",
+"البداية: انقباض ثابت ضد الحائط ← بعدها: تدوير جلوساً بشريط ← متقدم: تدوير مستلقياً أو واقفاً بشريط"
+],
+"w": [
+"Avoid deep stretching after hip replacement or labral repair; sciatic symptoms need assessment first.",
+"تجنّب الإطالة العميقة بعد تغيير المفصل أو إصلاح الشفا؛ أعراض الوركي تحتاج تقييماً أولاً."
+]
+},
+{
+"s": [
+[
+"3 sets × 10–12 reps, 2–3 days/week, rest 60 s",
+"3 مجموعات × 10–12 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s"
+],
+[
+"3 sets × 8–12 reps, 2–3 days/week, rest 60 s",
+"3 مجموعات × 8–12 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s"
+]
+],
+"t": [
+"Hold 30 s × 3, 1–2×/day, to mild tension only; keep pelvis tilted back",
+"ثبات 30 ثانية × 3، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ أبقِ الحوض مائلاً للخلف"
+],
+"p": [
+"Start: supine heel slide / seated march → Then: standing march with band → Advanced: hanging knee raise",
+"البداية: انزلاق الكعب مستلقياً أو مشي جلوساً ← بعدها: مشي ثابت بشريط ← متقدم: رفع الركبة معلقاً"
+],
+"w": [
+"Avoid forced hip flexion against resistance in anterior hip pain or after hip-flexor strain.",
+"تجنّب ثني الورك بمقاومة مع ألم أمامي أو بعد شد ثانيات الورك."
+]
+},
+{
+"s": [
+[
+"3 sets × 10–12 reps, 2–3 days/week, rest 60 s",
+"3 مجموعات × 10–12 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s"
+],
+[
+"3 sets × 10–15 reps, 2–3 days/week, rest 60 s",
+"3 مجموعات × 10–15 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s"
+]
+],
+"t": [
+"Hold 30 s × 2–3, 1–2×/day, to mild tension only",
+"ثبات 30 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط"
+],
+"p": [
+"Start: quad sets, straight-leg raise, 0–45° mini-squat → Then: leg press, step-up → Advanced: full squat, lunges, single-leg squat",
+"البداية: انقباض الرباعية ورفع الساق المستقيمة وسكوات 0–45° ← بعدها: ليج برس وصعود درجة ← متقدم: سكوات كامل ولانج وسكوات بساق"
+],
+"w": [
+"Keep knee-extension arc pain-free; limit 90–45° open-chain loading in patellofemoral pain and follow ACL/meniscus protocols.",
+"ابقَ ضمن مدى بلا ألم؛ قلّل التقوية المفتوحة من 90 إلى 45° مع ألم الرضفة، واتبع بروتوكول الرباط الصليبي أو الغضروف."
+]
+},
+{
+"s": [
+[
+"3 sets × 10–12 reps, 2–3 days/week, rest 60 s",
+"3 مجموعات × 10–12 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s"
+],
+[
+"3 sets × 8–10 reps, 2–3 days/week, rest 90 s",
+"3 مجموعات × 8–10 تكراراً، 2–3 أيام أسبوعياً، راحة 90 s"
+]
+],
+"t": [
+"Hold 30 s × 3, 1–2×/day, to mild tension only; knee extended",
+"ثبات 30 ثانية × 3، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ الركبة مستقيمة"
+],
+"p": [
+"Start: bridge, light band curl → Then: prone curl with ankle weight, Romanian deadlift → Advanced: Nordic curl, sprint drills",
+"البداية: جسر وثني بشريط خفيف ← بعدها: ثني منبطحاً بوزن وRDL ← متقدم: نوردك وتمارين العدو"
+],
+"w": [
+"After a hamstring strain avoid aggressive stretching early; progress eccentric load gradually.",
+"بعد شد الأوتار تجنّب الإطالة العنيفة مبكراً؛ زد الحمل اللامركزي تدريجياً."
+]
+},
+{
+"s": [
+[
+"3 sets × 10 reps, 2–3 days/week, rest 45 s; squeeze 5 s each",
+"3 مجموعات × 10 تكراراً، 2–3 أيام أسبوعياً، راحة 45 s؛ ضغط 5 ثوانٍ لكل تكرار"
+],
+[
+"3 sets × 10–15 reps, 2–3 days/week, rest 45–60 s",
+"3 مجموعات × 10–15 تكراراً، 2–3 أيام أسبوعياً، راحة 45–60 s"
+]
+],
+"t": [
+"Hold 30 s × 2–3, 1–2×/day, to mild tension only",
+"ثبات 30 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط"
+],
+"p": [
+"Start: ball squeeze with hips/knees bent → Then: side-lying adduction → Advanced: Copenhagen plank",
+"البداية: ضغط كرة والورك والركبة مثنيان ← بعدها: تقريب جانبي مستلقياً ← متقدم: بلانك كوبنهاجن"
+],
+"w": [
+"Avoid sudden or end-range stretching after a groin strain.",
+"تجنّب الإطالة المفاجئة أو في نهاية المدى بعد شد الأربية."
+]
+},
+{
+"s": [
+[
+"3 sets × 12–15 reps, 2–3 days/week, rest 45 s",
+"3 مجموعات × 12–15 تكراراً، 2–3 أيام أسبوعياً، راحة 45 s"
+]
+],
+"t": [
+"Hold 30 s × 2–3, 1–2×/day, to mild tension only; gentle; foam rolling 30–60 s, not on the bony side",
+"ثبات 30 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ بلطف؛ الأسطوانة 30–60 ثانية دون الضغط على العظم"
+],
+"p": [
+"Start: standing abduction without band → Then: with light band → Advanced: banded walks, single-leg work",
+"البداية: تبعيد واقفاً بدون شريط ← بعدها: بشريط خفيف ← متقدم: مشي بشريط وتمارين على ساق"
+],
+"w": [
+"Avoid aggressive foam rolling over the lateral thigh if painful or bruised.",
+"تجنّب الأسطوانة العنيفة على الفخذ الجانبي عند الألم أو الكدمات."
+]
+},
+{
+"s": [
+[
+"3 sets × 10–12 reps, 2–3 days/week, rest 45 s",
+"3 مجموعات × 10–12 تكراراً، 2–3 أيام أسبوعياً، راحة 45 s"
+]
+],
+"t": [
+"Hold 30 s × 2–3, 1–2×/day, to mild tension only",
+"ثبات 30 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط"
+],
+"p": [
+"Start: heel slide supine → Then: seated hip flexion + external rotation → Advanced: standing version with band",
+"البداية: انزلاق الكعب مستلقياً ← بعدها: ثني وتدوير خارجي جلوساً ← متقدم: واقفاً بشريط"
+],
+"w": [
+"Stop if pain at the anterior-superior iliac spine or medial knee (pes anserinus) increases.",
+"توقف إن زاد الألم عند الشوكة الحرقفية الأمامية أو الجانب الداخلي للركبة."
+]
+},
+{
+"s": [
+[
+"3 sets × 12–15 reps, 2–3 days/week, rest 60 s; slow 3 s up / 3 s down",
+"3 مجموعات × 12–15 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s؛ 3 ثوانٍ صعود و3 نزول"
+],
+[
+"3 sets × 8–12 reps, 2–3 days/week, rest 60–90 s",
+"3 مجموعات × 8–12 تكراراً، 2–3 أيام أسبوعياً، راحة 60–90 s"
+]
+],
+"t": [
+"Hold 30 s × 3, 1–2×/day, to mild tension only; straight knee then bent knee",
+"ثبات 30 ثانية × 3، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ بركبة مستقيمة ثم مثنية"
+],
+"p": [
+"Start: double-leg raise → Then: single-leg raise on floor → Advanced: single-leg raise on step with weight",
+"البداية: رفع بالساقين ← بعدها: رفع على ساق واحدة على الأرض ← متقدم: رفع على درجة بوزن"
+],
+"w": [
+"Avoid aggressive loading/stretching in acute Achilles rupture or tendinopathy flare; follow the staged protocol.",
+"تجنّب الأحمال أو الإطالة العنيفة في تمزق أو التهاب وتر أخيل الحاد؛ اتبع البروتوكول المرحلي."
+]
+},
+{
+"s": [
+[
+"3 sets × 15–20 reps, 2–3 days/week, rest 45 s; or walk 10–20 steps on heels",
+"3 مجموعات × 15–20 تكراراً، 2–3 أيام أسبوعياً، راحة 45 s؛ أو مشي 10–20 خطوة على الكعبين"
+]
+],
+"t": [
+"Hold 20–30 s × 2–3, 1–2×/day, to mild tension only",
+"ثبات 20–30 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط"
+],
+"p": [
+"Start: active dorsiflexion, no resistance → Then: light band → Advanced: heel walking, banded eccentric lowering",
+"البداية: ثني ظهري نشط بدون مقاومة ← بعدها: شريط خفيف ← متقدم: مشي على الكعبين ونزول لامركزي بشريط"
+],
+"w": [
+"In foot drop use an AFO for gait safety while strengthening; avoid stretching a paralysed muscle into end range.",
+"مع سقوط القدم استخدم جبيرة AFO لأمان المشي أثناء التقوية؛ تجنّب مط العضلة المشلولة لنهاية المدى."
+]
+},
+{
+"s": [
+[
+"3 sets × 12–15 reps, 2–3 days/week, rest 45 s; short-foot hold 5 s",
+"3 مجموعات × 12–15 تكراراً، 2–3 أيام أسبوعياً، راحة 45 s؛ ثبات القدم القصيرة 5 ثوانٍ"
+]
+],
+"t": [
+"Hold 30 s × 3, 1–2×/day, to mild tension only",
+"ثبات 30 ثانية × 3، مرة أو مرتين يومياً، حتى شد خفيف فقط"
+],
+"p": [
+"Start: seated short-foot → Then: standing short-foot, band inversion → Advanced: single-leg heel raise with inversion bias",
+"البداية: القدم القصيرة جلوساً ← بعدها: واقفاً وقلب بشريط ← متقدم: رفع كعب على ساق مع ميل للداخل"
+],
+"w": [
+"Avoid overloading in tibialis posterior dysfunction until pain settles; support the arch.",
+"تجنّب الحمل الزائد مع قصور الظنبوبية الخلفية حتى يهدأ الألم؛ ادعم القوس."
+]
+},
+{
+"s": [
+[
+"3 sets × 12–15 reps, 2–3 days/week, rest 45 s",
+"3 مجموعات × 12–15 تكراراً، 2–3 أيام أسبوعياً، راحة 45 s"
+],
+[
+"3 × hold 30 s, daily; progress surface firm → foam",
+"3 × ثبات 30 ثانية، يومياً؛ من سطح ثابت إلى إسفنج"
+]
+],
+"t": [
+"Hold 30 s × 2–3, 1–2×/day, to mild tension only; painless range",
+"ثبات 30 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ في مدى بلا ألم"
+],
+"p": [
+"Start: seated band eversion → Then: single-leg stance firm surface → Advanced: foam/wobble board, hopping drills",
+"البداية: قلب للخارج بشريط جلوساً ← بعدها: وقوف على ساق على سطح ثابت ← متقدم: إسفنج أو لوح توازن وقفزات"
+],
+"w": [
+"After an acute ankle sprain wait for swelling control and protected weight-bearing before balance loading.",
+"بعد التواء الكاحل الحاد انتظر ضبط التورم والتحميل المحمي قبل تمارين التوازن."
+]
+},
+{
+"s": [
+[
+"3 sets × 12–15 reps, 2–3 days/week, rest 45–60 s; 0.5–2 kg",
+"3 مجموعات × 12–15 تكراراً، 2–3 أيام أسبوعياً، راحة 45–60 s؛ 0.5–2 كجم"
+],
+[
+"3 sets × 10–12 reps, 2–3 days/week, rest 45–60 s",
+"3 مجموعات × 10–12 تكراراً، 2–3 أيام أسبوعياً، راحة 45–60 s"
+]
+],
+"t": [
+"Hold 30 s × 3, 1–2×/day, to mild tension only; elbow straight",
+"ثبات 30 ثانية × 3، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ المرفق مستقيم"
+],
+"p": [
+"Start: no weight → Then: 1–3 kg → Advanced: eccentric emphasis, grip work",
+"البداية: بدون وزن ← بعدها: 1–3 كجم ← متقدم: تركيز لامركزي وتمارين القبضة"
+],
+"w": [
+"Golfer's-elbow flare: keep load pain-free (≤ 3/10) and avoid forceful gripping with the wrist flexed.",
+"عند التهاب الكوع الغولف: ابقَ الحمل بلا ألم (≤ 3/10) وتجنّب القبضة القوية مع ثني الرسغ."
+]
+},
+{
+"s": [
+[
+"3 sets × 12–15 reps, 2–3 days/week, rest 45–60 s; 0.5–2 kg",
+"3 مجموعات × 12–15 تكراراً، 2–3 أيام أسبوعياً، راحة 45–60 s؛ 0.5–2 كجم"
+],
+[
+"3 sets × 15 reps, daily days/week; slow 3 s lowering; Tyler twist is an alternative",
+"3 مجموعات × 15 تكراراً، daily أيام أسبوعياً؛ نزول بطيء 3 ثوانٍ؛ Tyler twist بديل"
+]
+],
+"t": [
+"Hold 30 s × 3, 1–2×/day, to mild tension only; elbow straight",
+"ثبات 30 ثانية × 3، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ المرفق مستقيم"
+],
+"p": [
+"Start: isometric hold 30–45 s → Then: eccentric with 0.5–1 kg → Advanced: heavier load, grip tasks",
+"البداية: ثبات 30–45 ثانية ← بعدها: لامركزي بـ0.5–1 كجم ← متقدم: حمل أثقل وتمارين قبضة"
+],
+"w": [
+"In tennis elbow keep pain ≤ 3/10 during and after; avoid repeated forceful gripping with the wrist extended.",
+"في كوع التنس ابقَ الألم ≤ 3/10 أثناء وبعد التمرين؛ تجنّب القبضة القوية المتكررة مع بسط الرسغ."
+]
+},
+{
+"s": [
+[
+"1 sets × 10 reps, daily days/week; hold 10 s each, 10 repetitions",
+"1 مجموعات × 10 تكراراً، daily أيام أسبوعياً؛ ثبات 10 ثوانٍ لكل تكرار"
+]
+],
+"t": [
+"Hold 20 s × 2, 1–2×/day, to mild tension only; very gentle",
+"ثبات 20 ثانية × 2، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ بلطف شديد"
+],
+"p": [
+"Start: supine chin tuck → Then: chin tuck with small head lift → Advanced: sitting/standing chin tuck with band",
+"البداية: سحب الذقن مستلقياً ← بعدها: مع رفع بسيط للرأس ← متقدم: سحب الذقن جلوساً أو واقفاً بشريط"
+],
+"w": [
+"Avoid with vertigo, dizziness or neck instability; stop if arm symptoms appear.",
+"تجنّب مع الدوار أو عدم ثبات الرقبة؛ توقف إن ظهرت أعراض بالذراع."
+]
+},
+{
+"s": [
+[
+"3 sets × 10 reps, 2–3 days/week, rest 30 s; hold 5 s",
+"3 مجموعات × 10 تكراراً، 2–3 أيام أسبوعياً، راحة 30 s؛ ثبات 5 ثوانٍ"
+]
+],
+"t": [
+"Hold 20–30 s × 2, 1–2×/day, to mild tension only",
+"ثبات 20–30 ثانية × 2، مرة أو مرتين يومياً، حتى شد خفيف فقط"
+],
+"p": [
+"Start: prone on elbows, small lift → Then: prone head lift 5 s → Advanced: with light resistance band",
+"البداية: منبطحاً على الكوعين برفع بسيط ← بعدها: رفع الرأس منبطحاً 5 ثوانٍ ← متقدم: بمقاومة شريط خفيفة"
+],
+"w": [
+"Avoid end-range extension with radicular or vertebral-artery symptoms.",
+"تجنّب نهاية البسط مع أعراض الجذور أو الشريان الفقري."
+]
+}
+];
+
+/* أ4 part 2: hand, foot, trunk and deep neck muscles (draft - pending physiotherapist review) */
+EXERCISES.push(
+  [/^Coracobrachialis/, {"s": [["Shoulder flexion with horizontal adduction, light dumbbell", "ثني الكتف مع تقريب أفقي بدمبل خفيف"]], "t": [["Doorway stretch with arm extended behind", "إطالة عند الباب والذراع للخلف"]]}],
+  [/^Subclavius/, {"s": [["Scapular depression with band (shoulder depression)", "خفض اللوح بشريط"]], "t": [["Gentle chest-opening stretch with shoulders back", "إطالة لطيفة بفتح الصدر وسحب الكتفين للخلف"]]}],
+  [/^Popliteus/, {"s": [["Terminal knee extension with tibial internal rotation", "بسط نهائي للركبة مع تدوير الساق للداخل"], ["Squat with gentle rotation control (partial range)", "سكوات جزئي مع التحكم في التدوير"]], "t": [["Seated calf and posterior-knee stretch, gentle", "إطالة السمانة وخلف الركبة جلوساً بلطف"]]}],
+  [/^(Flexor pollicis (longus|brevis)|Abductor pollicis brevis|Opponens pollicis)/, {"s": [["Thumb flexion/opposition against putty or rubber band", "ثني الإبهام وتقابله ضد معجون أو رباط مطاطي"], ["Tip-to-tip pinch, then key and tripod pinch with putty", "قرص طرف بطرف ثم قرصة المفتاح والثلاثية بمعجون"]], "t": [["Thumb web-space stretch (thumb out, gentle pull)", "إطالة ثنية الإبهام بسحب لطيف"]]}],
+  [/^Abductor pollicis longus/, {"s": [["Radial deviation with thumb extension, light band", "انحراف كعبري مع بسط الإبهام بشريط خفيف"], ["Hammer radial-deviation raises, forearm neutral", "رفع مطرقة بانحراف كعبري والساعد محايد"]], "t": [["Finkelstein-type gentle stretch (thumb in fist, ulnar deviation)", "إطالة لطيفة على نمط فنكلشتاين"]]}],
+  [/^(Lumbricals of hand|Palmar interossei of hand|Dorsal interossei of hand)/, {"s": [["Finger abduction/adduction against rubber band; paper-grip adduction", "تبعيد وتقريب الأصابع ضد رباط مطاطي وإمساك ورقة"], ["Intrinsic-plus position (knuckles bent, fingers straight) with putty", "وضع المفاصل المشطية مثنية والأصابع مستقيمة مع معجون"]], "t": [["Intrinsic stretch: bend knuckles back with fingers curled, then straighten", "إطالة العضلات الداخلية لليد بحركة بسط المفاصل المشطية مع ثني الأصابع"]]}],
+  [/^(Abductor digiti minimi of hand|Flexor digiti minimi brevis of hand|Opponens digiti minimi of hand)/, {"s": [["Little-finger abduction against band; opposition to thumb", "تبعيد الخنصر ضد شريط وتقابله مع الإبهام"]], "t": [["Gentle hypothenar stretch (palm flat, press little-finger side)", "إطالة لطيفة لبروز الخنصر"]]}],
+  [/^(Abductor hallucis|Flexor hallucis brevis)/, {"s": [["Short-foot exercise with big-toe press-down", "القدم القصيرة مع ضغط الإبهام لأسفل"], ["Toe-yoga: lift the big toe alone, then press only the big toe down", "رفع الإبهام وحده ثم ضغطه وحده لأسفل"]], "t": [["Big-toe extension stretch (pull the toe up, sole of foot flat)", "إطالة بسط الإبهام بسحبه لأعلى"]]}],
+  [/^(Flexor digitorum brevis|Abductor digiti minimi of foot|Flexor accessorius|Flexor digiti minimi brevis of foot|Opponens digiti minimi of foot|Lumbricals of foot|Plantar interossei of foot|Dorsal interossei of foot)/, {"s": [["Towel scrunches / toe curls", "لف منشفة بأصابع القدم"], ["Marble pick-up and toe spreading (toe splay)", "التقاط الكرات الصغيرة وتفريق الأصابع"]], "t": [["Toe flexor/extensor stretch: gently bend the toes up and down by hand", "إطالة الأصابع بثنيها لأعلى ولأسفل بلطف"]]}],
+  [/^Diaphragm/, {"s": [["Diaphragmatic (belly) breathing, supine then sitting", "التنفس البطني مستلقياً ثم جالساً"], ["Inspiratory muscle training with a device (if prescribed)", "تدريب عضلات الشهيق بجهاز (إن وُصف)"]], "t": [["Gentle thoracic opening: lateral rib-cage stretch in sitting", "إطالة لطيفة لجدار الصدر الجانبي جلوساً"]]}],
+  [/^(Pubococcygeus|Puborectalis|Iliococcygeus|Coccygeus|External anal sphincter)/, {"s": [["Pelvic-floor contraction (Kegel): lift and hold, then fully relax", "انقباض قاع الحوض (كيجل): شد وثبات ثم استرخاء كامل"], ["Quick-flick contractions, then contraction during cough/lift", "انقباضات سريعة ثم انقباض أثناء السعال أو الرفع"]], "t": [["Child's pose / happy-baby for pelvic-floor relaxation", "وضعية الطفل أو الطفل السعيد لاسترخاء قاع الحوض"]]}],
+  [/^Serratus posterior/, {"s": [["Deep rib-cage breathing with posterior rib expansion (sitting)", "تنفس عميق يوسّع الأضلاع الخلفية جلوساً"]], "t": [["Thoracic extension over a chair back / foam roll", "بسط الصدر فوق ظهر كرسي أو أسطوانة"]]}],
+  [/^(Rotators \((thoracic|lumbar)|Interspinales \(interspinales (lumborum|thoracis)\)|Intertransversarii \((lateral|medial) lumbar)/, {"s": [["Cat-camel (segmental spinal mobility)", "القطة والجمل (حركة فقرية متدرجة)"], ["Bird-dog with trunk control", "بيرد دوغ مع التحكم بالجذع"]], "t": [["Seated or side-lying gentle trunk rotation", "دوران جذع لطيف جلوساً أو مستلقياً على الجانب"]]}],
+  [/^(Rectus capitis posterior|Obliquus capitis|Rectus capitis lateralis)/, {"s": [["Chin tuck with gentle upper-neck nod (yes-nod)", "سحب الذقن مع إيماءة لطيفة بأعلى الرقبة"], ["Seated head-neck rotation against light hand resistance", "دوران الرأس جلوساً ضد مقاومة يد خفيفة"]], "t": [["Upper-cervical flexion stretch with chin tucked", "إطالة أعلى الرقبة بسحب الذقن"]]}],
+  [/^(Rotators \(cervical|Interspinales \(interspinales cervicis|Intertransversarii \((anterior|posterior) cervical)/, {"s": [["Gentle cervical rotation within pain-free range, then isometric rotation", "دوران رقبة لطيف في مدى بلا ألم ثم انقباض ثابت"], ["Lateral flexion isometrics against the hand", "انقباض ثابت للميل الجانبي ضد اليد"]], "t": [["Gentle active cervical range-of-motion (side-bend and rotation)", "حركات رقبة نشطة لطيفة (ميل ودوران)"]]}],
+  [/^(External intercostal|Internal intercostal|Innermost intercostal|Levatores costarum|Transversus thoracis)/, {"s": [["Lateral costal (rib-cage) breathing with hands on the sides", "تنفس جانبي للأضلاع واليدان على الجانبين"], ["Segmental breathing with elastic band around the chest", "تنفس مقسّم مع شريط مطاطي حول الصدر"]], "t": [["Side-bend stretch with deep inhalation", "ميل جانبي مع شهيق عميق"]]}],
+);
+EX_DOSE.push(
+{"s": [["3 sets × 12–15 reps, 2–3 days/week, rest 45–60 s", "3 مجموعات × 12–15 تكراراً، 2–3 أيام أسبوعياً، راحة 45–60 s"]], "t": ["Hold 20–30 s × 3, 1–2×/day, to mild tension only", "ثبات 20–30 ثانية × 3، مرة أو مرتين يومياً، حتى شد خفيف فقط"], "p": ["Start: isometric against wall → Then: light band or 1–2 kg → Advanced: cable cross-body flexion", "البداية: انقباض ثابت ضد الحائط ← بعدها: شريط خفيف أو 1–2 كجم ← متقدم: كيبل بثني مع تقريب"], "w": ["Stop if tingling appears in the arm (musculocutaneous nerve runs through it).", "توقف إن ظهر تنميل بالذراع (العصب العضلي الجلدي يخترق العضلة)."]},
+{"s": [["2 sets × 10–12 reps, 2–3 days/week, rest 45 s; hold 3–5 s", "2 مجموعات × 10–12 تكراراً، 2–3 أيام أسبوعياً، راحة 45 s؛ ثبات 3–5 ثوانٍ"]], "t": ["Hold 20–30 s × 2, 1–2×/day, to mild tension only", "ثبات 20–30 ثانية × 2، مرة أو مرتين يومياً، حتى شد خفيف فقط"], "p": ["Start: seated shoulder depression → Then: with light band → Advanced: loaded carry, shoulders down", "البداية: خفض الكتف جلوساً ← بعدها: بشريط خفيف ← متقدم: مشي بحمل مع إبقاء الكتفين لأسفل"], "w": ["Avoid forced shoulder-girdle depression with thoracic outlet symptoms (arm tingling, pale hand).", "تجنّب الخفض القسري للحزام الكتفي مع أعراض مخرج الصدر (تنميل أو شحوب اليد)."]},
+{"s": [["3 sets × 12–15 reps, 2–3 days/week, rest 45 s", "3 مجموعات × 12–15 تكراراً، 2–3 أيام أسبوعياً، راحة 45 s"], ["3 sets × 10 reps, 2–3 days/week, rest 60 s", "3 مجموعات × 10 تكراراً، 2–3 أيام أسبوعياً، راحة 60 s"]], "t": ["Hold 20–30 s × 2, 1–2×/day, to mild tension only", "ثبات 20–30 ثانية × 2، مرة أو مرتين يومياً، حتى شد خفيف فقط"], "p": ["Start: quad set with slight rotation → Then: mini-squats 0–45° → Advanced: single-leg squat, downhill walking", "البداية: انقباض الرباعية مع تدوير بسيط ← بعدها: سكوات صغير 0–45° ← متقدم: سكوات على ساق ومشي للأسفل"], "w": ["Posterolateral knee injuries need staged loading; avoid deep flexion with rotation early on.", "إصابات الركن الخلفي الخارجي تحتاج تحميلاً مرحلياً؛ تجنّب الثني العميق مع تدوير مبكراً."]},
+{"s": [["3 sets × 10–15 reps, daily days/week, rest 30 s", "3 مجموعات × 10–15 تكراراً، daily أيام أسبوعياً، راحة 30 s"], ["3 sets × 10 reps, daily days/week; hold 3–5 s", "3 مجموعات × 10 تكراراً، daily أيام أسبوعياً؛ ثبات 3–5 ثوانٍ"]], "t": ["Hold 20–30 s × 3, 1–2×/day, to mild tension only", "ثبات 20–30 ثانية × 3، مرة أو مرتين يومياً، حتى شد خفيف فقط"], "p": ["Start: soft putty, pain-free pinch → Then: medium putty, tripod pinch → Advanced: firm putty, pinch gauge/grip tasks", "البداية: معجون ناعم وقرص بلا ألم ← بعدها: معجون متوسط وقرصة ثلاثية ← متقدم: معجون قاسٍ وأعمال القبضة"], "w": ["Stop if there is thumb-base pain (CMC arthritis) or night numbness; after median-nerve injury use graded, protected loading.", "توقف مع ألم قاعدة الإبهام (خشونة CMC) أو تنميل ليلي؛ بعد إصابة العصب المتوسط استخدم تحميلاً متدرجاً ومحمياً."]},
+{"s": [["3 sets × 12–15 reps, 2–3 days/week, rest 45 s", "3 مجموعات × 12–15 تكراراً، 2–3 أيام أسبوعياً، راحة 45 s"], ["3 sets × 12–15 reps, 2–3 days/week, rest 45 s", "3 مجموعات × 12–15 تكراراً، 2–3 أيام أسبوعياً، راحة 45 s"]], "t": ["Hold 15–20 s × 2–3, 1–2×/day, to mild tension only; stop if sharp pain", "ثبات 15–20 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ توقف عند الألم الحاد"], "p": ["Start: isometric holds → Then: light band / 0.5 kg hammer → Advanced: 1–2 kg hammer, grip tasks", "البداية: انقباض ثابت ← بعدها: شريط خفيف أو مطرقة 0.5 كجم ← متقدم: مطرقة 1–2 كجم وتمارين القبضة"], "w": ["In De Quervain tenosynovitis avoid repeated thumb-wrist loading while painful and avoid aggressive stretching.", "في التهاب De Quervain تجنّب التحميل المتكرر المؤلم وتجنّب الإطالة العنيفة."]},
+{"s": [["3 sets × 10–15 reps, daily days/week, rest 30 s", "3 مجموعات × 10–15 تكراراً، daily أيام أسبوعياً، راحة 30 s"], ["3 sets × 10 reps, daily days/week, rest 30 s", "3 مجموعات × 10 تكراراً، daily أيام أسبوعياً، راحة 30 s"]], "t": ["Hold 20 s × 3, 1–2×/day, to mild tension only", "ثبات 20 ثانية × 3، مرة أو مرتين يومياً، حتى شد خفيف فقط"], "p": ["Start: light rubber band, pain-free → Then: medium band, putty squeeze → Advanced: firm band, functional pinch tasks", "البداية: رباط خفيف بلا ألم ← بعدها: رباط متوسط وضغط معجون ← متقدم: رباط قاسٍ ومهام القبض الوظيفية"], "w": ["After ulnar-nerve injury strengthen only within the available range and prevent claw contracture with night splinting and stretching.", "بعد إصابة العصب الزندي قوِّ ضمن المدى المتاح وامنع تقفّع المخلب بجبيرة ليلية وإطالة."]},
+{"s": [["3 sets × 12–15 reps, daily days/week, rest 30 s", "3 مجموعات × 12–15 تكراراً، daily أيام أسبوعياً، راحة 30 s"]], "t": ["Hold 20 s × 2–3, 1–2×/day, to mild tension only", "ثبات 20 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط"], "p": ["Start: active abduction without resistance → Then: light band → Advanced: putty with opposition grip", "البداية: تبعيد نشط بدون مقاومة ← بعدها: شريط خفيف ← متقدم: معجون مع قبضة التقابل"], "w": ["Avoid pressure on the ulnar side of the palm (Guyon canal) if numbness is present.", "تجنّب الضغط على الجانب الزندي من الكف (قناة غيّون) مع وجود تنميل."]},
+{"s": [["3 sets × 10 reps, daily days/week; hold 5 s", "3 مجموعات × 10 تكراراً، daily أيام أسبوعياً؛ ثبات 5 ثوانٍ"], ["3 sets × 10 reps, daily days/week; hold 5 s", "3 مجموعات × 10 تكراراً، daily أيام أسبوعياً؛ ثبات 5 ثوانٍ"]], "t": ["Hold 20–30 s × 3, 1–2×/day, to mild tension only", "ثبات 20–30 ثانية × 3، مرة أو مرتين يومياً، حتى شد خفيف فقط"], "p": ["Start: seated short-foot → Then: standing short-foot, toe yoga → Advanced: single-leg stance, heel raise with big-toe press", "البداية: القدم القصيرة جلوساً ← بعدها: واقفاً مع toe yoga ← متقدم: وقوف على ساق ورفع كعب مع ضغط الإبهام"], "w": ["Stop if big-toe joint pain (hallux rigidus) or cramping increases; support with an orthosis if advised.", "توقف إن زاد ألم مفصل الإبهام أو التقلص؛ استخدم دعامة إن نُصح بها."]},
+{"s": [["3 sets × 15–20 reps, daily days/week, rest 30 s", "3 مجموعات × 15–20 تكراراً، daily أيام أسبوعياً، راحة 30 s"], ["3 sets × 10 each side reps, daily days/week, rest 30 s", "3 مجموعات × 10 each side تكراراً، daily أيام أسبوعياً، راحة 30 s"]], "t": ["Hold 20–30 s × 2–3, 1–2×/day, to mild tension only", "ثبات 20–30 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط"], "p": ["Start: seated towel scrunch → Then: standing, toe splay, marbles → Advanced: towel scrunch with weight on the towel", "البداية: لف المنشفة جلوساً ← بعدها: واقفاً وتفريق الأصابع والكرات ← متقدم: لف المنشفة مع وزن عليها"], "w": ["Stop if plantar foot cramps or sharp forefoot pain occur; reduce volume with plantar fasciopathy flare.", "توقف مع تقلصات باطن القدم أو ألم حاد بمقدمة القدم؛ قلّل الحجم عند التهاب اللفافة الأخمصية."]},
+{"s": [["2 sets × 5–10 breaths reps, daily days/week; 3–5 min, 2×/day", "2 مجموعات × 5–10 breaths تكراراً، daily أيام أسبوعياً؛ 3–5 دقائق مرتين يومياً"], ["2 sets × 10–15 reps, daily days/week; 30 breaths/day, load set by clinician", "2 مجموعات × 10–15 تكراراً، daily أيام أسبوعياً؛ 30 نفساً يومياً بحمل يحدده المعالج"]], "t": ["Hold 20–30 s × 2–3, 1–2×/day, to mild tension only", "ثبات 20–30 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط"], "p": ["Start: supine, hand on belly → Then: sitting/standing, pursed-lip exhale → Advanced: during walking/exercise, inspiratory trainer", "البداية: مستلقياً مع اليد على البطن ← بعدها: جلوساً أو واقفاً مع زفير بشفاه مزمومة ← متقدم: أثناء المشي أو التمرين وجهاز التدريب"], "w": ["Stop with dizziness, chest pain or breathlessness; get medical clearance in cardiac/lung disease or after thoracic/abdominal surgery.", "توقف مع الدوخة أو ألم الصدر أو ضيق النفس؛ يلزم موافقة طبية مع أمراض القلب والرئة أو بعد جراحات الصدر والبطن."]},
+{"s": [["3 sets × 10 reps, daily days/week; hold 5–10 s, relax equally long", "3 مجموعات × 10 تكراراً، daily أيام أسبوعياً؛ ثبات 5–10 ثوانٍ واسترخاء بنفس المدة"], ["3 sets × 10 reps, daily days/week", "3 مجموعات × 10 تكراراً، daily أيام أسبوعياً"]], "t": ["Hold 30 s × 3, 1–2×/day, to mild tension only; with slow breathing", "ثبات 30 ثانية × 3، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ مع تنفس بطيء"], "p": ["Start: lying, 3–5 s holds → Then: sitting/standing, 10 s holds → Advanced: during functional tasks, squat with contraction", "البداية: مستلقياً بثبات 3–5 ثوانٍ ← بعدها: جلوساً أو واقفاً بثبات 10 ثوانٍ ← متقدم: أثناء المهام الوظيفية وسكوات مع الانقباض"], "w": ["Do not hold the breath or push down; seek pelvic-floor physiotherapist assessment first if pain, prolapse or over-active (tight) floor.", "لا تحبس النفس ولا تدفع لأسفل؛ يلزم تقييم أخصائي قاع الحوض أولاً عند الألم أو الهبوط أو فرط شد القاع."]},
+{"s": [["2 sets × 8–10 breaths reps, daily days/week", "2 مجموعات × 8–10 breaths تكراراً، daily أيام أسبوعياً"]], "t": ["Hold 20–30 s × 2–3, 1–2×/day, to mild tension only", "ثبات 20–30 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط"], "p": ["Start: sitting breathing, hands on lower ribs → Then: with arms overhead → Advanced: with thoracic mobility drills", "البداية: تنفس جلوساً واليدان على الأضلاع السفلية ← بعدها: مع رفع الذراعين ← متقدم: مع تمارين حركة الصدر"], "w": ["Avoid forced extension with rib or thoracic pain after trauma.", "تجنّب البسط القسري مع ألم الأضلاع أو الصدر بعد الإصابة."]},
+{"s": [["2 sets × 10 reps, daily days/week; slow, pain-free range", "2 مجموعات × 10 تكراراً، daily أيام أسبوعياً؛ ببطء وفي مدى بلا ألم"], ["3 sets × 8–10 reps, daily days/week; hold 5 s", "3 مجموعات × 8–10 تكراراً، daily أيام أسبوعياً؛ ثبات 5 ثوانٍ"]], "t": ["Hold 20–30 s × 2, 1–2×/day, to mild tension only", "ثبات 20–30 ثانية × 2، مرة أو مرتين يومياً، حتى شد خفيف فقط"], "p": ["Start: cat-camel on hands and knees → Then: bird-dog → Advanced: bird-dog with band or weight", "البداية: القطة والجمل على اليدين والركبتين ← بعدها: بيرد دوغ ← متقدم: بيرد دوغ بشريط أو وزن"], "w": ["Avoid end-range rotation or flexion in acute disc injury or after spinal fracture/surgery.", "تجنّب نهاية مدى الدوران أو الثني مع إصابة غضروف حادة أو بعد كسر أو جراحة الفقرات."]},
+{"s": [["2 sets × 10 reps, daily days/week; hold 5 s", "2 مجموعات × 10 تكراراً، daily أيام أسبوعياً؛ ثبات 5 ثوانٍ"], ["2 sets × 8–10 reps, daily days/week; isometric, hold 5 s", "2 مجموعات × 8–10 تكراراً، daily أيام أسبوعياً؛ انقباض ثابت 5 ثوانٍ"]], "t": ["Hold 20 s × 2, 1–2×/day, to mild tension only", "ثبات 20 ثانية × 2، مرة أو مرتين يومياً، حتى شد خفيف فقط"], "p": ["Start: supine nod → Then: seated nod with feedback → Advanced: nod during arm movement", "البداية: إيماءة مستلقياً ← بعدها: إيماءة جلوساً مع تغذية راجعة ← متقدم: إيماءة أثناء حركة الذراع"], "w": ["Stop with dizziness, headache or visual symptoms; avoid with suspected upper-cervical instability.", "توقف مع الدوخة أو الصداع أو أعراض الرؤية؛ تجنّب مع الشك بعدم ثبات أعلى الرقبة."]},
+{"s": [["2 sets × 10 reps, daily days/week; hold 5 s", "2 مجموعات × 10 تكراراً، daily أيام أسبوعياً؛ ثبات 5 ثوانٍ"], ["2 sets × 10 reps, daily days/week; hold 5 s", "2 مجموعات × 10 تكراراً، daily أيام أسبوعياً؛ ثبات 5 ثوانٍ"]], "t": ["Hold 15–20 s × 2, 1–2×/day, to mild tension only", "ثبات 15–20 ثانية × 2، مرة أو مرتين يومياً، حتى شد خفيف فقط"], "p": ["Start: active range only → Then: isometrics → Advanced: light band resistance", "البداية: حركة نشطة فقط ← بعدها: انقباض ثابت ← متقدم: مقاومة شريط خفيفة"], "w": ["Avoid with acute whiplash, radicular arm symptoms or vertebral-artery signs until assessed.", "تجنّب مع السوط الحاد أو أعراض الجذور أو علامات الشريان الفقري حتى التقييم."]},
+{"s": [["2 sets × 8–10 breaths reps, daily days/week", "2 مجموعات × 8–10 breaths تكراراً، daily أيام أسبوعياً"], ["2 sets × 8–10 breaths reps, daily days/week", "2 مجموعات × 8–10 breaths تكراراً، daily أيام أسبوعياً"]], "t": ["Hold 20–30 s × 2–3, 1–2×/day, to mild tension only", "ثبات 20–30 ثانية × 2–3، مرة أو مرتين يومياً، حتى شد خفيف فقط"], "p": ["Start: sitting lateral breathing → Then: with band resistance → Advanced: during aerobic walking", "البداية: تنفس جانبي جلوساً ← بعدها: مع مقاومة الشريط ← متقدم: أثناء المشي الهوائي"], "w": ["Stop with chest pain or breathlessness; use caution after rib fracture or thoracic surgery.", "توقف مع ألم الصدر أو ضيق النفس؛ احذر بعد كسر الأضلاع أو جراحة الصدر."]}
+);
+
+/* أ4 part 3: face, jaw, hyoid muscles (draft - pending physiotherapist / dentist / swallowing-therapist review) */
+EXERCISES.push(
+  [/^(Frontalis|Occipitalis|Temporoparietalis)/, {"s": [["Slow brow raise in front of a mirror, both sides equally", "رفع الحاجبين ببطء أمام المرآة بتماثل"]], "t": [["Gentle forehead massage with fingertips, upward strokes", "تدليك لطيف للجبهة بأطراف الأصابع لأعلى"]]}],
+  [/^(Orbicularis oculi|Corrugator supercilii|Procerus)/, {"s": [["Gentle eye closure, then slow forceful-as-tolerated closure with hold", "إغلاق العين برفق ثم بقوة متدرجة مع ثبات"], ["Frown and relax (corrugator) in front of a mirror", "تقطيب الحاجبين ثم الاسترخاء أمام المرآة"]], "t": [["Warm compress and gentle massage around the eye", "كمادة دافئة وتدليك لطيف حول العين"]]}],
+  [/^(Nasalis|Depressor septi nasi)/, {"s": [["Nostril flare in front of a mirror (sniff-in)", "توسيع فتحتي الأنف أمام المرآة"]], "t": [["Gentle massage along the sides of the nose", "تدليك لطيف على جانبي الأنف"]]}],
+  [/^(Zygomaticus|Levator labii superioris|Levator anguli oris|Risorius)/, {"s": [["Slow smile with closed lips, then with teeth, in front of a mirror", "ابتسامة بطيئة بشفاه مغلقة ثم مع الأسنان أمام المرآة"], ["Lip corner lift against light finger resistance", "رفع زاوية الفم ضد مقاومة إصبع خفيفة"]], "t": [["Gentle cheek massage in upward circles", "تدليك لطيف للخد بحركات دائرية لأعلى"]]}],
+  [/^(Depressor labii inferioris|Depressor anguli oris|Mentalis|Platysma)/, {"s": [["Lower-lip depression (\"ee\"/\"oo\" shapes), slow", "خفض الشفة السفلى بنطق \"إي\" و\"أو\" ببطء"], ["Chin wrinkle with lower-lip push-up (mentalis)", "تجعيد الذقن ودفع الشفة السفلى لأعلى"]], "t": [["Gentle chin and neck-skin massage", "تدليك لطيف للذقن وجلد الرقبة"]]}],
+  [/^(Orbicularis oris|Buccinator)/, {"s": [["Lip seal and pucker/relax (kiss–smile alternation)", "ضم الشفاه وتقبيلها ثم الابتسام بالتبادل"], ["Cheek puff, hold air and move it side to side", "نفخ الخدين وتحريك الهواء يميناً ويساراً"]], "t": [["Gentle massage inside and outside the cheek", "تدليك لطيف للخد من الداخل والخارج"]]}],
+  [/^(Masseter|Temporalis|Medial pterygoid)/, {"s": [["Resisted jaw closing (isometric, chin supported with the hand)", "إغلاق الفك بمقاومة ثابتة مع إسناد الذقن باليد"], ["Controlled opening–closing \"goldfish\" with tongue on palate", "فتح وغلق متحكم به مع اللسان على سقف الحلق"]], "t": [["Passive jaw stretch: 2–3 stacked fingers between teeth, hold; heat before", "إطالة الفك بإصبعين أو ثلاثة بين الأسنان؛ حرارة قبلها"]]}],
+  [/^Lateral pterygoid/, {"s": [["Resisted jaw protrusion and lateral glide with finger resistance", "دفع الفك للأمام وللجانبين ضد مقاومة إصبع"], ["Controlled opening with the tongue on the palate", "فتح متحكم به مع اللسان على سقف الحلق"]], "t": [["Gentle lateral jaw glides, relaxed", "حركات جانبية لطيفة للفك باسترخاء"]]}],
+  [/^(Digastric|Mylohyoid|Geniohyoid|Stylohyoid)/, {"s": [["Resisted jaw opening against the hand (isometric)", "فتح الفك ضد اليد (انقباض ثابت)"], ["Mendelsohn manoeuvre: hold the larynx up at mid-swallow (SLT guided)", "مناورة مندلسون: إبقاء الحنجرة مرتفعة وسط البلع (بتوجيه أخصائي)"]], "t": [["Gentle neck and floor-of-mouth soft-tissue release (clinician guided)", "تحرير لطيف لأنسجة الرقبة وقاع الفم (بتوجيه المعالج)"]]}],
+  [/^(Sternohyoid|Omohyoid|Sternothyroid|Thyrohyoid)/, {"s": [["Shaker head-lift (supine, head raised toward the toes, shoulders down)", "تمرين شيكر: رفع الرأس مستلقياً نحو القدمين مع بقاء الكتفين"], ["Effortful swallow / tongue-hold swallow (SLT guided)", "بلع بمجهود أو بلع مع حبس اللسان (بتوجيه أخصائي)"]], "t": [["Gentle anterior-neck soft-tissue stretch, chin slightly up", "إطالة لطيفة لأنسجة الرقبة الأمامية مع رفع الذقن قليلاً"]]}],
+);
+EX_DOSE.push(
+{"s": [["2 sets × 10 reps, daily days/week; 3 sessions/day, small range", "2 مجموعات × 10 تكراراً، daily أيام أسبوعياً؛ 3 مرات يومياً بمدى صغير"]], "t": ["Hold 10–15 s × 2, 1–2×/day, to mild tension only; massage 2–3 min", "ثبات 10–15 ثانية × 2، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ تدليك 2–3 دقائق"], "p": ["Start: assisted by fingers on the weak side → Then: active unassisted raise → Advanced: raise with slight hold 3 s", "البداية: بمساعدة الأصابع على الجانب الضعيف ← بعدها: رفع نشط بدون مساعدة ← متقدم: رفع مع ثبات 3 ثوانٍ"], "w": ["In Bell's palsy keep effort low and movements small and symmetrical (mirror feedback); avoid forceful grimacing, which can increase synkinesis; early massage/exercise timing per the treating physician.", "في شلل بيل ابقِ المجهود خفيفاً والحركات صغيرة ومتماثلة (أمام مرآة)؛ تجنّب التكشير القوي لأنه يزيد الحركات المصاحبة؛ توقيت التمارين حسب الطبيب المعالج."]},
+{"s": [["2 sets × 10 reps, daily days/week; hold 2–3 s", "2 مجموعات × 10 تكراراً، daily أيام أسبوعياً؛ ثبات 2–3 ثوانٍ"], ["2 sets × 8–10 reps, daily days/week", "2 مجموعات × 8–10 تكراراً، daily أيام أسبوعياً"]], "t": ["Hold 10 s × 2, 1–2×/day, to mild tension only; massage 2–3 min", "ثبات 10 ثانية × 2، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ تدليك 2–3 دقائق"], "p": ["Start: light closure → Then: closure with hold → Advanced: blinking drills, symmetrical", "البداية: إغلاق خفيف ← بعدها: إغلاق مع ثبات ← متقدم: تمارين الرمش بتماثل"], "w": ["If the eye does not close fully, protect the cornea (lubricating drops, night eye cover) before exercising; urgent review for eye pain or redness.", "إن لم تُغلق العين كلياً احمِ القرنية (قطرة مرطبة وغطاء ليلي) قبل التمارين؛ راجع طبيباً فوراً عند ألم العين أو احمرارها."]},
+{"s": [["2 sets × 10 reps, daily days/week", "2 مجموعات × 10 تكراراً، daily أيام أسبوعياً"]], "t": ["Hold 10 s × 2, 1–2×/day, to mild tension only", "ثبات 10 ثانية × 2، مرة أو مرتين يومياً، حتى شد خفيف فقط"], "p": ["Start: small flare → Then: flare with hold 3 s → Advanced: symmetrical flare while smiling", "البداية: توسيع صغير ← بعدها: توسيع مع ثبات 3 ثوانٍ ← متقدم: توسيع متماثل مع الابتسام"], "w": ["In Bell's palsy keep effort low and movements small and symmetrical (mirror feedback); avoid forceful grimacing, which can increase synkinesis; early massage/exercise timing per the treating physician.", "في شلل بيل ابقِ المجهود خفيفاً والحركات صغيرة ومتماثلة (أمام مرآة)؛ تجنّب التكشير القوي لأنه يزيد الحركات المصاحبة؛ توقيت التمارين حسب الطبيب المعالج."]},
+{"s": [["2 sets × 10 reps, daily days/week; 3 sessions/day", "2 مجموعات × 10 تكراراً، daily أيام أسبوعياً؛ 3 مرات يومياً"], ["2 sets × 8–10 reps, daily days/week; hold 3 s", "2 مجموعات × 8–10 تكراراً، daily أيام أسبوعياً؛ ثبات 3 ثوانٍ"]], "t": ["Hold 10–15 s × 2, 1–2×/day, to mild tension only; massage 2–3 min", "ثبات 10–15 ثانية × 2، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ تدليك 2–3 دقائق"], "p": ["Start: closed-lip smile, assisted → Then: symmetrical smile unassisted → Advanced: smile with speech tasks", "البداية: ابتسامة بشفاه مغلقة بمساعدة ← بعدها: ابتسامة متماثلة بدون مساعدة ← متقدم: ابتسامة مع مهام الكلام"], "w": ["In Bell's palsy keep effort low and movements small and symmetrical (mirror feedback); avoid forceful grimacing, which can increase synkinesis; early massage/exercise timing per the treating physician.", "في شلل بيل ابقِ المجهود خفيفاً والحركات صغيرة ومتماثلة (أمام مرآة)؛ تجنّب التكشير القوي لأنه يزيد الحركات المصاحبة؛ توقيت التمارين حسب الطبيب المعالج."]},
+{"s": [["2 sets × 10 reps, daily days/week", "2 مجموعات × 10 تكراراً، daily أيام أسبوعياً"], ["2 sets × 8–10 reps, daily days/week", "2 مجموعات × 8–10 تكراراً، daily أيام أسبوعياً"]], "t": ["Hold 10 s × 2, 1–2×/day, to mild tension only", "ثبات 10 ثانية × 2، مرة أو مرتين يومياً، حتى شد خفيف فقط"], "p": ["Start: small range → Then: with mirror feedback → Advanced: while speaking", "البداية: مدى صغير ← بعدها: مع مرآة ← متقدم: أثناء الكلام"], "w": ["In Bell's palsy keep effort low and movements small and symmetrical (mirror feedback); avoid forceful grimacing, which can increase synkinesis; early massage/exercise timing per the treating physician.", "في شلل بيل ابقِ المجهود خفيفاً والحركات صغيرة ومتماثلة (أمام مرآة)؛ تجنّب التكشير القوي لأنه يزيد الحركات المصاحبة؛ توقيت التمارين حسب الطبيب المعالج."]},
+{"s": [["2 sets × 10 reps, daily days/week; hold 3–5 s", "2 مجموعات × 10 تكراراً، daily أيام أسبوعياً؛ ثبات 3–5 ثوانٍ"], ["2 sets × 10 reps, daily days/week; hold 5 s", "2 مجموعات × 10 تكراراً، daily أيام أسبوعياً؛ ثبات 5 ثوانٍ"]], "t": ["Hold 10–15 s × 2, 1–2×/day, to mild tension only", "ثبات 10–15 ثانية × 2، مرة أو مرتين يومياً، حتى شد خفيف فقط"], "p": ["Start: lip closure with finger support → Then: puff and hold 5 s → Advanced: drinking through a straw, whistling", "البداية: إغلاق الشفاه بدعم إصبع ← بعدها: نفخ وثبات 5 ثوانٍ ← متقدم: الشرب بالشفاط والصفير"], "w": ["Stop if there is leakage of fluids or drooling worsening; check swallowing safety with a speech/swallowing therapist.", "توقف إن زاد تسرب السوائل أو سيلان اللعاب؛ يلزم تقييم أمان البلع مع أخصائي تخاطب وبلع."]},
+{"s": [["2 sets × 10 reps, daily days/week; hold 5 s, light force", "2 مجموعات × 10 تكراراً، daily أيام أسبوعياً؛ ثبات 5 ثوانٍ بقوة خفيفة"], ["2 sets × 6–10 reps, daily days/week", "2 مجموعات × 6–10 تكراراً، daily أيام أسبوعياً"]], "t": ["Hold 20–30 s × 3–5, 1–2×/day, to mild tension only; 5×/day", "ثبات 20–30 ثانية × 3–5، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ 5 مرات يومياً"], "p": ["Start: isometric with the hand → Then: controlled opening to pain-free limit → Advanced: gradual increase in opening width (mm)", "البداية: انقباض ثابت باليد ← بعدها: فتح متحكم به لحد بلا ألم ← متقدم: زيادة تدريجية في اتساع الفتح (مم)"], "w": ["Stop with joint locking, clicking with pain or recent jaw fracture/dislocation; avoid chewing hard food during flare; consult the dentist for TMJ disorders.", "توقف مع انغلاق المفصل أو فرقعة مؤلمة أو كسر/خلع حديث بالفك؛ تجنّب المضغ القاسي أثناء النوبة؛ استشر طبيب الأسنان لاضطرابات المفصل الفكي."]},
+{"s": [["2 sets × 10 reps, daily days/week; hold 3–5 s", "2 مجموعات × 10 تكراراً، daily أيام أسبوعياً؛ ثبات 3–5 ثوانٍ"], ["2 sets × 6–10 reps, daily days/week", "2 مجموعات × 6–10 تكراراً، daily أيام أسبوعياً"]], "t": ["Hold 20 s × 3, 1–2×/day, to mild tension only; pain-free range", "ثبات 20 ثانية × 3، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ مدى بلا ألم"], "p": ["Start: active glides, no resistance → Then: light finger resistance → Advanced: functional chewing retraining", "البداية: انزلاق نشط بدون مقاومة ← بعدها: مقاومة إصبع خفيفة ← متقدم: إعادة تدريب المضغ الوظيفي"], "w": ["Stop with locking, deviation with pain or acute disc displacement; dentist/maxillofacial review first.", "توقف مع الانغلاق أو انحراف مؤلم أو إزاحة حادة للقرص؛ يلزم تقييم طبيب أسنان أو جراحة فكين أولاً."]},
+{"s": [["2 sets × 10 reps, daily days/week; hold 5 s", "2 مجموعات × 10 تكراراً، daily أيام أسبوعياً؛ ثبات 5 ثوانٍ"], ["2 sets × 5–10 reps, daily days/week; only with a swallowing therapist", "2 مجموعات × 5–10 تكراراً، daily أيام أسبوعياً؛ مع أخصائي بلع فقط"]], "t": ["Hold 15–20 s × 2, 1–2×/day, to mild tension only; very gentle", "ثبات 15–20 ثانية × 2، مرة أو مرتين يومياً، حتى شد خفيف فقط؛ بلطف شديد"], "p": ["Start: isometric opening → Then: opening with light resistance → Advanced: swallow-specific drills with therapist", "البداية: فتح ثابت ← بعدها: فتح بمقاومة خفيفة ← متقدم: تدريبات بلع مع الأخصائي"], "w": ["Swallowing exercises need a speech/swallowing therapist assessment first (aspiration risk); stop with choking, coughing or voice change.", "تمارين البلع تحتاج تقييم أخصائي تخاطب وبلع أولاً (خطر الاستنشاق)؛ توقف مع الاختناق أو السعال أو تغيّر الصوت."]},
+{"s": [["3 × hold 30 s, daily; plus 30 repetitions of 1-s lifts, per protocol", "3 × ثبات 30 ثانية، يومياً؛ بالإضافة إلى 30 رفعة ثانية واحدة حسب البروتوكول"], ["2 sets × 10 reps, daily days/week; only with a swallowing therapist", "2 مجموعات × 10 تكراراً، daily أيام أسبوعياً؛ مع أخصائي بلع فقط"]], "t": ["Hold 15–20 s × 2, 1–2×/day, to mild tension only", "ثبات 15–20 ثانية × 2، مرة أو مرتين يومياً، حتى شد خفيف فقط"], "p": ["Start: isometric holds 10 s → Then: 30 s holds ×3 → Advanced: adding 30 repetitions", "البداية: ثبات 10 ثوانٍ ← بعدها: ثبات 30 ثانية × 3 ← متقدم: إضافة 30 تكراراً"], "w": ["Avoid the Shaker exercise with neck pain, cervical spine disease, recent neck surgery or vertigo; start with a swallowing therapist and a medical assessment of aspiration risk.", "تجنّب شيكر مع ألم الرقبة أو أمراض الفقرات العنقية أو جراحة حديثة أو الدوار؛ ابدأ مع أخصائي بلع وتقييم طبي لخطر الاستنشاق."]}
+);

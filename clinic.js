@@ -89,10 +89,11 @@
   A.panelExtra = (e) => {
     let h = prevExtra ? prevExtra(e) : '';
     if (e.sys === 'muscle' && e.k === 'muscle') {
-      const ex = EXERCISES.find(([rx]) => rx.test(e.baseEn));
+      const exi = EXERCISES.findIndex(([rx]) => rx.test(e.baseEn)), ex = exi >= 0 && EXERCISES[exi], dz = exi >= 0 && window.EX_DOSE && EX_DOSE[exi];
       if (ex) {
-        const d = ex[1], li = (a) => a.map((x) => `<li>${esc(T(x[0], x[1]))}</li>`).join('');
-        h += `<h4>🏋️ ${T('Exercises', 'التمارين')}</h4><div class="exc"><b>${T('Strengthening', 'تقوية')}</b><ul class="facts">${li(d.s)}</ul><b>${T('Stretching', 'إطالة')}</b><ul class="facts">${li(d.t)}</ul><div class="tiny">${esc(T(EX_NOTE[0], EX_NOTE[1]))}</div></div>`;
+        const d = ex[1], li = (a, ds) => a.map((x, k) => `<li>${esc(T(x[0], x[1]))}${ds && ds[k] ? `<div class="tiny">⏱ ${esc(T(ds[k][0], ds[k][1]))}</div>` : ''}</li>`).join('');
+        const more = dz ? `<b>${T('Progression', 'التدرج')}</b><div class="tiny" style="margin:2px 0 6px">${esc(T(dz.p[0], dz.p[1]))}</div><b>⚠ ${T('Caution', 'تحذير')}</b><div class="tiny" style="margin:2px 0 6px">${esc(T(dz.w[0], dz.w[1]))}</div>` : '';
+        h += `<h4>🏋️ ${T('Exercises', 'التمارين')}</h4><div class="exc"><b>${T('Strengthening', 'تقوية')}</b><ul class="facts">${li(d.s, dz && dz.s)}</ul><b>${T('Stretching', 'إطالة')}</b><ul class="facts">${li(d.t, dz && [dz.t])}</ul>${more}<div class="tiny">${esc(T(EX_NOTE[0], EX_NOTE[1]))}</div></div>`;
       }
       const tested = [];
       for (const j of JOINTS) for (const m of j.mmt) if (m[5].test(e.baseEn)) tested.push([j, m]);
