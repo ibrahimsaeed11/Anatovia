@@ -101,7 +101,23 @@ if (!window.__motionLoaded) (() => {
     scap_elev: { j: 'shrug', ax: 'z', s: 1, a: [0, 10] },
     scap_pro: { j: 'scap', ax: 'y', s: -1, a: [0, 15], pivProx: true }, scap_ret: { j: 'scap', ax: 'y', s: -1, a: [0, -15], pivProx: true },
     foot_inv: { j: 'subtalar', ax: 'z', s: 1, a: [0, 20] }, foot_ev: { j: 'subtalar', ax: 'z', s: 1, a: [0, -15] },
+    /* added: wrist deviation, neck and trunk rotation / side-bending, scaption (elevation in the scapular plane) */
+    wrist_rd: { j: 'wrist', ax: 'z', a: [0, 20] }, wrist_ud: { j: 'wrist', ax: 'z', a: [0, -30] },
+    neck_rot: { j: 'neck', ax: 'y', s: 1, a: [0, 60] }, neck_rot_c: { j: 'neck', ax: 'y', s: -1, a: [0, 60] }, neck_lat: { j: 'neck', ax: 'z', s: -1, a: [0, 35], yaw: 0 },
+    trunk_lat: { j: 'trunk', ax: 'z', s: -1, a: [0, 30], yaw: 0 },
+    shoulder_scap: { j: 'shoulder', ax: 'z', axv: [0.5, 0, 0.866], a: [0, 110] },   // axv: tilted axis, 30° in front of the coronal plane (right side; mirrored for the left)
   };
+  /* the new movements: added to the list that the muscle panel reads, and attached to the muscles by name */
+  const NEWMV = [
+    ['wrist_rd', 'Wrist radial deviation', 'ميل الرسغ للجهة الكعبرية (الإبهام)', ['flexor carpi radialis', 'extensor carpi radialis longus', 'extensor carpi radialis brevis', 'abductor pollicis longus'], /^(Flexor carpi radialis|Extensor carpi radialis|Abductor pollicis longus)/],
+    ['wrist_ud', 'Wrist ulnar deviation', 'ميل الرسغ للجهة الزندية (الخنصر)', ['flexor carpi ulnaris', 'extensor carpi ulnaris'], /^(Flexor carpi ulnaris|Extensor carpi ulnaris)/],
+    ['neck_rot', 'Neck rotation (to the same side)', 'دوران الرقبة لنفس الجهة', ['splenius capitis', 'splenius cervicis', 'obliquus capitis inferior', 'longissimus capitis'], /^(Splenius|Obliquus capitis inferior|Longissimus capitis)/],
+    ['neck_rot_c', 'Neck rotation (to the opposite side)', 'دوران الرقبة للجهة المعاكسة', ['sternocleidomastoid', 'semispinalis capitis'], /^(Sternocleidomastoid|Semispinalis capitis)/],
+    ['neck_lat', 'Neck side-bending', 'ميل الرقبة جانباً', ['sternocleidomastoid', 'scalenus medius', 'scalenus anterior', 'splenius capitis', 'levator scapulae'], /^(Sternocleidomastoid|Scalenus|Splenius capitis|Levator scapulae)/],
+    ['trunk_lat', 'Trunk side-bending', 'ميل الجذع جانباً', ['quadratus lumborum', 'external oblique', 'internal oblique', 'iliocostalis lumborum'], /^(Quadratus lumborum|External oblique|Internal oblique|Iliocostalis lumborum)/],
+    ['shoulder_scap', 'Shoulder scaption (elevation in the scapular plane)', 'رفع الكتف في مستوى اللوح (Scaption)', ['supraspinatus', 'deltoid'], /^(Supraspinatus|Deltoid)/],
+  ];
+  (() => { const MV = window.MOVES || (window.MOVES = []); NEWMV.forEach(([id, en, arn, m, rx]) => { if (!MV.some((x) => x.id === id)) MV.push({ id, en, ar: arn, m }); P.forEach((q) => { if (q.sys === 'muscle' && q.k === 'muscle' && rx.test(q.baseEn || q.en) && !(q.mv || (q.mv = [])).includes(id)) q.mv.push(id); }); }); })();
   const JOINT = {
     shoulder: { lng: /humerus/i, prox: /scapula/i, mv: (q) => q.reg === 'upper' && !/scapula|clavicle/i.test(q.en), dist: 1.5 },
     elbow: { prox: /humerus/i, mv: (q) => q.reg === 'upper' && !/scapula|clavicle|humerus/i.test(q.en), dist: 1.1 },
@@ -203,7 +219,7 @@ if (!window.__motionLoaded) (() => {
     (J.pc ? moving.filter((q) => J.pc.test(q.en)) : moving).filter((q) => !/patella/i.test(q.en)).forEach((q) => { const V = bverts(q); let m = 9, pa = null, pb = null; V.forEach((a) => { for (const b of pv) { const d = vlen(vsub(a, b)); if (d < m) { m = d; pa = a; pb = b; } } }); if (pa && (!best || m < best.m)) best = { m, p: vmul(vadd(pa, pb), 0.5) }; });
     if (cfg.chain) best = { m: 0, p: [0, 1, 2].map((k) => moving.reduce((m, q) => m + q.c[k], 0) / moving.length) };
     if (!best) { A.toast(T('Could not find the joint', 'ملقيتش المفصل'), 3200); return; }
-    let piv = best.p, axv = null;
+    let piv = best.p, axv = cfg.axv ? (side < 0 ? cfg.axv : [-cfg.axv[0], cfg.axv[1], cfg.axv[2]]) : null;
     if (cfg.ax === 'fore') { const rv = moving.filter((q) => /radius/i.test(q.en)).flatMap(bverts), uv = prox.flatMap(bverts); if (rv.length && uv.length) { const top = rv.reduce((m, v) => (v[1] > m[1] ? v : m)), bot = uv.reduce((m, v) => (v[1] < m[1] ? v : m)); piv = top; axv = vnorm(vsub(bot, top)); } }
     if (cfg.pivProx) piv = [0, 1, 2].map((k) => pv.reduce((m, v) => m + v[k], 0) / pv.length);
     if (cfg.ax === 'limb' && J.lng) { const lv = moving.filter((q) => J.lng.test(q.en)).flatMap(bverts).sort((a, b) => a[1] - b[1]).slice(0, 40); if (lv.length) { const c = [0, 1, 2].map((k) => lv.reduce((m, v) => m + v[k], 0) / lv.length); axv = vnorm(vsub(c, piv)); } }
