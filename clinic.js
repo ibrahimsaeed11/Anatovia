@@ -88,6 +88,11 @@
   const prevExtra = A.panelExtra;
   A.panelExtra = (e) => {
     let h = prevExtra ? prevExtra(e) : '';
+    if (e.sys === 'ligament' && window.LIG_INFO) {
+      const li = LIG_INFO.find(([rx]) => rx.test(e.baseEn));
+      if (li) { const d = li[1], row = (ic, tt, p) => `<div style="margin:6px 0"><b>${ic} ${tt}</b><div class="tiny" style="margin-top:2px;font-size:13px;opacity:.95">${esc(T(p[0], p[1]))}</div></div>`;
+        h += `<h4>🔗 ${T('Attachments, function and injury', 'الارتباط والوظيفة والإصابة')}</h4><div class="exc">${row('📍', T('Attachments', 'الارتباط'), d.a)}${row('⚙️', T('Function', 'الوظيفة'), d.f)}${row('🩹', T('Injury / clinical relevance', 'الإصابة والأهمية الإكلينيكية'), d.j)}<div class="tiny">${T('Draft content – pending expert review.', 'محتوى مسودة – محتاج مراجعة متخصص.')}</div></div>`; }
+    }
     if (e.sys === 'muscle' && e.k === 'muscle') {
       const exi = EXERCISES.findIndex(([rx]) => rx.test(e.baseEn)), ex = exi >= 0 && EXERCISES[exi], dz = exi >= 0 && window.EX_DOSE && EX_DOSE[exi];
       if (ex) {
