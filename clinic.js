@@ -36,7 +36,7 @@
       if (!EXS.j) {
         return `<h2>🩺 ${t('exam')}</h2><p class="lead">${t('examSub')}</p><div class="hub">` +
           JOINTS.map((j) => `<button type="button" data-act="exj" data-j="${j.id}"><span class="em">${{ upper: '💪', lower: '🦵', spine: '🦴' }[j.reg] || '🩺'}</span><span><b>${esc(T(j.en, j.ar))}</b><small>${j.rom.length} ROM · ${j.mmt.length} MMT · ${j.tests.length} ${T('tests', 'اختبارات')}</small></span></button>`).join('') +
-          `</div><button type="button" class="btn wide" style="margin-top:12px" data-act="mmtscale">${T('MMT grading scale (0–5)', 'تدريج قوة العضلات (0–5)')}</button><p class="tiny">${DISCLAIMER}</p>`;
+          `</div><button type="button" class="btn wide" style="margin-top:12px" data-act="om">📏 ${T('Outcome measures (Oswestry, DASH, Berg, TUG…)', 'مقاييس التقييم (Oswestry وDASH وBerg وTUG…)')}</button><button type="button" class="btn wide" style="margin-top:8px" data-act="mmtscale">${T('MMT grading scale (0–5)', 'تدريج قوة العضلات (0–5)')}</button><p class="tiny">${DISCLAIMER}</p>`;
       }
       const j = jOf(EXS.j);
       let h = `<div class="row" style="justify-content:space-between;align-items:center"><button class="opt" data-act="exj" data-j="">${ar() ? '→' : '←'} ${T('Joints', 'المفاصل')}</button><button class="opt sel" data-act="exshow" data-j="${j.id}">◎ ${T('Show in 3D', 'اعرض في 3D')}</button></div>` +
