@@ -36,7 +36,7 @@
       if (!EXS.j) {
         return `<h2>🩺 ${t('exam')}</h2><p class="lead">${t('examSub')}</p><div class="hub">` +
           JOINTS.map((j) => `<button type="button" data-act="exj" data-j="${j.id}"><span class="em">${{ upper: '💪', lower: '🦵', spine: '🦴' }[j.reg] || '🩺'}</span><span><b>${esc(T(j.en, j.ar))}</b><small>${j.rom.length} ROM · ${j.mmt.length} MMT · ${j.tests.length} ${T('tests', 'اختبارات')}</small></span></button>`).join('') +
-          `</div><button type="button" class="btn wide" style="margin-top:12px" data-act="om">📏 ${T('Outcome measures (Oswestry, DASH, Berg, TUG…)', 'مقاييس التقييم (Oswestry وDASH وBerg وTUG…)')}</button><button type="button" class="btn wide" style="margin-top:8px" data-act="mmtscale">${T('MMT grading scale (0–5)', 'تدريج قوة العضلات (0–5)')}</button><p class="tiny">${DISCLAIMER}</p>`;
+          `</div><button type="button" class="btn wide" style="margin-top:12px" data-act="om">📏 ${T('Outcome measures (Oswestry, DASH, Berg, TUG…)', 'مقاييس التقييم (Oswestry وDASH وBerg وTUG…)')}</button><button type="button" class="btn wide" style="margin-top:8px" data-act="gait">🚶 ${T('Gait and posture analysis', 'تحليل المشي والوضعية')}</button><button type="button" class="btn wide" style="margin-top:8px" data-act="mmtscale">${T('MMT grading scale (0–5)', 'تدريج قوة العضلات (0–5)')}</button><p class="tiny">${DISCLAIMER}</p>`;
       }
       const j = jOf(EXS.j);
       let h = `<div class="row" style="justify-content:space-between;align-items:center"><button class="opt" data-act="exj" data-j="">${ar() ? '→' : '←'} ${T('Joints', 'المفاصل')}</button><button class="opt sel" data-act="exshow" data-j="${j.id}">◎ ${T('Show in 3D', 'اعرض في 3D')}</button></div>` +
@@ -65,6 +65,54 @@
   A.acts.pwtest = () => A.paywall('All special tests are part of Premium. Free: Neer, Lachman, McMurray, SLR and Trendelenburg.', 'كل الاختبارات الخاصة ضمن النسخة المميزة. المجاني: Neer وLachman وMcMurray وSLR وTrendelenburg.');
   A.acts.exj = (el) => { EXS.j = el.dataset.j || null; EXS.tab = 'rom'; openExam(); };
   A.acts.extab = (el) => { EXS.tab = el.dataset.k; openExam(); };
+  /* ───────── ب2: gait cycle, gait deviations, postural assessment (draft - pending physiotherapist review) ───────── */
+  const GT = { tab: 'cycle' };
+  const gq = (x) => esc(T(x[0], x[1]));
+  const GDISC = () => `<p class="tiny">${T('Draft educational content – confirm with your supervisor / current textbooks.', 'محتوى تعليمي مبدئي — راجعه مع المشرف أو المراجع الحديثة.')}</p>`;
+  const gblock = (ic, tt, x) => `<div style="margin:8px 0"><b>${ic} ${tt}</b><div style="margin-top:2px;font-size:13.5px;line-height:1.6">${gq(x)}</div></div>`;
+  function openGait(tab) {
+    if (tab) GT.tab = tab;
+    const D = window.GAIT_DATA; if (!D) return;
+    A.modal(() => {
+      const tabs = [['cycle', T('Gait cycle', 'دورة المشي')], ['dev', T('Gait deviations', 'انحرافات المشي')], ['post', T('Posture', 'الوضعية')]];
+      let h = `<h2>🚶 ${T('Gait and posture analysis', 'تحليل المشي والوضعية')}</h2><div class="row calc-tabs">` + tabs.map(([k, l]) => `<button class="opt ${GT.tab === k ? 'sel' : ''}" data-act="gtab" data-t="${k}">${esc(l)}</button>`).join('') + `</div>`;
+      if (GT.tab === 'cycle') {
+        h += `<h4>${T('Normal values (adult, comfortable speed)', 'القيم الطبيعية (بالغ، بسرعة مريحة)')}</h4><ul class="facts">${D.norm.map((x) => `<li>${gq(x)}</li>`).join('')}</ul><h4>${T('The 8 phases of the gait cycle', 'مراحل دورة المشي الـ 8')}</h4>`;
+        h += `<div class="tiny">${T('Stance phase = phases 1–5 · Swing phase = phases 6–8', 'مرحلة الارتكاز = المراحل 1–5 · مرحلة التأرجح = المراحل 6–8')}</div>`;
+        D.phases.forEach((p, i) => { h += `<div class="exc" style="margin:8px 0"><b>${i + 1}. ${esc(T(p[1], p[2]))}</b> <span class="tiny">(${esc(p[3])} ${T('of the cycle', 'من الدورة')})</span><div style="font-size:13.5px;line-height:1.6;margin-top:3px">${gq(p[4])}</div>` +
+          `<div class="tiny" style="margin-top:4px">📐 ${gq(p[5])}</div><div class="tiny" style="margin-top:2px">💪 ${gq(p[6])}</div></div>`; });
+      } else if (GT.tab === 'dev') {
+        h += `<p class="lead">${T('Tap a gait pattern for what you see, the cause, what to test and the management.', 'اضغط على نمط المشي عشان تشوف الملاحظة والسبب والفحص والعلاج.')}</p><div class="hub">` +
+          D.dev.map((d) => `<button type="button" data-act="gdev" data-id="${d.id}"><span class="em">🚶</span><span><b>${esc(T(d.en, d.ar))}</b><small>${esc(T(d.cause[0], d.cause[1])).slice(0, 80)}…</small></span></button>`).join('') + `</div>`;
+      } else {
+        h += `<h4>${T('Ideal alignment', 'التوازن المثالي')}</h4><ul class="facts">${D.ideal.map((x) => `<li>${gq(x)}</li>`).join('')}</ul><h4>${T('Common postural deviations', 'انحرافات الوضعية الشائعة')}</h4><div class="hub">` +
+          D.post.map((d) => `<button type="button" data-act="gpost" data-id="${d.id}"><span class="em">🧍</span><span><b>${esc(T(d.en, d.ar))}</b><small>${esc(T(d.look[0], d.look[1])).slice(0, 80)}…</small></span></button>`).join('') + `</div>`;
+      }
+      return h + GDISC();
+    });
+  }
+  const gshow = (list) => list.map(([sys, rx]) => { const r = new RegExp(rx); return P.filter((e) => e.sys === sys && r.test(e.baseEn || e.en)); }).flat();
+  function gcard(kind, id) {
+    const D = window.GAIT_DATA, d = (kind === 'dev' ? D.dev : D.post).find((x) => x.id === id); if (!d) return;
+    A.modal(() => `<button type="button" class="btn" data-act="gtab" data-t="${kind}">← ${T('Back', 'رجوع')}</button><h2 style="margin-top:10px">${esc(T(d.en, d.ar))}</h2>` +
+      (kind === 'dev' ? gblock('👁️', T('What you see', 'اللي بتشوفه'), d.look) + gblock('🧬', T('Typical causes', 'الأسباب الشائعة'), d.cause) + gblock('🩺', T('What to check', 'اللي بتفحصه'), d.check) + gblock('🛠️', T('Management ideas', 'أفكار العلاج'), d.mgmt)
+        : gblock('👁️', T('What you see', 'اللي بتشوفه'), d.look) + gblock('📏', T('Often tight / overactive', 'غالباً مشدود'), d.tight) + gblock('💪', T('Often weak / lengthened', 'غالباً ضعيف'), d.weak) + gblock('📝', T('Notes', 'ملاحظات'), d.note)) +
+      `<button type="button" class="btn primary wide" style="margin-top:10px" data-act="gshow" data-k="${kind}" data-id="${id}">🔍 ${T('Show the structures on the 3D model', 'اعرض التراكيب على المجسم')}</button>` + GDISC());
+  }
+  A.acts.gait = () => { if (!A.isPremium() && GT.tab !== 'cycle') GT.tab = 'cycle'; openGait(); };
+  A.acts.gtab = (el) => { if (el.dataset.t !== 'cycle' && !A.isPremium()) return A.paywall('Gait deviations and posture analysis are part of Premium. The gait cycle is free.', 'انحرافات المشي وتحليل الوضعية ضمن النسخة المميزة. دورة المشي مجانية.'); openGait(el.dataset.t); };
+  A.acts.gdev = (el) => gcard('dev', el.dataset.id);
+  A.acts.gpost = (el) => gcard('post', el.dataset.id);
+  A.acts.gshow = async (el) => {
+    const D = window.GAIT_DATA, d = (el.dataset.k === 'dev' ? D.dev : D.post).find((x) => x.id === el.dataset.id); if (!d) return;
+    const rel = gshow(d.rel).filter((e) => !e.lk || A.isPremium()); if (!rel.length) return A.toast(T('Nothing to show', 'مفيش حاجة تتعرض'));
+    A.closeModal(); S.sel = -1; A.deselect();
+    const need = new Set(rel.map((e) => e.sys));
+    for (const s of ['bone', 'muscle', 'ligament', 'nerve', 'vessel']) S.layers[s] = need.has(s) ? 'on' : (s === 'bone' ? 'ghost' : 'off');
+    for (const s of need) await A.ensure(s); await A.ensure('bone');
+    S.region = null; S.iso = -1; S.moveSet = null; S.hl = new Map(rel.map((e) => [e.i, [1, 0.78, 0.18, 0.7]])); S.focus = new Set(rel.map((e) => e.i));
+    A.apply(); A.flyToPart(rel[0]); if (A.toast) A.toast('🚶 ' + T(d.en, d.ar));
+  };
   A.acts.mmtscale = () => A.modal(() => `<h2>${T('Manual muscle testing (Oxford / Kendall)', 'اختبار القوة العضلية اليدوي')}</h2><table class="tbl">` +
     MMT_SCALE.map((r) => `<tr><td><b>${r[0]}</b></td><td><b>${esc(T(r[1], r[2]))}</b><br><span class="tiny">${esc(T(r[3], r[4]))}</span></td></tr>`).join('') + '</table>' +
     `<button class="btn wide" data-act="exj" data-j="${EXS.j || ''}">${T('Back', 'رجوع')}</button>`);
