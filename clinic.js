@@ -121,7 +121,7 @@
     const D = window.ELECTRO; if (!D) return;
     A.modal(() => `<button type="button" class="btn" data-act="elback">← ${T('Back', 'رجوع')}</button><h2 style="margin-top:10px">⚡ ${T('Electrotherapy and devices', 'العلاج الكهربي والأجهزة')}</h2><p class="lead">${T('Tap a modality for what it does, typical settings, indications and contraindications.', 'اضغط على الجهاز عشان تشوف بيعمل إيه والإعدادات المعتادة والاستخدامات وموانع الاستعمال.')}</p><div class="hub">` +
       D.mods.map((m) => `<button type="button" data-act="elopen" data-id="${m.id}"><span class="em">${m.icon}</span><span><b>${esc(T(m.en, m.ar))}</b><small>${esc(T(m.what[0], m.what[1])).slice(0, 80)}…</small></span></button>`).join('') +
-      `<button type="button" data-act="elcheck"><span class="em">✅</span><span><b>${T('Check before you apply', 'اتأكد قبل ما تطبّق')}</b><small>${T('Safety checklist for any device', 'قايمة أمان لأي جهاز')}</small></span></button></div>` + EDISC());
+      `<button type="button" data-act="elcond"><span class="em">🩺</span><span><b>${T('Which device for which condition?', 'أنهي جهاز لأنهي حالة؟')}</b><small>${T('Quick guide by condition', 'دليل سريع حسب الحالة')}</small></span></button>`+`<button type="button" data-act="elcheck"><span class="em">✅</span><span><b>${T('Check before you apply', 'اتأكد قبل ما تطبّق')}</b><small>${T('Safety checklist for any device', 'قايمة أمان لأي جهاز')}</small></span></button></div>` + EDISC());
   }
   A.acts.electro = openElectro;
   A.acts.elback = () => openExam();
@@ -131,7 +131,18 @@
     A.modal(() => `<button type="button" class="btn" data-act="electro">← ${T('Back', 'رجوع')}</button><h2 style="margin-top:10px">${m.icon} ${esc(T(m.en, m.ar))}</h2><p style="font-size:13.5px;line-height:1.7">${eq(m.what)}</p>` +
       `<h4>⚙️ ${T('Typical settings (reference)', 'الإعدادات المعتادة (مرجعية)')}</h4>` + m.dose.map((d) => `<div class="exc" style="margin:6px 0"><b>${esc(T(d[0], d[1]))}</b><div style="font-size:13.5px;line-height:1.6;margin-top:2px">${esc(T(d[2], d[3]))}</div></div>`).join('') +
       `<h4>✔️ ${T('Indications', 'الاستخدامات')}</h4>` + elist(m.ind) + `<h4>⛔ ${T('Contraindications', 'موانع الاستعمال')}</h4>` + elist(m.contra) + `<h4>⚠️ ${T('Precautions', 'احتياطات')}</h4>` + elist(m.prec) + `<h4>💡 ${T('Practical tips', 'نصايح عملية')}</h4>` + elist(m.tips) +
-      `<button type="button" class="btn wide" style="margin-top:10px" data-act="elcheck">✅ ${T('Check before you apply', 'اتأكد قبل ما تطبّق')}</button>` + EDISC());
+      (m.rel && m.rel.length ? `<button type="button" class="btn primary wide" style="margin-top:10px" data-act="elshow" data-id="${m.id}">🔍 ${T('Show the target structures on the 3D model', 'اعرض التراكيب المستهدفة على المجسم')}</button>` : '') + `<button type="button" class="btn wide" style="margin-top:10px" data-act="elcheck">✅ ${T('Check before you apply', 'اتأكد قبل ما تطبّق')}</button>` + EDISC());
+  };
+  A.acts.elcond = () => A.modal(() => `<button type="button" class="btn" data-act="electro">← ${T('Back', 'رجوع')}</button><h2 style="margin-top:10px">🩺 ${T('Which device for which condition?', 'أنهي جهاز لأنهي حالة؟')}</h2><p class="lead">${T('Options that are commonly used, not a prescription: choose by the assessment, stage and contraindications.', 'اختيارات شائعة وليست روشتة: اختار حسب التقييم والمرحلة وموانع الاستعمال.')}</p>` + window.ELECTRO.cond.map((c) => `<div class="exc" style="margin:6px 0"><b>${esc(T(c[0], c[1]))}</b><div style="font-size:13.5px;line-height:1.6;margin-top:2px">${esc(T(c[2], c[3]))}</div></div>`).join('') + EDISC());
+  A.acts.elshow = async (el) => {
+    const m = window.ELECTRO.mods.find((x) => x.id === el.dataset.id); if (!m || !m.rel) return;
+    const rel = gshow(m.rel); if (!rel.length) return A.toast(T('Nothing to show', 'مفيش حاجة تتعرض'));
+    A.closeModal(); S.sel = -1; A.deselect();
+    const need = new Set(rel.map((e) => e.sys));
+    for (const s of ['bone', 'muscle', 'ligament', 'nerve', 'vessel']) S.layers[s] = need.has(s) ? 'on' : (s === 'bone' ? 'ghost' : 'off');
+    for (const s of need) await A.ensure(s); await A.ensure('bone');
+    S.region = null; S.iso = -1; S.moveSet = null; S.hl = new Map(rel.map((e) => [e.i, [1, 0.78, 0.18, 0.7]])); S.focus = new Set(rel.map((e) => e.i));
+    A.apply(); A.flyToPart(rel[0]); if (A.toast) A.toast(m.icon + ' ' + T(m.en, m.ar));
   };
   A.acts.elcheck = () => A.modal(() => `<button type="button" class="btn" data-act="electro">← ${T('Back', 'رجوع')}</button><h2 style="margin-top:10px">✅ ${T('Check before you apply', 'اتأكد قبل ما تطبّق')}</h2><ol class="facts">${window.ELECTRO.check.map((x) => `<li>${eq(x)}</li>`).join('')}</ol>` + EDISC());
   A.acts.mmtscale = () => A.modal(() => `<h2>${T('Manual muscle testing (Oxford / Kendall)', 'اختبار القوة العضلية اليدوي')}</h2><table class="tbl">` +
