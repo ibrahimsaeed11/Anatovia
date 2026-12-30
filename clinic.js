@@ -36,7 +36,7 @@
       if (!EXS.j) {
         return `<h2>🩺 ${t('exam')}</h2><p class="lead">${t('examSub')}</p><div class="hub">` +
           JOINTS.map((j) => `<button type="button" data-act="exj" data-j="${j.id}"><span class="em">${{ upper: '💪', lower: '🦵', spine: '🦴' }[j.reg] || '🩺'}</span><span><b>${esc(T(j.en, j.ar))}</b><small>${j.rom.length} ROM · ${j.mmt.length} MMT · ${j.tests.length} ${T('tests', 'اختبارات')}</small></span></button>`).join('') +
-          `</div><button type="button" class="btn wide" style="margin-top:12px" data-act="om">📏 ${T('Outcome measures (Oswestry, DASH, Berg, TUG…)', 'مقاييس التقييم (Oswestry وDASH وBerg وTUG…)')}</button><button type="button" class="btn wide" style="margin-top:8px" data-act="gait">🚶 ${T('Gait and posture analysis', 'تحليل المشي والوضعية')}</button><button type="button" class="btn wide" style="margin-top:8px" data-act="mmtscale">${T('MMT grading scale (0–5)', 'تدريج قوة العضلات (0–5)')}</button><p class="tiny">${DISCLAIMER}</p>`;
+          `</div><button type="button" class="btn wide" style="margin-top:12px" data-act="om">📏 ${T('Outcome measures (Oswestry, DASH, Berg, TUG…)', 'مقاييس التقييم (Oswestry وDASH وBerg وTUG…)')}</button><button type="button" class="btn wide" style="margin-top:8px" data-act="gait">🚶 ${T('Gait and posture analysis', 'تحليل المشي والوضعية')}</button><button type="button" class="btn wide" style="margin-top:8px" data-act="electro">⚡ ${T('Electrotherapy and devices', 'العلاج الكهربي والأجهزة')}</button><button type="button" class="btn wide" style="margin-top:8px" data-act="mmtscale">${T('MMT grading scale (0–5)', 'تدريج قوة العضلات (0–5)')}</button><p class="tiny">${DISCLAIMER}</p>`;
       }
       const j = jOf(EXS.j);
       let h = `<div class="row" style="justify-content:space-between;align-items:center"><button class="opt" data-act="exj" data-j="">${ar() ? '→' : '←'} ${T('Joints', 'المفاصل')}</button><button class="opt sel" data-act="exshow" data-j="${j.id}">◎ ${T('Show in 3D', 'اعرض في 3D')}</button></div>` +
@@ -113,6 +113,27 @@
     S.region = null; S.iso = -1; S.moveSet = null; S.hl = new Map(rel.map((e) => [e.i, [1, 0.78, 0.18, 0.7]])); S.focus = new Set(rel.map((e) => e.i));
     A.apply(); A.flyToPart(rel[0]); if (A.toast) A.toast('🚶 ' + T(d.en, d.ar));
   };
+  /* ───────── ب3: electrotherapy and devices (draft - pending physiotherapist review) ───────── */
+  const eq = (x) => esc(T(x[0], x[1]));
+  const elist = (arr, ic) => `<ul class="facts">${arr.map((x) => `<li>${ic ? ic + ' ' : ''}${eq(x)}</li>`).join('')}</ul>`;
+  const EDISC = () => `<p class="tiny">${T('Draft educational content – settings vary with the device, the patient and the protocol. Always follow the manufacturer manual, local protocols and your supervisor.', 'محتوى تعليمي مبدئي — الإعدادات بتختلف حسب الجهاز والمريض والبروتوكول. اتبع دايماً دليل الشركة والبروتوكولات المحلية والمشرف.')}</p>`;
+  function openElectro() {
+    const D = window.ELECTRO; if (!D) return;
+    A.modal(() => `<button type="button" class="btn" data-act="elback">← ${T('Back', 'رجوع')}</button><h2 style="margin-top:10px">⚡ ${T('Electrotherapy and devices', 'العلاج الكهربي والأجهزة')}</h2><p class="lead">${T('Tap a modality for what it does, typical settings, indications and contraindications.', 'اضغط على الجهاز عشان تشوف بيعمل إيه والإعدادات المعتادة والاستخدامات وموانع الاستعمال.')}</p><div class="hub">` +
+      D.mods.map((m) => `<button type="button" data-act="elopen" data-id="${m.id}"><span class="em">${m.icon}</span><span><b>${esc(T(m.en, m.ar))}</b><small>${esc(T(m.what[0], m.what[1])).slice(0, 80)}…</small></span></button>`).join('') +
+      `<button type="button" data-act="elcheck"><span class="em">✅</span><span><b>${T('Check before you apply', 'اتأكد قبل ما تطبّق')}</b><small>${T('Safety checklist for any device', 'قايمة أمان لأي جهاز')}</small></span></button></div>` + EDISC());
+  }
+  A.acts.electro = openElectro;
+  A.acts.elback = () => openExam();
+  A.acts.elopen = (el) => {
+    const m = window.ELECTRO.mods.find((x) => x.id === el.dataset.id); if (!m) return;
+    if (!m.free && !A.isPremium()) return A.paywall('Electrotherapy details are part of Premium. TENS is free.', 'تفاصيل العلاج الكهربي ضمن النسخة المميزة. TENS مجاني.');
+    A.modal(() => `<button type="button" class="btn" data-act="electro">← ${T('Back', 'رجوع')}</button><h2 style="margin-top:10px">${m.icon} ${esc(T(m.en, m.ar))}</h2><p style="font-size:13.5px;line-height:1.7">${eq(m.what)}</p>` +
+      `<h4>⚙️ ${T('Typical settings (reference)', 'الإعدادات المعتادة (مرجعية)')}</h4>` + m.dose.map((d) => `<div class="exc" style="margin:6px 0"><b>${esc(T(d[0], d[1]))}</b><div style="font-size:13.5px;line-height:1.6;margin-top:2px">${esc(T(d[2], d[3]))}</div></div>`).join('') +
+      `<h4>✔️ ${T('Indications', 'الاستخدامات')}</h4>` + elist(m.ind) + `<h4>⛔ ${T('Contraindications', 'موانع الاستعمال')}</h4>` + elist(m.contra) + `<h4>⚠️ ${T('Precautions', 'احتياطات')}</h4>` + elist(m.prec) + `<h4>💡 ${T('Practical tips', 'نصايح عملية')}</h4>` + elist(m.tips) +
+      `<button type="button" class="btn wide" style="margin-top:10px" data-act="elcheck">✅ ${T('Check before you apply', 'اتأكد قبل ما تطبّق')}</button>` + EDISC());
+  };
+  A.acts.elcheck = () => A.modal(() => `<button type="button" class="btn" data-act="electro">← ${T('Back', 'رجوع')}</button><h2 style="margin-top:10px">✅ ${T('Check before you apply', 'اتأكد قبل ما تطبّق')}</h2><ol class="facts">${window.ELECTRO.check.map((x) => `<li>${eq(x)}</li>`).join('')}</ol>` + EDISC());
   A.acts.mmtscale = () => A.modal(() => `<h2>${T('Manual muscle testing (Oxford / Kendall)', 'اختبار القوة العضلية اليدوي')}</h2><table class="tbl">` +
     MMT_SCALE.map((r) => `<tr><td><b>${r[0]}</b></td><td><b>${esc(T(r[1], r[2]))}</b><br><span class="tiny">${esc(T(r[3], r[4]))}</span></td></tr>`).join('') + '</table>' +
     `<button class="btn wide" data-act="exj" data-j="${EXS.j || ''}">${T('Back', 'رجوع')}</button>`);
