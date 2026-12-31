@@ -36,7 +36,7 @@
       if (!EXS.j) {
         return `<h2>🩺 ${t('exam')}</h2><p class="lead">${t('examSub')}</p><div class="hub">` +
           JOINTS.map((j) => `<button type="button" data-act="exj" data-j="${j.id}"><span class="em">${{ upper: '💪', lower: '🦵', spine: '🦴' }[j.reg] || '🩺'}</span><span><b>${esc(T(j.en, j.ar))}</b><small>${j.rom.length} ROM · ${j.mmt.length} MMT · ${j.tests.length} ${T('tests', 'اختبارات')}</small></span></button>`).join('') +
-          `</div><button type="button" class="btn wide" style="margin-top:12px" data-act="om">📏 ${T('Outcome measures (Oswestry, DASH, Berg, TUG…)', 'مقاييس التقييم (Oswestry وDASH وBerg وTUG…)')}</button><button type="button" class="btn wide" style="margin-top:8px" data-act="gait">🚶 ${T('Gait and posture analysis', 'تحليل المشي والوضعية')}</button><button type="button" class="btn wide" style="margin-top:8px" data-act="electro">⚡ ${T('Electrotherapy and devices', 'العلاج الكهربي والأجهزة')}</button><button type="button" class="btn wide" style="margin-top:8px" data-act="mmtscale">${T('MMT grading scale (0–5)', 'تدريج قوة العضلات (0–5)')}</button><p class="tiny">${DISCLAIMER}</p>`;
+          `</div><button type="button" class="btn wide" style="margin-top:12px" data-act="om">📏 ${T('Outcome measures (Oswestry, DASH, Berg, TUG…)', 'مقاييس التقييم (Oswestry وDASH وBerg وTUG…)')}</button><button type="button" class="btn wide" style="margin-top:8px" data-act="gait">🚶 ${T('Gait and posture analysis', 'تحليل المشي والوضعية')}</button><button type="button" class="btn wide" style="margin-top:8px" data-act="electro">⚡ ${T('Electrotherapy and devices', 'العلاج الكهربي والأجهزة')}</button><button type="button" class="btn wide" style="margin-top:8px" data-act="manual">🤲 ${T('Manual therapy (Maitland, Mulligan, taping)', 'العلاج اليدوي (Maitland وMulligan والتيبينج)')}</button><button type="button" class="btn wide" style="margin-top:8px" data-act="mmtscale">${T('MMT grading scale (0–5)', 'تدريج قوة العضلات (0–5)')}</button><p class="tiny">${DISCLAIMER}</p>`;
       }
       const j = jOf(EXS.j);
       let h = `<div class="row" style="justify-content:space-between;align-items:center"><button class="opt" data-act="exj" data-j="">${ar() ? '→' : '←'} ${T('Joints', 'المفاصل')}</button><button class="opt sel" data-act="exshow" data-j="${j.id}">◎ ${T('Show in 3D', 'اعرض في 3D')}</button></div>` +
@@ -145,6 +145,79 @@
     A.apply(); A.flyToPart(rel[0]); if (A.toast) A.toast(m.icon + ' ' + T(m.en, m.ar));
   };
   A.acts.elcheck = () => A.modal(() => `<button type="button" class="btn" data-act="electro">← ${T('Back', 'رجوع')}</button><h2 style="margin-top:10px">✅ ${T('Check before you apply', 'اتأكد قبل ما تطبّق')}</h2><ol class="facts">${window.ELECTRO.check.map((x) => `<li>${eq(x)}</li>`).join('')}</ol>` + EDISC());
+  /* ───────── ب4: manual therapy (draft - pending physiotherapist review) ───────── */
+  const MT = { tab: 'maitland' };
+  const mq = (x) => esc(T(x[0], x[1]));
+  const mli = (arr) => `<ul class="facts">${arr.map((x) => `<li>${mq(x)}</li>`).join('')}</ul>`;
+  const MDISC = () => `<p class="tiny">${T('Draft educational content – manual techniques are learned hands-on with a qualified instructor; confirm doses and indications with your supervisor / current textbooks.', 'محتوى تعليمي مبدئي — التقنيات اليدوية بتتعلم عملياً مع مدرّب مؤهل؛ راجع الجرعات والاستخدامات مع المشرف أو المراجع الحديثة.')}</p>`;
+  const mgate = () => A.paywall('Mulligan, soft tissue, taping and joint techniques are part of Premium. The Maitland grades are free.', 'Mulligan والأنسجة الرخوة والتيبينج وتقنيات المفاصل ضمن النسخة المميزة. درجات Maitland مجانية.');
+  function openManual(tab) {
+    if (tab) MT.tab = tab; const D = window.MANUAL; if (!D) return;
+    if (MT.tab !== 'maitland' && !A.isPremium()) MT.tab = 'maitland';
+    A.modal(() => {
+      const tabs = [['maitland', 'Maitland'], ['mulligan', 'Mulligan'], ['soft', T('Soft tissue', 'أنسجة رخوة')], ['tape', T('Taping', 'تيبينج')], ['joints', T('Joints', 'المفاصل')], ['tp', T('Trigger points', 'نقاط الزناد')], ['safety', T('Safety', 'الأمان')]];
+      let h = `<button type="button" class="btn" data-act="elback">← ${T('Back', 'رجوع')}</button><h2 style="margin-top:10px">🤲 ${T('Manual therapy', 'العلاج اليدوي')}</h2><div class="row calc-tabs">` + tabs.map(([k, l]) => `<button class="opt ${MT.tab === k ? 'sel' : ''}" data-act="mtab" data-t="${k}">${esc(l)}</button>`).join('') + `</div>`;
+      const sec = (t) => `<h4>${t}</h4>`;
+      if (MT.tab === 'maitland') {
+        h += sec(T('Maitland mobilisation grades', 'درجات Maitland للتحريك')) + `<table class="tbl"><tr><th>${T('Grade', 'الدرجة')}</th><th>${T('Movement', 'الحركة')}</th><th>${T('Use', 'الاستخدام')}</th></tr>` + D.grades.map((g) => `<tr><td><b>${g[0]}</b></td><td>${mq(g[1])}</td><td>${mq(g[2])}</td></tr>`).join('') + `</table>` +
+          sec(T('How to choose and apply', 'إزاي تختار وتطبق')) + mli(D.maitland.rules) + sec(T('Assessing the joint (P1 / R1 / L)', 'تقييم المفصل (P1 / R1 / L)')) + mli(D.maitland.assess);
+      } else if (MT.tab === 'mulligan') {
+        h += sec(T('Mulligan concept (MWM)', 'مفهوم Mulligan (MWM)')) + mli(D.mulligan.principles) + sec(T('Spinal: SNAGs and NAGs', 'العمود الفقري: SNAGs وNAGs')) + mli(D.mulligan.spinal) + sec(T('Examples by region', 'أمثلة حسب المنطقة')) + mli(D.mulligan.examples);
+      } else if (MT.tab === 'soft') {
+        h += sec(T('Massage strokes', 'مسحات المساج')) + D.soft.strokes.map((x) => `<div class="exc" style="margin:6px 0"><b>${esc(T(x[0], x[1]))}</b><div style="font-size:13.5px;line-height:1.6;margin-top:2px">${mq(x[2])}</div><div class="tiny" style="margin-top:3px">✔️ ${mq(x[3])}</div></div>`).join('') +
+          sec(T('Other soft-tissue techniques', 'تقنيات أنسجة رخوة تانية')) + D.soft.techniques.map((x) => `<div class="exc" style="margin:6px 0"><b>${esc(T(x[0], x[1]))}</b><div style="font-size:13.5px;line-height:1.6;margin-top:2px">${mq(x[2])}</div></div>`).join('') + sec('⛔ ' + T('Contraindications and cautions', 'موانع الاستعمال والتحذيرات')) + mli(D.soft.contra);
+      } else if (MT.tab === 'tape') {
+        h += `<p class="lead">${T('Tap a taping method for how to apply it, indications and contraindications.', 'اضغط على طريقة التيبينج عشان تشوف التطبيق والاستخدامات والموانع.')}</p><div class="hub">` + D.tape.map((x) => `<button type="button" data-act="mtape" data-id="${x.id}"><span class="em">${x.icon}</span><span><b>${esc(T(x.en, x.ar))}</b><small>${esc(T(x.what[0], x.what[1])).slice(0, 80)}…</small></span></button>`).join('') + `</div>`;
+      } else if (MT.tab === 'joints') {
+        const names = {}; (window.JOINTS || []).forEach((j) => { names[j.id] = [j.en, j.ar]; }); D.joints.forEach((j) => { if (!names[j.id] && j.en) names[j.id] = [j.en, j.ar]; });
+        h += `<p class="lead">${T('Rest position, close-packed position, capsular pattern and accessory glides for each joint.', 'وضع الراحة والوضع المقفول والنمط الكبسولي وحركات الانزلاق لكل مفصل.')}</p><div class="hub">` + D.joints.map((j) => `<button type="button" data-act="mjoint" data-id="${j.id}"><span class="em">🦴</span><span><b>${esc(T((names[j.id] || [j.id, j.id])[0], (names[j.id] || [j.id, j.id])[1]))}</b><small>${esc(T(j.cap[0], j.cap[1])).slice(0, 70)}…</small></span></button>`).join('') + `</div>`;
+      } else if (MT.tab === 'tp') {
+        h += `<p class="lead">${T('Common myofascial trigger points: where to find them, where the pain is referred, and what causes them. Treat with ischaemic compression or stretching (see Soft tissue).', 'نقاط الزناد الشائعة: مكانها وين الألم بيتحول وإيه أسبابها. العلاج بضغط النقطة أو الإطالة (شوف الأنسجة الرخوة).')}</p>` + D.tp.map((x) => `<div class="exc" style="margin:6px 0"><b>${esc(T(x.en, x.ar))}</b><div style="font-size:13.5px;line-height:1.6;margin-top:3px">📍 ${mq(x.loc)}</div><div style="font-size:13.5px;line-height:1.6">➡️ ${mq(x.ref)}</div><div class="tiny" style="margin-top:3px">⚠️ ${mq(x.cause)}</div><button type="button" class="btn" style="margin-top:6px" data-act="mtpshow" data-id="${x.id}">🔍 ${T('Show on the 3D model', 'اعرض على المجسم')}</button></div>`).join('');
+      } else {
+        h += sec('⛔ ' + T('Do not mobilise / manipulate when…', 'متحرّكش المفصل لما…')) + mli(D.safety.contra) + sec('⚠️ ' + T('Take extra care with…', 'انتبه زيادة مع…')) + mli(D.safety.caution) + sec('💡 ' + T('Good practice', 'ممارسة سليمة')) + mli(D.safety.tips);
+      }
+      return h + MDISC();
+    });
+  }
+  A.acts.manual = () => openManual();
+  A.acts.mtab = (el) => { if (el.dataset.t !== 'maitland' && !A.isPremium()) return mgate(); openManual(el.dataset.t); };
+  A.acts.mtape = (el) => {
+    if (!A.isPremium()) return mgate();
+    const x = window.MANUAL.tape.find((q) => q.id === el.dataset.id); if (!x) return;
+    A.modal(() => `<button type="button" class="btn" data-act="mtab" data-t="tape">← ${T('Back', 'رجوع')}</button><h2 style="margin-top:10px">${x.icon} ${esc(T(x.en, x.ar))}</h2><p style="font-size:13.5px;line-height:1.7">${mq(x.what)}</p><h4>🛠️ ${T('How to apply', 'طريقة التطبيق')}</h4>${mli(x.how)}<h4>✔️ ${T('Indications', 'الاستخدامات')}</h4>${mli(x.ind)}<h4>⛔ ${T('Contraindications and cautions', 'موانع الاستعمال والتحذيرات')}</h4>${mli(x.contra)}` + MDISC());
+  };
+  A.acts.mjoint = (el) => {
+    if (!A.isPremium()) return mgate();
+    const j = window.MANUAL.joints.find((q) => q.id === el.dataset.id); if (!j) return;
+    const jj = (window.JOINTS || []).find((q) => q.id === j.id) || { en: j.en || j.id, ar: j.ar || j.id };
+    A.modal(() => `<button type="button" class="btn" data-act="mtab" data-t="joints">← ${T('Back', 'رجوع')}</button><h2 style="margin-top:10px">🦴 ${esc(T(jj.en, jj.ar))}</h2>` +
+      [['🛏️', T('Resting (loose-packed) position', 'وضع الراحة (المفتوح)'), j.rest], ['🔒', T('Close-packed position', 'الوضع المقفول'), j.close], ['📉', T('Capsular pattern', 'النمط الكبسولي'), j.cap]].map((r) => gblock(r[0], r[1], r[2])).join('') +
+      `<h4>↔️ ${T('Accessory glides and their effect', 'حركات الانزلاق وتأثيرها')}</h4><table class="tbl"><tr><th>${T('Glide', 'الانزلاق')}</th><th>${T('Helps', 'بيساعد في')}</th></tr>` + j.glides.map((g) => `<tr><td>${esc(T(g[0], g[2]))}</td><td>${esc(T(g[1], g[3]))}</td></tr>`).join('') + `</table>` +
+      ((jj.rom && jj.rom.length) ? `<h4>📐 ${T('Normal range of motion (for choosing the grade)', 'المدى الطبيعي للحركة (لاختيار الدرجة)')}</h4><table class="tbl">` + jj.rom.map((r) => `<tr><td>${esc(T(r[0], r[1]))}</td><td>${esc(r[2] || '')}</td></tr>`).join('') + `</table><p class="tiny">${T('Grades III–IV work in the restricted part of these ranges; compare with the other side.', 'الدرجات III–IV بتشتغل في الجزء المقيد من المدى ده؛ وقارن بالجهة التانية.')}</p>` : '') +
+      ((window.MANUAL.techs && window.MANUAL.techs[j.id]) ? `<h4>🖐️ ${T('Step-by-step techniques', 'تقنيات خطوة بخطوة')}</h4>` + window.MANUAL.techs[j.id].map((q) => `<div class="exc" style="margin:8px 0"><b>${esc(T(q[0], q[1]))}</b>` + gblock('🛏️', T('Patient position', 'وضع المريض'), q[2]) + gblock('✋', T('Hands / therapist', 'اليدين / المعالج'), q[3]) + gblock('➡️', T('Direction', 'الاتجاه'), q[4]) + gblock('🎯', T('Effect and dose', 'التأثير والجرعة'), q[5]) + `</div>`).join('') : '') +
+      gblock('📝', T('Notes and cautions', 'ملاحظات وتحذيرات'), j.note) +
+      `<button type="button" class="btn primary wide" style="margin-top:10px" data-act="mjshow" data-id="${j.id}">🔍 ${T('Show the bones on the 3D model', 'اعرض العظام على المجسم')}</button>${(window.JOINTS || []).some((q) => q.id === j.id) ? `<button type="button" class="btn wide" style="margin-top:8px" data-act="exopen" data-j="${j.id}">🩺 ${T('Open the exam screen for this joint', 'افتح شاشة فحص المفصل')}</button>` : ''}` + MDISC());
+  };
+  A.acts.mtpshow = async (el) => {
+    if (!A.isPremium()) return mgate();
+    const x = window.MANUAL.tp.find((q) => q.id === el.dataset.id); if (!x) return;
+    const rel = gshow(x.rel); if (!rel.length) return A.toast(T('Nothing to show', 'مفيش حاجة تتعرض'));
+    A.closeModal(); S.sel = -1; A.deselect();
+    for (const sy of ['bone', 'muscle', 'ligament', 'nerve', 'vessel']) S.layers[sy] = sy === 'muscle' ? 'on' : (sy === 'bone' ? 'ghost' : 'off');
+    await A.ensure('muscle'); await A.ensure('bone');
+    S.region = null; S.iso = -1; S.moveSet = null; S.hl = new Map(rel.map((e) => [e.i, [1, 0.78, 0.18, 0.7]])); S.focus = new Set(rel.map((e) => e.i));
+    A.apply(); A.flyToPart(rel[0]); if (A.toast) A.toast('📍 ' + T(x.en, x.ar));
+  };
+  A.acts.mjshow = async (el) => {
+    const j = window.MANUAL.joints.find((q) => q.id === el.dataset.id); if (!j) return;
+    const rel = gshow(j.rel); if (!rel.length) return A.toast(T('Nothing to show', 'مفيش حاجة تتعرض'));
+    A.closeModal(); S.sel = -1; A.deselect();
+    const need = new Set(rel.map((e) => e.sys));
+    for (const s of ['bone', 'muscle', 'ligament', 'nerve', 'vessel']) S.layers[s] = need.has(s) ? 'on' : (s === 'bone' ? 'ghost' : 'off');
+    for (const s of need) await A.ensure(s); await A.ensure('bone');
+    S.region = null; S.iso = -1; S.moveSet = null; S.hl = new Map(rel.map((e) => [e.i, [1, 0.78, 0.18, 0.7]])); S.focus = new Set(rel.map((e) => e.i));
+    A.apply(); A.flyToPart(rel[0]); if (A.toast) A.toast('🤲 ' + j.id);
+  };
   A.acts.mmtscale = () => A.modal(() => `<h2>${T('Manual muscle testing (Oxford / Kendall)', 'اختبار القوة العضلية اليدوي')}</h2><table class="tbl">` +
     MMT_SCALE.map((r) => `<tr><td><b>${r[0]}</b></td><td><b>${esc(T(r[1], r[2]))}</b><br><span class="tiny">${esc(T(r[3], r[4]))}</span></td></tr>`).join('') + '</table>' +
     `<button class="btn wide" data-act="exj" data-j="${EXS.j || ''}">${T('Back', 'رجوع')}</button>`);
